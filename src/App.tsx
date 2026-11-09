@@ -10,6 +10,7 @@ import { AnnouncementBar } from './components/AnnouncementBar';
 import { HeroSection } from './components/HeroSection';
 import { AcademyView } from './components/AcademyView';
 import { HackathonRadarView } from './components/HackathonRadarView';
+import { WBInstitutionRadarView } from './components/WBInstitutionRadarView';
 import { ComprehensiveToolsExplorerView } from './components/ComprehensiveToolsExplorerView';
 import { PlaygroundView } from './components/PlaygroundView';
 import { ShowcaseView } from './components/ShowcaseView';
@@ -127,6 +128,10 @@ export default function App() {
 
             {activeTab === 'radar' && (
               <HackathonRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
+            )}
+
+            {activeTab === 'wb-radar' && (
+              <WBInstitutionRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
             )}
 
             {activeTab === 'tools' && (

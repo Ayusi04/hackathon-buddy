@@ -180,6 +180,76 @@ Format it with:
   }
 });
 
+// 5. West Bengal Institution Event Discovery API
+app.post('/api/wb-institutions/discover', async (req, res) => {
+  try {
+    const { institutionName = 'Jadavpur University', district = 'Kolkata', category = 'All' } = req.body;
+    const ai = getGenAI();
+    if (!ai) {
+      return res.status(503).json({
+        error: 'Gemini API key is not configured. Please add GEMINI_API_KEY in Secrets.',
+      });
+    }
+
+    const prompt = `Search and discover newly announced or upcoming technology events, hackathons, robotics competitions, workshops, and college techfests for West Bengal colleges and universities.
+Filter constraints:
+- Institution Name / Query: ${institutionName}
+- District: ${district}
+- Category: ${category}
+
+Return a valid JSON array of 3 discovered events matching this exact TypeScript structure:
+[
+  {
+    "id": "discovered-1",
+    "title": "Event Name",
+    "institutionName": "Full College or University Name",
+    "institutionCategory": "Government Engineering Colleges | Private Engineering Colleges | State Universities | Private Universities | Central & National Institutions",
+    "city": "City Name",
+    "district": "District Name",
+    "eventType": "Hackathon | Technology Workshop | Technical Event | College Fest",
+    "subCategory": "AI/ML | Cloud | Robotics | Web Dev",
+    "startDate": "YYYY-MM-DD",
+    "registrationDeadline": "YYYY-MM-DD",
+    "mode": "In-Person | Hybrid | Online",
+    "fee": "Free Entry | ₹100",
+    "eligibilityScope": "Open to All Colleges | Open to All Universities | Restricted to Home Campus",
+    "eligibilityText": "Clear eligibility statement for West Bengal students",
+    "officialRegLink": "https://official-college-portal.edu.in",
+    "officialAnnouncementUrl": "https://official-college-portal.edu.in/notice",
+    "sourceVerification": {
+      "isVerified": true,
+      "lastVerifiedDate": "2026-11-09",
+      "sourceName": "Official College Portal"
+    },
+    "description": "2 sentence description of what students will build/learn.",
+    "checklist": ["Requirement 1", "Requirement 2"],
+    "prizes": "Prize pool or certificate"
+  }
+]
+Respond ONLY with raw JSON array.`;
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.8-flash',
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json'
+      }
+    });
+
+    let data = [];
+    try {
+      data = JSON.parse(response.text || '[]');
+    } catch {
+      data = [];
+    }
+
+    return res.json({ events: data });
+  } catch (error: any) {
+    console.error('WB Event Discovery Error:', error);
+    return res.status(500).json({ error: error.message || 'Failed to discover WB events.' });
+  }
+});
+
 // Setup Vite middleware in dev mode
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {

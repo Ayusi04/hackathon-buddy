@@ -1,5 +1,5 @@
 import { 
-  Home, BookOpen, Code2, Wrench, Trophy, Bot, Users, User, Rocket, Sparkles, Terminal, ChevronRight
+  Home, BookOpen, Code2, Wrench, Trophy, Bot, Users, User, Rocket, Sparkles, Terminal, ChevronRight, GraduationCap
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -15,7 +15,8 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
     { id: 'academy', label: 'Learn', icon: BookOpen },
     { id: 'playground', label: 'Build', icon: Code2 },
     { id: 'tools', label: 'Tools', icon: Wrench },
-    { id: 'radar', label: 'Hackathons', icon: Trophy },
+    { id: 'radar', label: 'Tech Radar 📡', icon: Trophy },
+    { id: 'wb-radar', label: 'WB Colleges 🎓', icon: GraduationCap },
     { id: 'ai-buddy', label: 'AI Buddy', icon: Bot, action: onOpenAiBuddy },
     { id: 'showcase', label: 'Community', icon: Users },
   ];

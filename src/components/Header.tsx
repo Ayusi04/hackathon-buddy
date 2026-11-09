@@ -26,7 +26,8 @@ export function Header({
   const navLinks = [
     { id: 'dashboard', label: 'Overview' },
     { id: 'academy', label: 'Academy' },
-    { id: 'radar', label: 'Hackathons & Teams' },
+    { id: 'radar', label: 'Tech Radar' },
+    { id: 'wb-radar', label: 'WB Colleges 🎓' },
     { id: 'tools', label: 'Tools Directory' },
     { id: 'playground', label: 'Code Sandbox' },
     { id: 'showcase', label: 'Showcase' },

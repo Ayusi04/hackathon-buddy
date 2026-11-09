@@ -1,0 +1,175 @@
+import { EventDateStatus } from '../types';
+
+export interface CalculatedStatus {
+  status: EventDateStatus;
+  badgeEmoji: string;
+  badgeLabel: string;
+  badgeBg: string;
+  badgeText: string;
+  countdownLabel: string;
+}
+
+export function computeEventDateStatus(
+  registrationOpenDate?: string,
+  registrationDeadline?: string,
+  startDate?: string,
+  endDate?: string,
+  statusOverride?: EventDateStatus
+): CalculatedStatus {
+  if (statusOverride) {
+    return getStatusBadgeConfig(statusOverride);
+  }
+
+  const now = Date.now();
+  const regOpen = registrationOpenDate ? new Date(registrationOpenDate).getTime() : 0;
+  const regDeadline = registrationDeadline ? new Date(registrationDeadline).getTime() : 0;
+  const start = startDate ? new Date(startDate).getTime() : 0;
+  const end = endDate ? new Date(endDate).getTime() : start + 86400000;
+
+  // 1. Check if dates are unannounced
+  if (!start && !regDeadline) {
+    return getStatusBadgeConfig('unannounced');
+  }
+
+  // 2. Check if completed
+  if (end && now > end) {
+    return getStatusBadgeConfig('completed');
+  }
+
+  // 3. Check if ongoing (happening now)
+  if (start && now >= start && now <= end) {
+    return getStatusBadgeConfig('ongoing');
+  }
+
+  // 4. Check if registration not open yet
+  if (regOpen && now < regOpen) {
+    return getStatusBadgeConfig('not-open', regOpen - now);
+  }
+
+  // 5. Check if registration closing soon (< 48 hours)
+  if (regDeadline && now <= regDeadline) {
+    const msToDeadline = regDeadline - now;
+    if (msToDeadline <= 48 * 3600000) {
+      return getStatusBadgeConfig('closing-soon', msToDeadline);
+    } else {
+      return getStatusBadgeConfig('open', msToDeadline);
+    }
+  }
+
+  // 6. Check if registration passed but event start is upcoming
+  if (start && now < start) {
+    return getStatusBadgeConfig('upcoming', start - now);
+  }
+
+  return getStatusBadgeConfig('completed');
+}
+
+export function getStatusBadgeConfig(status: EventDateStatus, msDiff?: number): CalculatedStatus {
+  const countdownText = msDiff ? formatMsToCountdown(msDiff) : '';
+
+  switch (status) {
+    case 'closing-soon':
+      return {
+        status: 'closing-soon',
+        badgeEmoji: '🔴',
+        badgeLabel: 'Reg Closing Soon',
+        badgeBg: 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400',
+        badgeText: 'text-rose-600 dark:text-rose-400 font-bold',
+        countdownLabel: countdownText ? `Closing in ${countdownText}` : 'Closing Soon'
+      };
+    case 'open':
+      return {
+        status: 'open',
+        badgeEmoji: '🟢',
+        badgeLabel: 'Registration Open',
+        badgeBg: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400',
+        badgeText: 'text-emerald-600 dark:text-emerald-400 font-bold',
+        countdownLabel: countdownText ? `Closes in ${countdownText}` : 'Reg Open'
+      };
+    case 'upcoming':
+      return {
+        status: 'upcoming',
+        badgeEmoji: '🟡',
+        badgeLabel: 'Upcoming Event',
+        badgeBg: 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400',
+        badgeText: 'text-amber-600 dark:text-amber-400 font-bold',
+        countdownLabel: countdownText ? `Starts in ${countdownText}` : 'Upcoming'
+      };
+    case 'not-open':
+      return {
+        status: 'not-open',
+        badgeEmoji: '🔵',
+        badgeLabel: 'Reg Not Yet Open',
+        badgeBg: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-600 dark:text-cyan-400',
+        badgeText: 'text-cyan-600 dark:text-cyan-400 font-bold',
+        countdownLabel: countdownText ? `Opens in ${countdownText}` : 'Opening Soon'
+      };
+    case 'ongoing':
+      return {
+        status: 'ongoing',
+        badgeEmoji: '🟣',
+        badgeLabel: 'Ongoing Event (Live Today)',
+        badgeBg: 'bg-purple-500/10 border-purple-500/30 text-purple-600 dark:text-purple-400 animate-pulse',
+        badgeText: 'text-purple-600 dark:text-purple-400 font-bold',
+        countdownLabel: 'Happening Now Live! ⚡'
+      };
+    case 'completed':
+      return {
+        status: 'completed',
+        badgeEmoji: '⚫',
+        badgeLabel: 'Completed',
+        badgeBg: 'bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-500',
+        badgeText: 'text-slate-500 font-medium',
+        countdownLabel: 'Event Completed'
+      };
+    case 'unannounced':
+    default:
+      return {
+        status: 'unannounced',
+        badgeEmoji: '⚪',
+        badgeLabel: 'Dates Unannounced',
+        badgeBg: 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400',
+        badgeText: 'text-slate-400 font-medium',
+        countdownLabel: 'Dates TBD'
+      };
+  }
+}
+
+export function formatMsToCountdown(ms: number): string {
+  if (ms <= 0) return '00m 00s';
+  const days = Math.floor(ms / 86400000);
+  const hours = Math.floor((ms % 86400000) / 3600000);
+  const mins = Math.floor((ms % 3600000) / 60000);
+  const secs = Math.floor((ms % 60000) / 1000);
+
+  if (days > 0) return `${days}d ${hours}h ${mins}m`;
+  return `${hours}h ${mins}m ${secs}s`;
+}
+
+export function formatDateString(isoString?: string): string {
+  if (!isoString) return 'TBD';
+  try {
+    const d = new Date(isoString);
+    return d.toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  } catch {
+    return isoString;
+  }
+}
+
+export function formatTimeString(isoString?: string): string {
+  if (!isoString) return '';
+  try {
+    const d = new Date(isoString);
+    return d.toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+  } catch {
+    return '';
+  }
+}
