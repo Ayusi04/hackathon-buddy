@@ -1,0 +1,6 @@
+{
+  "name": "Hackathon Buddy",
+  "description": "Learn programming by building real projects, explore hackathons, match with teams, and build with AI guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
