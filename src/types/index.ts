@@ -28,6 +28,28 @@ export interface CommonError {
   solutionCode: string;
 }
 
+export interface ShortNote {
+  topic: string;
+  keyTakeaway: string;
+  essentialCodeOrCommand: string;
+  proTip: string;
+  pitfallToAvoid: string;
+}
+
+export interface VideoLecture {
+  id: string;
+  title: string;
+  youtubeId: string;
+  youtubeUrl: string;
+  channelName: string;
+  duration: string;
+  level: Level;
+  description: string;
+  topicsCovered: string[];
+  thumbnailUrl?: string;
+  isPopular?: boolean;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -40,6 +62,8 @@ export interface Lesson {
   installationGuide?: string;
   exercise?: Exercise;
   commonErrors?: CommonError[];
+  shortNotes?: ShortNote[];
+  videoLecture?: VideoLecture;
 }
 
 export interface LearningPath {
@@ -68,6 +92,8 @@ export interface LearningPath {
     url: string;
     type: 'Documentation' | 'Video' | 'Course' | 'Interactive';
   }[];
+  shortNotes?: ShortNote[];
+  videoLectures?: VideoLecture[];
 }
 
 export interface Hackathon {

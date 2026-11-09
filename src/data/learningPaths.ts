@@ -19,6 +19,29 @@ export const LEARNING_PATHS: LearningPath[] = [
       'Create a new Vite React app: run `npm create vite@latest my-app -- --template react-ts`.',
       'Navigate to project folder `cd my-app`, run `npm install`, and launch dev server with `npm run dev`.'
     ],
+    shortNotes: [
+      {
+        topic: 'Semantic HTML5 Layout',
+        keyTakeaway: 'Always use semantic tags (<header>, <main>, <article>, <button>) instead of endless unsemantic <div> elements for accessibility and SEO.',
+        essentialCodeOrCommand: '<main>\n  <article>\n    <h2>Project Title</h2>\n  </article>\n</main>',
+        proTip: 'Buttons must always be <button> elements with type="button" to support keyboard Tab focus.',
+        pitfallToAvoid: 'Never use <div onClick={...}> without role="button" or tabIndex={0}.'
+      },
+      {
+        topic: 'Flexbox Centering Snippet',
+        keyTakeaway: 'Mastering flexbox alignment lets you build responsive cards, headers, and hero banners effortlessly.',
+        essentialCodeOrCommand: '.center-container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}',
+        proTip: 'Use gap-4 in Tailwind CSS instead of manual child margins.',
+        pitfallToAvoid: 'Do not forget flex-wrap: wrap on small screen mobile navigation.'
+      },
+      {
+        topic: 'React State Immutability',
+        keyTakeaway: 'In React, state must be treated as read-only. Always create a new object or array copy when updating state.',
+        essentialCodeOrCommand: '// Correct React array state update:\nsetItems(prev => [...prev, newItem]);',
+        proTip: 'Use array.map() to update specific items without mutating the array.',
+        pitfallToAvoid: 'Never write state.push(item) — React will not re-render the screen!'
+      }
+    ],
     lessons: [
       {
         id: 'web-101',
@@ -185,6 +208,43 @@ export function useHackathonTimer(targetDate: string) {
       { name: 'MDN Web Docs — HTML & CSS', url: 'https://developer.mozilla.org', type: 'Documentation' },
       { name: 'React Official Documentation', url: 'https://react.dev', type: 'Documentation' },
       { name: 'Tailwind CSS Documentation', url: 'https://tailwindcss.com', type: 'Documentation' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-web-1',
+        title: 'HTML & CSS Full Course for Beginners (2026)',
+        youtubeId: 'kUMe1FH4CHE',
+        youtubeUrl: 'https://www.youtube.com/watch?v=kUMe1FH4CHE',
+        channelName: 'freeCodeCamp.org',
+        duration: '4 hours 15 mins',
+        level: 'Beginner',
+        description: 'Master HTML5 semantic elements, CSS selectors, Flexbox, CSS Grid, and responsive web layouts from absolute scratch.',
+        topicsCovered: ['HTML Elements & Semantics', 'CSS Selectors & Box Model', 'Flexbox Centering', 'CSS Grid Layouts', 'Responsive Mobile Design'],
+        isPopular: true
+      },
+      {
+        id: 'yt-web-2',
+        title: 'Modern JavaScript Crash Course for Developers',
+        youtubeId: 'w7ejDZ8SWv8',
+        youtubeUrl: 'https://www.youtube.com/watch?v=w7ejDZ8SWv8',
+        channelName: 'Traversy Media',
+        duration: '1 hour 40 mins',
+        level: 'Intermediate',
+        description: 'Complete breakdown of modern ES6+ JavaScript, DOM events, arrow functions, promises, async/await, and Fetch API.',
+        topicsCovered: ['ES6+ Arrow Functions', 'DOM Manipulation', 'Event Listeners', 'Async/Await & Promises', 'API Data Fetching']
+      },
+      {
+        id: 'yt-web-3',
+        title: 'React 19 & Tailwind CSS SaaS Architecture',
+        youtubeId: 'bMknfKXIFA8',
+        youtubeUrl: 'https://www.youtube.com/watch?v=bMknfKXIFA8',
+        channelName: 'Fireship',
+        duration: '2 hours 10 mins',
+        level: 'Advanced',
+        description: 'Learn modern React component composition, custom hooks, state management, Vite build tools, and Tailwind CSS v4 styling.',
+        topicsCovered: ['React 19 Features', 'useState & useEffect', 'Custom Hooks', 'Tailwind CSS Utility Design', 'Production Build & Deploy'],
+        isPopular: true
+      }
     ]
   },
   {
@@ -204,6 +264,22 @@ export function useHackathonTimer(targetDate: string) {
       'Initialize a mobile project: `npx create-expo-app HackathonMobileApp`.',
       'Download Expo Go app on your physical iPhone or Android phone.',
       'Run `npx expo start` and scan the QR code to see your app live on mobile!'
+    ],
+    shortNotes: [
+      {
+        topic: 'React Native Text Component Rule',
+        keyTakeaway: 'In React Native, all string text MUST be wrapped inside a <Text> component.',
+        essentialCodeOrCommand: '// Correct React Native markup:\n<View><Text>Hello Mobile!</Text></View>',
+        proTip: 'Use <TouchableOpacity> or <Pressable> for touch buttons with tactile feedback.',
+        pitfallToAvoid: 'Never place raw text directly inside a <View> container.'
+      },
+      {
+        topic: 'Expo CLI Instant Mobile Testing',
+        keyTakeaway: 'Expo Go lets you test iOS and Android apps on physical phones without Xcode or Android Studio.',
+        essentialCodeOrCommand: 'npx create-expo-app MyMobileApp\nnpx expo start',
+        proTip: 'Press "r" in the terminal to trigger instant hot reload on your phone.',
+        pitfallToAvoid: 'Make sure your phone and laptop are connected to the same WiFi network.'
+      }
     ],
     lessons: [
       {
@@ -252,6 +328,43 @@ Use \`<View>\`, \`<Text>\`, \`<TouchableOpacity>\`, and \`<FlatList>\` for touch
     resources: [
       { name: 'Expo Documentation', url: 'https://docs.expo.dev', type: 'Documentation' },
       { name: 'React Native Docs', url: 'https://reactnative.dev', type: 'Documentation' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-app-1',
+        title: 'Flutter Mobile App Development Course for Beginners',
+        youtubeId: 'VPvVD8t02U8',
+        youtubeUrl: 'https://www.youtube.com/watch?v=VPvVD8t02U8',
+        channelName: 'freeCodeCamp.org',
+        duration: '3 hours 30 mins',
+        level: 'Beginner',
+        description: 'Learn Dart programming and build cross-platform mobile apps for iOS and Android using Flutter widgets.',
+        topicsCovered: ['Dart Syntax', 'Stateless & Stateful Widgets', 'Material UI Layouts', 'Navigation & Routes', 'Mobile State Management'],
+        isPopular: true
+      },
+      {
+        id: 'yt-app-2',
+        title: 'React Native & Expo Crash Course',
+        youtubeId: '0-S5a0eXPoc',
+        youtubeUrl: 'https://www.youtube.com/watch?v=0-S5a0eXPoc',
+        channelName: 'Programming with Mosh',
+        duration: '2 hours 15 mins',
+        level: 'Intermediate',
+        description: 'Build native iOS and Android mobile apps using React, Expo CLI, native components, and touch handling.',
+        topicsCovered: ['Expo Go Mobile Setup', 'Native UI Components', 'Touch Feedback', 'AsyncStorage Data', 'Deploying to App Stores']
+      },
+      {
+        id: 'yt-app-3',
+        title: 'Android App Development with Kotlin & Jetpack Compose',
+        youtubeId: 'x0uinJvhNxI',
+        youtubeUrl: 'https://www.youtube.com/watch?v=x0uinJvhNxI',
+        channelName: 'Philipp Lackner',
+        duration: '3 hours 45 mins',
+        level: 'Advanced',
+        description: 'Master native Android development with modern Kotlin syntax, Jetpack Compose UI, Room Database, and Coroutines.',
+        topicsCovered: ['Kotlin Basics', 'Jetpack Compose Declarative UI', 'Room Local Database', 'Coroutines & Flow', 'Clean Architecture'],
+        isPopular: true
+      }
     ]
   },
   {
@@ -271,6 +384,22 @@ Use \`<View>\`, \`<Text>\`, \`<TouchableOpacity>\`, and \`<FlatList>\` for touch
       'Get a Gemini API Key from Google AI Studio.',
       'Set `GEMINI_API_KEY` in environment variables.',
       'Run your first `ai.models.generateContent({ model: "gemini-3.8-flash", contents: "Hello AI!" })` call.'
+    ],
+    shortNotes: [
+      {
+        topic: 'Gemini API Server-Side Security Rule',
+        keyTakeaway: 'Always call Gemini API from server-side Express code to keep process.env.GEMINI_API_KEY secure.',
+        essentialCodeOrCommand: 'import { GoogleGenAI } from "@google/genai";\nconst ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });',
+        proTip: 'Set User-Agent: "aistudio-build" in httpOptions for proper request telemetry.',
+        pitfallToAvoid: 'Never import @google/genai or put GEMINI_API_KEY in client React code!'
+      },
+      {
+        topic: 'System Instruction vs User Prompt',
+        keyTakeaway: 'System instructions define the AI persona and strict output constraints, while user prompts pass dynamic input.',
+        essentialCodeOrCommand: 'await ai.models.generateContent({\n  model: "gemini-3.8-flash",\n  contents: userCode,\n  config: { systemInstruction: "You are a code auditor." }\n});',
+        proTip: 'Use responseMimeType: "application/json" to force valid JSON output schemas.',
+        pitfallToAvoid: 'Do not use deprecated gemini-1.5 or gemini-2.0 model names.'
+      }
     ],
     lessons: [
       {
@@ -354,6 +483,43 @@ console.log(response.text);
     resources: [
       { name: 'Google GenAI SDK Docs', url: 'https://github.com/google-gemini/deprecations', type: 'Documentation' },
       { name: 'Google AI Studio Console', url: 'https://aistudio.google.com', type: 'Interactive' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-ai-1',
+        title: 'Machine Learning & AI Course for Beginners',
+        youtubeId: 'i_LwzRVP7bg',
+        youtubeUrl: 'https://www.youtube.com/watch?v=i_LwzRVP7bg',
+        channelName: 'freeCodeCamp.org',
+        duration: '4 hours',
+        level: 'Beginner',
+        description: 'Learn foundational Machine Learning concepts, supervised/unsupervised learning, Scikit-Learn, classification, and regression.',
+        topicsCovered: ['Machine Learning Basics', 'Scikit-Learn Python', 'Linear Regression', 'Decision Trees & Random Forests', 'Model Accuracy Evaluation'],
+        isPopular: true
+      },
+      {
+        id: 'yt-ai-2',
+        title: 'PyTorch & Deep Learning Complete Bootcamp',
+        youtubeId: 'PuOVqP_cjkE',
+        youtubeUrl: 'https://www.youtube.com/watch?v=PuOVqP_cjkE',
+        channelName: 'Aladdin Persson',
+        duration: '2 hours 40 mins',
+        level: 'Intermediate',
+        description: 'Build neural networks from scratch using PyTorch, GPU acceleration, activation functions, loss optimizers, and image classification.',
+        topicsCovered: ['PyTorch Tensors', 'Neural Network Architecture', 'Loss Functions & SGD', 'Convolutional Networks (CNN)', 'Model Saving & Inference']
+      },
+      {
+        id: 'yt-ai-3',
+        title: 'Generative AI & LLM Engineering with Gemini API',
+        youtubeId: 'aircAruvnKk',
+        youtubeUrl: 'https://www.youtube.com/watch?v=aircAruvnKk',
+        channelName: '3Blue1Brown',
+        duration: '1 hour 45 mins',
+        level: 'Advanced',
+        description: 'Understand Large Language Models, Transformer neural networks, Vector Embeddings, RAG architecture, and Gemini API integration.',
+        topicsCovered: ['Transformer Neural Networks', 'Vector Embeddings', 'System Instructions & Function Calling', 'RAG (Retrieval-Augmented Generation)', 'Gemini SDK Server Patterns'],
+        isPopular: true
+      }
     ]
   },
   {
@@ -373,6 +539,22 @@ console.log(response.text);
       'Create virtual environment: `python -m venv venv`.',
       'Activate venv: `source venv/bin/activate` (Mac/Linux) or `venv\\Scripts\\activate` (Windows).',
       'Install essential packages: `pip install requests flask pandas`.'
+    ],
+    shortNotes: [
+      {
+        topic: 'PEP 8 Indentation Discipline',
+        keyTakeaway: 'Python uses whitespace indentation instead of curly braces. Always use 4 spaces per block level.',
+        essentialCodeOrCommand: 'def check_score(score):\n    if score >= 90:\n        return "Pass"',
+        proTip: 'Configure VS Code "Editor: Tab Size" to 4 and enable "Render Whitespace".',
+        pitfallToAvoid: 'Never mix tabs and spaces in the same Python file (causes IndentationError).'
+      },
+      {
+        topic: 'Python List Comprehension',
+        keyTakeaway: 'List comprehensions provide a clean 1-line syntax to filter or transform lists.',
+        essentialCodeOrCommand: 'prizes = [500, 1500, 2500]\nbig_prizes = [p for p in prizes if p >= 1000]',
+        proTip: 'List comprehensions run faster than traditional `for` loops in CPython.',
+        pitfallToAvoid: 'Do not write nested list comprehensions over 2 levels deep (hurts readability).'
+      }
     ],
     lessons: [
       {
@@ -454,6 +636,43 @@ print(get_big_prizes([500, 1500, 2500, 800]))`
     resources: [
       { name: 'Official Python Tutorial', url: 'https://docs.python.org/3/tutorial/', type: 'Documentation' },
       { name: 'Automate the Boring Stuff with Python', url: 'https://automatetheboringstuff.com', type: 'Course' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-py-1',
+        title: 'Python for Beginners - Complete Programming Course',
+        youtubeId: 'rfscVS0vtbw',
+        youtubeUrl: 'https://www.youtube.com/watch?v=rfscVS0vtbw',
+        channelName: 'freeCodeCamp.org',
+        duration: '4 hours 30 mins',
+        level: 'Beginner',
+        description: 'Learn Python programming from scratch: data types, loops, lists, dictionaries, functions, modules, and error handling.',
+        topicsCovered: ['Python Syntax & Variables', 'If-Else & Loops', 'Lists, Dicts & Tuples', 'Functions & Return Values', 'File Input/Output'],
+        isPopular: true
+      },
+      {
+        id: 'yt-py-2',
+        title: 'Python OOP & Advanced Data Structures',
+        youtubeId: 'kqtD5dpn9C8',
+        youtubeUrl: 'https://www.youtube.com/watch?v=kqtD5dpn9C8',
+        channelName: 'Programming with Mosh',
+        duration: '1 hour 50 mins',
+        level: 'Intermediate',
+        description: 'Deep dive into Object-Oriented Programming in Python: Classes, Inheritance, Encapsulation, Decorators, and Generators.',
+        topicsCovered: ['Classes & Constructors (__init__)', 'Inheritance & Polymorphism', 'Python Decorators', 'Generators & Iterators', 'Custom Exceptions']
+      },
+      {
+        id: 'yt-py-3',
+        title: 'Python Web Scraping, APIs & Automation Masterclass',
+        youtubeId: '_uQrJ0TkZlc',
+        youtubeUrl: 'https://www.youtube.com/watch?v=_uQrJ0TkZlc',
+        channelName: 'Tech With Tim',
+        duration: '2 hours 15 mins',
+        level: 'Advanced',
+        description: 'Build web scrapers and automation bots with BeautifulSoup, Selenium, FastAPI, and asynchronous Python tasks.',
+        topicsCovered: ['BeautifulSoup Web Scraping', 'FastAPI REST Services', 'Asyncio Concurrency', 'Automated Bot Scripts', 'API Authentication'],
+        isPopular: true
+      }
     ]
   },
   {
@@ -472,6 +691,15 @@ print(get_big_prizes([500, 1500, 2500, 800]))`
       'For Web Games: install Phaser or Three.js (`npm install phaser three`).',
       'For 2D Canvas: no installation needed! Open any browser HTML file.',
       'For Unity: Install Unity Hub from unity.com and select 2D/3D LTS version.'
+    ],
+    shortNotes: [
+      {
+        topic: 'The HTML5 Canvas Clear Frame Rule',
+        keyTakeaway: 'Always clear the entire canvas buffer with ctx.clearRect(0,0,width,height) before drawing the new frame position.',
+        essentialCodeOrCommand: 'function loop() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n  drawPlayer();\n  requestAnimationFrame(loop);\n}',
+        proTip: 'Use requestAnimationFrame instead of setInterval for smooth 60fps rendering.',
+        pitfallToAvoid: 'Forgetting clearRect leaves visual sprite trails across the screen.'
+      }
     ],
     lessons: [
       {
@@ -521,6 +749,42 @@ A game loop updates object positions 60 times per second and renders the scene.`
     resources: [
       { name: 'Phaser 3 Documentation', url: 'https://phaser.io', type: 'Documentation' },
       { name: 'MDN 2D Game Development', url: 'https://developer.mozilla.org', type: 'Documentation' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-game-1',
+        title: 'Unity 2D & 3D Game Development for Complete Beginners',
+        youtubeId: 'gB1F9G0JXOo',
+        youtubeUrl: 'https://www.youtube.com/watch?v=gB1F9G0JXOo',
+        channelName: 'Brackeys',
+        duration: '3 hours',
+        level: 'Beginner',
+        description: 'Create your first 2D/3D video game in Unity using C# scripts, Rigidbodies, Colliders, Physics, and Game Loop events.',
+        topicsCovered: ['Unity Interface', 'C# Scripting Basics', 'Rigidbodies & Collisions', 'Game Physics', 'Creating UI & Main Menu'],
+        isPopular: true
+      },
+      {
+        id: 'yt-game-2',
+        title: 'Godot 4 Engine Full Course - Build 2D & 3D Games',
+        youtubeId: 'LOhfqjmasi0',
+        youtubeUrl: 'https://www.youtube.com/watch?v=LOhfqjmasi0',
+        channelName: 'Clear Code',
+        duration: '4 hours 20 mins',
+        level: 'Intermediate',
+        description: 'Learn the lightweight open-source Godot 4 engine, GDScript syntax, Scene Trees, Nodes, Animations, and Audio Manager.',
+        topicsCovered: ['Godot 4 Architecture', 'GDScript Syntax', 'Scene Tree & Nodes', 'Tilemaps & 2D Physics', 'Particle Effects & Sound']
+      },
+      {
+        id: 'yt-game-3',
+        title: 'Unreal Engine 5 Game Architecture & C++',
+        youtubeId: 'XtQMytORBmM',
+        youtubeUrl: 'https://www.youtube.com/watch?v=XtQMytORBmM',
+        channelName: 'Unreal Sensei',
+        duration: '5 hours',
+        level: 'Advanced',
+        description: 'Build AAA-grade 3D environments and gameplay in Unreal Engine 5 with Blueprints visual scripting and native C++ logic.',
+        topicsCovered: ['UE5 Interface', 'Lumen Dynamic Lighting', 'Blueprint Visual Scripting', 'C++ Actor Classes', 'Landscape & Material Design']
+      }
     ]
   },
   {
@@ -539,6 +803,15 @@ A game loop updates object positions 60 times per second and renders the scene.`
       'Download Figma Desktop app or use directly in browser.',
       'Install Figma plugins: Unsplash, Lucide Icons, Auto Layout utilities.',
       'Learn the shortcut keys: `F` for Frame, `R` for Rectangle, `T` for Text, `Shift + A` for Auto Layout.'
+    ],
+    shortNotes: [
+      {
+        topic: '60-30-10 Color Allocation Discipline',
+        keyTakeaway: 'Distribute UI colors intentionally: 60% dominant neutral canvas, 30% structural cards/surfaces, 10% accent CTA buttons.',
+        essentialCodeOrCommand: '/* 60-30-10 Example */\nCanvas: #0F172A (60%)\nCards:  #1E293B (30%)\nCTA:    #06B6D4 (10%)',
+        proTip: 'Use WCAG AA contrast tools to verify body text has at least 4.5:1 contrast against card background.',
+        pitfallToAvoid: 'Never use color alone to signal active state (always pair with explicit text or icon).'
+      }
     ],
     lessons: [
       {
@@ -590,6 +863,43 @@ A game loop updates object positions 60 times per second and renders the scene.`
     resources: [
       { name: 'Figma Learn & Tutorials', url: 'https://help.figma.com', type: 'Documentation' },
       { name: 'Refactoring UI Guide', url: 'https://www.refactoringui.com', type: 'Course' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-ux-1',
+        title: 'Figma UI/UX Design Full Course for Beginners',
+        youtubeId: 'c9Wg6Cb_YlU',
+        youtubeUrl: 'https://www.youtube.com/watch?v=c9Wg6Cb_YlU',
+        channelName: 'Bring Your Own Laptop',
+        duration: '3 hours 30 mins',
+        level: 'Beginner',
+        description: 'Master Figma wireframing, Auto Layout, Color Styles, Components, and interactive click-through prototypes.',
+        topicsCovered: ['Figma Interface & Tools', 'Auto Layout Rules', 'Color Palette & Typography', 'Reusable Components', 'Click-Through Prototypes'],
+        isPopular: true
+      },
+      {
+        id: 'yt-ux-2',
+        title: 'Modern UI/UX Design Fundamentals & Color Theory',
+        youtubeId: 'JWqGZ0mH30A',
+        youtubeUrl: 'https://www.youtube.com/watch?v=JWqGZ0mH30A',
+        channelName: 'DesignCourse',
+        duration: '2 hours 10 mins',
+        level: 'Intermediate',
+        description: 'Deep dive into visual hierarchy, white space discipline, typography pairing, dark mode design, and usability testing.',
+        topicsCovered: ['Visual Hierarchy', 'White Space & Padding', 'Typography Pairing', 'Dark Mode Gradients', 'Usability Principles']
+      },
+      {
+        id: 'yt-ux-3',
+        title: 'Design Systems & Interactive Micro-Animations in Figma',
+        youtubeId: 'FTl7gG3Z0g8',
+        youtubeUrl: 'https://www.youtube.com/watch?v=FTl7gG3Z0g8',
+        channelName: 'Flux Academy',
+        duration: '1 hour 45 mins',
+        level: 'Advanced',
+        description: 'Build robust enterprise design systems, tokenized UI libraries, Smart Animate micro-interactions, and developer handoffs.',
+        topicsCovered: ['Design Token Architecture', 'Component Variants', 'Figma Smart Animate', 'Micro-Interactions', 'Developer Handoff Workflow'],
+        isPopular: true
+      }
     ]
   },
   {
@@ -609,6 +919,15 @@ A game loop updates object positions 60 times per second and renders the scene.`
       'Install core packages: `npm install express dotenv cors`.',
       'Install dev tools: `npm install -D tsx typescript @types/express`.',
       'Create `server.ts` and run `npx tsx server.ts`.'
+    ],
+    shortNotes: [
+      {
+        topic: 'Express JSON Middleware Requirement',
+        keyTakeaway: 'Always add app.use(express.json()); BEFORE your API route definitions in Express.',
+        essentialCodeOrCommand: 'const app = express();\napp.use(express.json()); // Essential for req.body parsing',
+        proTip: 'Use cors() middleware to allow local frontend ports to call your Express backend.',
+        pitfallToAvoid: 'Forgetting express.json() causes req.body to return undefined on POST requests!'
+      }
     ],
     lessons: [
       {
@@ -675,6 +994,43 @@ app.post('/api/hackathons', (req, res) => {
     resources: [
       { name: 'Express.js Documentation', url: 'https://expressjs.com', type: 'Documentation' },
       { name: 'Node.js Documentation', url: 'https://nodejs.org', type: 'Documentation' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-back-1',
+        title: 'Node.js & Express.js Full Course for Beginners',
+        youtubeId: 'Oe421EPjeBE',
+        youtubeUrl: 'https://www.youtube.com/watch?v=Oe421EPjeBE',
+        channelName: 'freeCodeCamp.org',
+        duration: '4 hours',
+        level: 'Beginner',
+        description: 'Build backend REST APIs with Node.js modules, Express routing, HTTP request handling, middleware, and environment config.',
+        topicsCovered: ['Node.js Event Loop', 'Express Router', 'HTTP Verbs (GET, POST, PUT, DELETE)', 'Custom Middleware', 'JSON Body Parsing'],
+        isPopular: true
+      },
+      {
+        id: 'yt-back-2',
+        title: 'PostgreSQL & SQL Database Design Masterclass',
+        youtubeId: 'HXV3zeQKqGY',
+        youtubeUrl: 'https://www.youtube.com/watch?v=HXV3zeQKqGY',
+        channelName: 'Hussein Nasser',
+        duration: '2 hours 15 mins',
+        level: 'Intermediate',
+        description: 'Master relational SQL database design, normalization, foreign keys, indexing performance, and ORM integration.',
+        topicsCovered: ['SQL Queries & Joins', 'Database Schema Design', 'Foreign Keys & Constraints', 'B-Tree Indexing', 'ORM Integration (Drizzle/Prisma)']
+      },
+      {
+        id: 'yt-back-3',
+        title: 'Microservices Architecture & Production Security',
+        youtubeId: '7S_tz1z_54A',
+        youtubeUrl: 'https://www.youtube.com/watch?v=7S_tz1z_54A',
+        channelName: 'Fireship',
+        duration: '1 hour 40 mins',
+        level: 'Advanced',
+        description: 'Learn microservices architecture, JWT authentication, Docker containerization, WebSockets, and server deployment.',
+        topicsCovered: ['JWT Bearer Tokens', 'Docker Containers & Compose', 'WebSocket Realtime Server', 'Rate Limiting & CORS', 'Cloud Server Deployment'],
+        isPopular: true
+      }
     ]
   },
   {
@@ -692,6 +1048,15 @@ app.post('/api/hackathons', (req, res) => {
       'Download Burp Suite from portswigger.net.',
       'Install Python for writing security scripts.',
       'Practice on OWASP Juice Shop or TryHackMe rooms.'
+    ],
+    shortNotes: [
+      {
+        topic: 'Preventing XSS Script Injections',
+        keyTakeaway: 'Never render raw untrusted user input directly via innerHTML or unescaped HTML elements.',
+        essentialCodeOrCommand: '// Safe DOM rendering:\nelement.textContent = userInput; // Escapes HTML tags',
+        proTip: 'Always add `.env` to `.gitignore` before committing code to public GitHub repos.',
+        pitfallToAvoid: 'Never push AWS or Gemini API secret keys to public repositories.'
+      }
     ],
     lessons: [
       {
@@ -748,6 +1113,43 @@ element.textContent = userInput;
     resources: [
       { name: 'OWASP Top Ten Web Application Risks', url: 'https://owasp.org/www-project-top-ten/', type: 'Documentation' },
       { name: 'PortSwigger Web Security Academy', url: 'https://portswigger.net/web-security', type: 'Course' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-sec-1',
+        title: 'Introduction to Cybersecurity & Ethical Hacking',
+        youtubeId: '3Kq1MIfTWCE',
+        youtubeUrl: 'https://www.youtube.com/watch?v=3Kq1MIfTWCE',
+        channelName: 'freeCodeCamp.org',
+        duration: '3 hours',
+        level: 'Beginner',
+        description: 'Learn security fundamentals, networking basics, OWASP Top 10 web vulnerabilities, hashing, encryption, and Linux CLI.',
+        topicsCovered: ['Cybersecurity Fundamentals', 'OWASP Top 10 Overview', 'Symmetric & Asymmetric Encryption', 'Linux Terminal Basics', 'Password Security & Hashing'],
+        isPopular: true
+      },
+      {
+        id: 'yt-sec-2',
+        title: 'Web Application Penetration Testing & Bug Bounty',
+        youtubeId: 'bPVaOlJ6ln0',
+        youtubeUrl: 'https://www.youtube.com/watch?v=bPVaOlJ6ln0',
+        channelName: 'NetworkChuck',
+        duration: '2 hours 30 mins',
+        level: 'Intermediate',
+        description: 'Hands-on web app security testing: SQL Injection (SQLi), Cross-Site Scripting (XSS), CSRF, and Burp Suite proxy configuration.',
+        topicsCovered: ['Burp Suite Proxy Setup', 'SQL Injection Exploitation', 'Cross-Site Scripting (XSS)', 'Session Hijacking', 'Vulnerability Remediation']
+      },
+      {
+        id: 'yt-sec-3',
+        title: 'Network Traffic Analysis & Defense Masterclass',
+        youtubeId: 'inWWhr5tnEA',
+        youtubeUrl: 'https://www.youtube.com/watch?v=inWWhr5tnEA',
+        channelName: 'David Bombal',
+        duration: '3 hours 45 mins',
+        level: 'Advanced',
+        description: 'Analyze network packets with Wireshark, configure firewall rules, implement Zero Trust architecture, and draft incident response reports.',
+        topicsCovered: ['Wireshark Packet Capture', 'TCP/IP Handshake Analysis', 'Firewalls & IDS/IPS', 'Zero Trust Architecture', 'Incident Response Playbooks'],
+        isPopular: true
+      }
     ]
   },
   {
@@ -765,6 +1167,15 @@ element.textContent = userInput;
       'Install Python 3.10+.',
       'Install Data Science toolkit: `pip install pandas numpy matplotlib seaborn jupyter`.',
       'Start Jupyter Notebook server: `jupyter notebook` in your project folder.'
+    ],
+    shortNotes: [
+      {
+        topic: 'Pandas DataFrame Headers Cleaning',
+        keyTakeaway: 'Always strip trailing whitespace from CSV column headers before filtering or grouping data.',
+        essentialCodeOrCommand: 'import pandas as pd\ndf = pd.read_csv("data.csv")\ndf.columns = df.columns.str.strip()',
+        proTip: 'Enforce font-variant-numeric: tabular-nums in CSS for data table columns.',
+        pitfallToAvoid: 'Never mix string and float data types inside the same numeric column.'
+      }
     ],
     lessons: [
       {
@@ -822,6 +1233,43 @@ print(top_projects.head())
     resources: [
       { name: 'Pandas Official Documentation', url: 'https://pandas.pydata.org', type: 'Documentation' },
       { name: 'Kaggle Datasets & Courses', url: 'https://www.kaggle.com', type: 'Interactive' }
+    ],
+    videoLectures: [
+      {
+        id: 'yt-ds-1',
+        title: 'Data Science for Beginners - Full Python Course',
+        youtubeId: 'ua-CiDNNj30',
+        youtubeUrl: 'https://www.youtube.com/watch?v=ua-CiDNNj30',
+        channelName: 'freeCodeCamp.org',
+        duration: '5 hours',
+        level: 'Beginner',
+        description: 'Master the Python data stack: NumPy N-dimensional arrays, Pandas DataFrames, and Matplotlib data visualization.',
+        topicsCovered: ['Python Data Stack Overview', 'NumPy Vectorized Operations', 'Pandas DataFrame Filtering', 'Matplotlib Plotting', 'Jupyter Notebook Setup'],
+        isPopular: true
+      },
+      {
+        id: 'yt-ds-2',
+        title: 'Pandas Data Cleaning & Analysis Masterclass',
+        youtubeId: 'GPVsHOlRBBI',
+        youtubeUrl: 'https://www.youtube.com/watch?v=GPVsHOlRBBI',
+        channelName: 'Keith Galli',
+        duration: '2 hours 15 mins',
+        level: 'Intermediate',
+        description: 'Real-world data cleaning: handling missing values, string manipulation, Groupby aggregations, and merging complex datasets.',
+        topicsCovered: ['Handling NaN Missing Data', 'String Parsing & Formatting', 'Groupby Aggregations', 'Merging & Joining DataFrames', 'Exporting CSV & Excel']
+      },
+      {
+        id: 'yt-ds-3',
+        title: 'Exploratory Data Analysis & Streamlit Interactive Apps',
+        youtubeId: 'LHBE6Q9XlzI',
+        youtubeUrl: 'https://www.youtube.com/watch?v=LHBE6Q9XlzI',
+        channelName: 'Ken Jee',
+        duration: '2 hours 40 mins',
+        level: 'Advanced',
+        description: 'Perform EDA with Seaborn statistical plots and turn raw data into interactive live web dashboards using Streamlit.',
+        topicsCovered: ['Statistical Correlation Heatmaps', 'Seaborn Distribution Plots', 'Streamlit Web App Framework', 'Deploying Data Dashboards', 'Executive Summary Insights'],
+        isPopular: true
+      }
     ]
   }
 ];
