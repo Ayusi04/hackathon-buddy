@@ -1,0 +1,570 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public and academic student profile record indexed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "college": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "course": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "academicYear": {
+          "type": "string",
+          "enum": ["1st Year", "2nd Year", "3rd Year", "4th Year", "Postgraduate", "PhD / Research", "Graduate"]
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "skills": {
+          "type": "array",
+          "description": "Student technical skills (max 25 items)."
+        },
+        "interests": {
+          "type": "array",
+          "description": "Student learning areas of interest (max 25 items)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["STUDENT", "ADMIN"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "college", "course", "academicYear", "role", "createdAt", "updatedAt"]
+    },
+    "PrivateAccountInfo": {
+      "title": "PrivateAccountInfo",
+      "description": "Strictly isolated PII and authentication preferences for a single user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "providerIds": {
+          "type": "array",
+          "description": "Linked Firebase authentication provider identifiers (max 10)."
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"]
+        },
+        "rememberMe": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "emailVerified", "theme", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted server-managed marker granting administrative access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "UserWorkspaceState": {
+      "title": "UserWorkspaceState",
+      "description": "Per-user learning progress, bookmarks, saved hackathons, and followed institution.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedLessons": {
+          "type": "array"
+        },
+        "watchedVideos": {
+          "type": "array"
+        },
+        "bookmarkedTools": {
+          "type": "array"
+        },
+        "savedEventIds": {
+          "type": "array"
+        },
+        "customCalendarEvents": {
+          "type": "array"
+        },
+        "followedInstitutionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "activeConversationId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "activeSandboxProjectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "updatedAt"]
+    },
+    "ChatConversation": {
+      "title": "ChatConversation",
+      "description": "Personal AI Buddy conversation thread owned by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["mentor", "code", "project", "learn"]
+        },
+        "messages": {
+          "type": "array"
+        },
+        "clientUpdatedAt": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "title", "mode", "messages", "createdAt", "updatedAt"]
+    },
+    "StudyRoadmap": {
+      "title": "StudyRoadmap",
+      "description": "Personal generated Study Roadmap owned by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "completed"]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "subject", "level", "status", "payload", "createdAt", "updatedAt"]
+    },
+    "SandboxProjectDoc": {
+      "title": "SandboxProjectDoc",
+      "description": "Code Sandbox saved project owned by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "projectType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "name", "projectType", "payload", "createdAt", "updatedAt"]
+    },
+    "BugHistoryEntry": {
+      "title": "BugHistoryEntry",
+      "description": "AI Bug Troubleshooter diagnostic report saved by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "language", "summary", "payload", "createdAt", "updatedAt"]
+    },
+    "EventReminderDoc": {
+      "title": "EventReminderDoc",
+      "description": "Hackathon or tech event deadline reminder saved by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hackathonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "hackathonTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "hackathonId", "hackathonTitle", "payload", "createdAt", "updatedAt"]
+    },
+    "ProjectIdeaDoc": {
+      "title": "ProjectIdeaDoc",
+      "description": "Student's saved project idea or hackathon pitch.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "techStack": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "title", "description", "createdAt", "updatedAt"]
+    },
+    "ShowcaseProjectDoc": {
+      "title": "ShowcaseProjectDoc",
+      "description": "Community showcase project submitted by a verified student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 4000
+        },
+        "techStack": {
+          "type": "array"
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "demoUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "likes": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "title", "author", "description", "techStack", "likes", "createdAt", "updatedAt"]
+    },
+    "PlatformContentDoc": {
+      "title": "PlatformContentDoc",
+      "description": "Admin-managed announcements, curated hackathons, and approved learning resources.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["announcement", "event", "resource"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 220
+        },
+        "body": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 3000
+        },
+        "link": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "kind", "title", "body", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student public/academic profile metadata (no PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateAccountInfo" },
+      "description": "Strictly owner-isolated PII and account settings."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Server-managed admin permission markers."
+    },
+    "/users/{userId}/workspace/{docId}": {
+      "schema": { "$ref": "#/entities/UserWorkspaceState" },
+      "description": "User-scoped learning progress, tool bookmarks, saved events, and active IDs."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/ChatConversation" },
+      "description": "User-scoped AI Buddy chat conversations."
+    },
+    "/users/{userId}/roadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/StudyRoadmap" },
+      "description": "User-scoped generated Study Roadmaps."
+    },
+    "/users/{userId}/sandboxProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/SandboxProjectDoc" },
+      "description": "User-scoped Code Sandbox multi-file projects."
+    },
+    "/users/{userId}/bugHistory/{bugId}": {
+      "schema": { "$ref": "#/entities/BugHistoryEntry" },
+      "description": "User-scoped AI Bug Troubleshooter diagnostic history."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/EventReminderDoc" },
+      "description": "User-scoped Hackathon & Event reminders."
+    },
+    "/users/{userId}/projectIdeas/{ideaId}": {
+      "schema": { "$ref": "#/entities/ProjectIdeaDoc" },
+      "description": "User-scoped personal hackathon project ideas and pitches."
+    },
+    "/showcaseProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/ShowcaseProjectDoc" },
+      "description": "Verified student showcase projects shared with authenticated users."
+    },
+    "/platformContent/{itemId}": {
+      "schema": { "$ref": "#/entities/PlatformContentDoc" },
+      "description": "Admin-managed announcements, events, and approved resources."
+    }
+  }
+}

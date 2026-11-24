@@ -1,172 +1,558 @@
-import { useState, useEffect } from 'react';
-import { Play, Code2, Sparkles, RotateCcw, Copy, Check, Bug, Eye, Layout } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Play,
+  Square,
+  RotateCcw,
+  Code2,
+  Bug,
+  Eye,
+  FolderPlus,
+  Save,
+  Trash2,
+  Edit3,
+  Upload,
+  Download,
+  FilePlus,
+  X,
+  Check,
+  Sparkles,
+  Terminal,
+  SplitSquareHorizontal,
+  GitCompare,
+} from 'lucide-react';
+import {
+  BugReport,
+  ExecutionOutput,
+  FileLanguage,
+  ProjectType,
+  SandboxFile,
+  SandboxProject,
+  STARTER_TEMPLATES,
+  createProjectFromTemplate,
+  detectLanguageFromFilename,
+} from './playground/types';
+import { CodeEditor } from './playground/CodeEditor';
+import { LiveWebPreview } from './playground/LiveWebPreview';
+import { BugTroubleshooterPanel } from './playground/BugTroubleshooterPanel';
+import { useAuth } from '../context/AuthContext';
+import {
+  deleteUserSandboxProjectDoc,
+  loadUserSandboxProjects,
+  loadWorkspaceState,
+  saveUserSandboxProject,
+  saveWorkspaceStatePatch,
+} from '../services/userDataService';
+import { authFetch } from '../utils/authFetch';
 
 export function PlaygroundView() {
-  const templates = [
-    {
-      name: 'Hackathon Hero Card (HTML/CSS)',
-      language: 'html',
-      code: `<!DOCTYPE html>
-<html>
-<head>
-  <style>
-    body {
-      background: #0f172a;
-      color: #f8fafc;
-      font-family: system-ui, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 2rem;
-      border-radius: 1rem;
-      text-align: center;
-      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
-    }
-    .btn {
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 1rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h2 style="color: #38bdf8;">Hackathon Buddy Project</h2>
-    <p style="color: #94a3b8;">Build real-world projects in 24 hours.</p>
-    <button class="btn" onclick="alert('Ready to pitch!')">Launch Demo</button>
-  </div>
-</body>
-</html>`
-    },
-    {
-      name: 'Gemini API Server Starter (TypeScript)',
-      language: 'typescript',
-      code: `import express from 'express';
-import { GoogleGenAI } from '@google/genai';
+  const { firebaseUser } = useAuth();
+  const uid = firebaseUser?.uid || '';
 
-const app = express();
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const [projects, setProjects] = useState<SandboxProject[]>(() => [createProjectFromTemplate(STARTER_TEMPLATES[0])]);
+  const [activeProjectId, setActiveProjectId] = useState<string>(() => projects[0]?.id || '');
+  const [hydratedUid, setHydratedUid] = useState<string | null>(null);
 
-app.post('/api/pitch', async (req, res) => {
-  const response = await ai.models.generateContent({
-    model: 'gemini-3.8-flash',
-    contents: 'Generate a 60-second hackathon pitch for an eco-friendly mobile app.'
-  });
+  const activeProject = useMemo(
+    () => projects.find((p) => p.id === activeProjectId) || projects[0],
+    [projects, activeProjectId]
+  );
 
-  res.json({ pitch: response.text });
-});
+  const activeFile = useMemo(
+    () =>
+      activeProject.files.find((f) => f.id === activeProject.activeFileId) ||
+      activeProject.files[0],
+    [activeProject]
+  );
 
-app.listen(3000, () => console.log('Server live on port 3000'));`
-    },
-    {
-      name: 'Python Data Analyzer (Python)',
-      language: 'python',
-      code: `# Python hackathon data filter
-hackathons = [
-    {"name": "AI Builders", "prize": 25000, "virtual": True},
-    {"name": "Local Game Jam", "prize": 5000, "virtual": False},
-    {"name": "EcoTech Sprint", "prize": 15000, "virtual": True}
-]
+  // Right-pane mode: live output vs AI Troubleshooter
+  const [rightTab, setRightTab] = useState<'output' | 'troubleshooter'>('output');
 
-big_prizes = [h for h in hackathons if h["prize"] >= 10000]
-print("🏆 High-Value Hackathons:")
-for h in big_prizes:
-    print(f"- {h['name']}: \${h['prize']}")`
-    }
-  ];
+  // Resizable split width (%) on lg screens
+  const [leftPanePercent, setLeftPanePercent] = useState<number>(56);
+  const splitContainerRef = useRef<HTMLDivElement>(null);
+  const isResizingRef = useRef(false);
 
-  const [selectedTemplate, setSelectedTemplate] = useState(templates[0]);
-  const [code, setCode] = useState(templates[0].code);
-  const [srcDoc, setSrcDoc] = useState('');
-  const [copied, setCopied] = useState(false);
-
-  const [debugLoading, setDebugLoading] = useState(false);
-  const [debugAnalysis, setDebugAnalysis] = useState<string | null>(null);
-
-  useEffect(() => {
-    setCode(selectedTemplate.code);
-    setDebugAnalysis(null);
-  }, [selectedTemplate]);
-
-  useEffect(() => {
-    if (selectedTemplate.language === 'html') {
-      const timeout = setTimeout(() => {
-        setSrcDoc(code);
-      }, 300);
-      return () => clearTimeout(timeout);
-    }
-  }, [code, selectedTemplate]);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  // Toast feedback
+  const [toast, setToast] = useState<string | null>(null);
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast((curr) => (curr === msg ? null : curr)), 2600);
   };
 
-  const handleAiDebug = async () => {
-    setDebugLoading(true);
-    setDebugAnalysis(null);
+  // Execution state (non-web languages)
+  const [running, setRunning] = useState(false);
+  const [executionOutput, setExecutionOutput] = useState<ExecutionOutput | null>(null);
+  const [previousOutputSnapshot, setPreviousOutputSnapshot] = useState<ExecutionOutput | null>(null);
+  const [awaitingPostFixComparison, setAwaitingPostFixComparison] = useState(false);
+  const execAbortRef = useRef<AbortController | null>(null);
+
+  // Web console error context
+  const [latestWebError, setLatestWebError] = useState<string>('');
+
+  // AI Troubleshooter shared state
+  const [bugReport, setBugReport] = useState<BugReport | null>(null);
+  const [highlightedLine, setHighlightedLine] = useState<number | null>(null);
+  const [analysisTriggerCount, setAnalysisTriggerCount] = useState(0);
+
+  // Project/File UI states (inline rename & new file/project modals without window.prompt)
+  const [renamingProject, setRenamingProject] = useState(false);
+  const [projectNameDraft, setProjectNameDraft] = useState('');
+  const [creatingFile, setCreatingFile] = useState(false);
+  const [newFileName, setNewFileName] = useState('');
+  const importInputRef = useRef<HTMLInputElement>(null);
+
+  // Load user-scoped Sandbox projects from Firestore
+  useEffect(() => {
+    if (!uid) {
+      const fresh = createProjectFromTemplate(STARTER_TEMPLATES[0]);
+      setProjects([fresh]);
+      setActiveProjectId(fresh.id);
+      setHydratedUid(null);
+      return;
+    }
+    let cancelled = false;
+    Promise.all([
+      loadUserSandboxProjects<SandboxProject>(uid).catch(() => []),
+      loadWorkspaceState(uid).catch(() => null),
+    ]).then(([loaded, ws]) => {
+      if (cancelled) return;
+      if (loaded.length > 0) {
+        loaded.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        setProjects(loaded);
+        const preferred = ws?.activeSandboxProjectId;
+        if (preferred && loaded.some((p) => p.id === preferred)) {
+          setActiveProjectId(preferred);
+        } else {
+          setActiveProjectId(loaded[0].id);
+        }
+      } else {
+        const fresh = createProjectFromTemplate(STARTER_TEMPLATES[0]);
+        setProjects([fresh]);
+        setActiveProjectId(fresh.id);
+      }
+      setHydratedUid(uid);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [uid]);
+
+  // Persist active sandbox project cleanly to Firestore
+  useEffect(() => {
+    if (!uid || hydratedUid !== uid || !activeProject) return;
+    const timer = setTimeout(() => {
+      void saveUserSandboxProject(uid, activeProject as unknown as { id: string; name: string; projectType: string } & Record<string, unknown>).catch(() => {});
+      void saveWorkspaceStatePatch(uid, { activeSandboxProjectId: activeProject.id }).catch(() => {});
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [uid, hydratedUid, activeProject]);
+
+  // Drag-resize handlers
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      if (!isResizingRef.current || !splitContainerRef.current) return;
+      const rect = splitContainerRef.current.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      setLeftPanePercent(Math.min(72, Math.max(35, pct)));
+    };
+    const onUp = () => {
+      isResizingRef.current = false;
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+  }, []);
+
+  const updateActiveProject = (updater: (proj: SandboxProject) => SandboxProject) => {
+    setProjects((prev) =>
+      prev.map((p) => (p.id === activeProject.id ? updater({ ...p, updatedAt: Date.now() }) : p))
+    );
+  };
+
+  const handleCodeChange = (nextCode: string) => {
+    updateActiveProject((proj) => ({
+      ...proj,
+      files: proj.files.map((f) => (f.id === activeFile.id ? { ...f, content: nextCode } : f)),
+    }));
+  };
+
+  const handleSelectProject = (id: string) => {
+    setActiveProjectId(id);
+    setExecutionOutput(null);
+    setPreviousOutputSnapshot(null);
+    setAwaitingPostFixComparison(false);
+    setBugReport(null);
+    setLatestWebError('');
+    setHighlightedLine(null);
+  };
+
+  const handleLoadTemplate = (templateId: string) => {
+    const tpl = STARTER_TEMPLATES.find((t) => t.id === templateId);
+    if (!tpl) return;
+    const newProj = createProjectFromTemplate(tpl);
+    setProjects((prev) => [newProj, ...prev]);
+    handleSelectProject(newProj.id);
+    showToast(`Created workspace from "${tpl.name}"`);
+  };
+
+  const handleCreateBlankProject = () => {
+    const ts = Date.now();
+    const blank: SandboxProject = {
+      id: `proj-${ts}`,
+      name: `Project ${projects.length + 1}`,
+      projectType: 'python',
+      activeFileId: `file-${ts}-0`,
+      stdin: '',
+      updatedAt: ts,
+      files: [
+        {
+          id: `file-${ts}-0`,
+          name: 'main.py',
+          language: 'python',
+          content: `# New Python Sandbox\nprint("Hello from Hackathon Buddy Sandbox!")\n`,
+        },
+      ],
+    };
+    setProjects((prev) => [blank, ...prev]);
+    handleSelectProject(blank.id);
+    showToast(`Created "${blank.name}"`);
+  };
+
+  const handleSwitchProjectLanguage = (nextType: ProjectType) => {
+    const defaultByType: Record<ProjectType, { name: string; lang: FileLanguage; code: string }> = {
+      web: {
+        name: 'index.html',
+        lang: 'html',
+        code: STARTER_TEMPLATES[0].files[0].content,
+      },
+      javascript: {
+        name: 'main.js',
+        lang: 'javascript',
+        code: `console.log("JavaScript Sandbox ready!");\n`,
+      },
+      typescript: {
+        name: 'main.ts',
+        lang: 'typescript',
+        code: `const greet = (name: string): string => \`Hello, \${name}!\`;\nconsole.log(greet("Developer"));\n`,
+      },
+      python: {
+        name: 'main.py',
+        lang: 'python',
+        code: `print("Python 3 Sandbox ready!")\n`,
+      },
+      c: {
+        name: 'main.c',
+        lang: 'c',
+        code: `#include <stdio.h>\n\nint main() {\n  printf("Hello C Sandbox!\\n");\n  return 0;\n}\n`,
+      },
+      cpp: {
+        name: 'main.cpp',
+        lang: 'cpp',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "Hello C++ Sandbox!" << endl;\n  return 0;\n}\n`,
+      },
+    };
+
+    const chosen = defaultByType[nextType];
+    updateActiveProject((proj) => {
+      // Preserve existing files! Only add a matching entry file if none exists for that language
+      const matchingExisting = proj.files.find((f) =>
+        nextType === 'web' ? f.language === 'html' : f.language === chosen.lang
+      );
+      if (matchingExisting) {
+        return {
+          ...proj,
+          projectType: nextType,
+          activeFileId: matchingExisting.id,
+        };
+      }
+      const newFile: SandboxFile = {
+        id: `file-${Date.now()}`,
+        name: chosen.name,
+        language: chosen.lang,
+        content: chosen.code,
+      };
+      return {
+        ...proj,
+        projectType: nextType,
+        files: [...proj.files, newFile],
+        activeFileId: newFile.id,
+      };
+    });
+    setExecutionOutput(null);
+    showToast(`Switched environment to ${nextType.toUpperCase()} (existing files preserved)`);
+  };
+
+  const handleSaveProject = async () => {
+    if (!uid) {
+      showToast('Sign in with a verified account to save projects');
+      return;
+    }
     try {
-      const res = await fetch('/api/gemini/debug-code', {
+      await saveUserSandboxProject(uid, activeProject as unknown as { id: string; name: string; projectType: string } & Record<string, unknown>);
+      await saveWorkspaceStatePatch(uid, { activeSandboxProjectId: activeProject.id });
+      showToast(`Saved "${activeProject.name}" to your account`);
+    } catch {
+      showToast('Failed to save project to database');
+    }
+  };
+
+  const handleDeleteProject = () => {
+    const deletingId = activeProject.id;
+    if (uid) {
+      void deleteUserSandboxProjectDoc(uid, deletingId).catch(() => {});
+    }
+    if (projects.length <= 1) {
+      const fresh = createProjectFromTemplate(STARTER_TEMPLATES[0]);
+      setProjects([fresh]);
+      handleSelectProject(fresh.id);
+      showToast('Reset to default starter project');
+      return;
+    }
+    const remaining = projects.filter((p) => p.id !== deletingId);
+    setProjects(remaining);
+    handleSelectProject(remaining[0].id);
+    showToast(`Deleted "${activeProject.name}"`);
+  };
+
+  const handleAddFile = () => {
+    const trimmed = newFileName.trim();
+    if (!trimmed) return;
+    const lang = detectLanguageFromFilename(trimmed);
+    const created: SandboxFile = {
+      id: `file-${Date.now()}`,
+      name: trimmed,
+      language: lang,
+      content: `// ${trimmed}\n`,
+    };
+    updateActiveProject((proj) => ({
+      ...proj,
+      files: [...proj.files, created],
+      activeFileId: created.id,
+    }));
+    setCreatingFile(false);
+    setNewFileName('');
+    showToast(`Added ${trimmed}`);
+  };
+
+  const handleDeleteFile = (fileId: string) => {
+    if (activeProject.files.length <= 1) return;
+    updateActiveProject((proj) => {
+      const nextFiles = proj.files.filter((f) => f.id !== fileId);
+      return {
+        ...proj,
+        files: nextFiles,
+        activeFileId: proj.activeFileId === fileId ? nextFiles[0].id : proj.activeFileId,
+      };
+    });
+  };
+
+  const handleImportFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.files;
+    if (!selected || selected.length === 0) return;
+    const imported: SandboxFile[] = [];
+    for (let i = 0; i < selected.length; i++) {
+      const file = selected[i];
+      const content = await file.text();
+      imported.push({
+        id: `file-${Date.now()}-${i}`,
+        name: file.name,
+        language: detectLanguageFromFilename(file.name),
+        content,
+      });
+    }
+    updateActiveProject((proj) => ({
+      ...proj,
+      files: [...proj.files, ...imported],
+      activeFileId: imported[0].id,
+    }));
+    showToast(`Imported ${imported.length} file(s)`);
+    e.target.value = '';
+  };
+
+  const handleExportActiveFile = () => {
+    const blob = new Blob([activeFile.content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = activeFile.name;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${activeFile.name}`);
+  };
+
+  // Real Backend Code Execution (Python, JS, TS, C, C++)
+  const handleRunBackendCode = async () => {
+    const runnableLang = activeFile.language;
+    if (runnableLang === 'html' || runnableLang === 'css') {
+      setRightTab('output');
+      showToast('HTML/CSS renders directly in Live Preview');
+      return;
+    }
+
+    if (execAbortRef.current) {
+      execAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    execAbortRef.current = controller;
+
+    setRunning(true);
+    setRightTab('output');
+
+    try {
+      const res = await authFetch('/api/sandbox/execute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
-          code,
-          language: selectedTemplate.language
-        })
+          language: runnableLang,
+          code: activeFile.content,
+          stdin: activeProject.stdin,
+        }),
       });
-      const data = await res.json();
-      if (data.analysis) {
-        setDebugAnalysis(data.analysis);
-      } else {
-        setDebugAnalysis('Could not analyze code.');
+
+      const data: ExecutionOutput = await res.json();
+      setExecutionOutput(data);
+      if (awaitingPostFixComparison) {
+        showToast('Updated code executed — review Original vs Corrected Output below');
       }
     } catch (err: any) {
-      setDebugAnalysis('Error: ' + err.message);
+      if (err?.name === 'AbortError') {
+        setExecutionOutput({
+          ok: false,
+          status: 'aborted',
+          stdout: '',
+          stderr: 'Execution stopped by user.',
+          exitCode: null,
+          timedOut: false,
+          executionTimeMs: 0,
+          engine: 'Sandbox Controller',
+          errorLine: null,
+        });
+      } else {
+        setExecutionOutput({
+          ok: false,
+          status: 'runtime_error',
+          stdout: '',
+          stderr: err?.message || 'Network error while executing code.',
+          exitCode: 1,
+          timedOut: false,
+          executionTimeMs: 0,
+          engine: 'Sandbox Controller',
+          errorLine: null,
+        });
+      }
     } finally {
-      setDebugLoading(false);
+      setRunning(false);
     }
   };
 
+  const handleStopBackendCode = () => {
+    if (execAbortRef.current) {
+      execAbortRef.current.abort();
+      setRunning(false);
+    }
+  };
+
+  const handleResetOutput = () => {
+    setExecutionOutput(null);
+    setPreviousOutputSnapshot(null);
+    setAwaitingPostFixComparison(false);
+  };
+
+  // Sandbox <-> AI Troubleshooter Integration Handlers
+  const activeRuntimeError = useMemo(() => {
+    if (activeProject.projectType === 'web') return latestWebError;
+    if (executionOutput && !executionOutput.ok) return executionOutput.stderr;
+    return '';
+  }, [activeProject.projectType, latestWebError, executionOutput]);
+
+  const handleAnalyseWithAI = (overrideError?: string) => {
+    if (overrideError) {
+      setLatestWebError(overrideError);
+    }
+    setRightTab('troubleshooter');
+    setAnalysisTriggerCount((c) => c + 1);
+  };
+
+  const handleApplyFixedCodeToSandbox = (fixedCode: string, targetLanguage: FileLanguage) => {
+    // Save previous execution snapshot so re-running shows Original vs Corrected comparison
+    if (executionOutput) {
+      setPreviousOutputSnapshot(executionOutput);
+      setAwaitingPostFixComparison(true);
+    }
+
+    if (activeFile.language === targetLanguage) {
+      handleCodeChange(fixedCode);
+    } else {
+      // Find matching file or update active file
+      const matching = activeProject.files.find((f) => f.language === targetLanguage);
+      if (matching) {
+        updateActiveProject((proj) => ({
+          ...proj,
+          activeFileId: matching.id,
+          files: proj.files.map((f) => (f.id === matching.id ? { ...f, content: fixedCode } : f)),
+        }));
+      } else {
+        handleCodeChange(fixedCode);
+      }
+    }
+
+    setBugReport(null);
+    setHighlightedLine(null);
+    showToast('AI fix applied to Sandbox! Click Run Code to verify & compare output.');
+  };
+
+  // Combine flagged lines from runtime error + AI Bug Report
+  const editorErrorLines = useMemo(() => {
+    const lines: number[] = [];
+    if (executionOutput && !executionOutput.ok && executionOutput.errorLine) {
+      lines.push(executionOutput.errorLine);
+    }
+    if (bugReport?.bugs) {
+      for (const b of bugReport.bugs) {
+        if (b.lineNumber > 0) lines.push(b.lineNumber);
+      }
+    }
+    return Array.from(new Set(lines));
+  }, [executionOutput, bugReport]);
+
+  const isWebPreviewMode =
+    activeProject.projectType === 'web' &&
+    (activeFile.language === 'html' || activeFile.language === 'css' || activeProject.files.some((f) => f.language === 'html'));
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-2">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pb-16">
+      {/* Header Section */}
+      <div className="border-b border-slate-200 dark:border-slate-800 pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-600 dark:text-cyan-300">
             <Code2 className="w-3.5 h-3.5" />
-            <span>Interactive Code Playground</span>
+            <span>Interactive Sandbox & Gemini AI Troubleshooter</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Code Sandbox & AI Bug Troubleshooter
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Test HTML/CSS previews, experiment with code templates, and run AI code audits to find bugs before your hackathon submission.
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+            Write and run multi-file Web (HTML/CSS/JS), Python, JavaScript, TypeScript, C, and C++ in isolated sandboxes, then inspect and auto-fix bugs with AI.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs text-slate-500 dark:text-slate-400">Template:</span>
+        {/* Starter Templates Quick Switcher */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <span className="text-xs text-slate-500 dark:text-slate-400">New from Template:</span>
           <select
-            value={selectedTemplate.name}
+            value=""
             onChange={(e) => {
-              const found = templates.find((t) => t.name === e.target.value);
-              if (found) setSelectedTemplate(found);
+              if (e.target.value) handleLoadTemplate(e.target.value);
             }}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-cyan-300 focus:outline-none"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-cyan-300 focus:outline-none cursor-pointer"
           >
-            {templates.map((t) => (
-              <option key={t.name} value={t.name}>
+            <option value="">Choose starter template...</option>
+            {STARTER_TEMPLATES.map((t) => (
+              <option key={t.id} value={t.id}>
                 {t.name}
               </option>
             ))}
@@ -174,106 +560,536 @@ for h in big_prizes:
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800">
-            <span className="flex items-center gap-2">
-              <Layout className="w-3.5 h-3.5 text-cyan-500" />
-              <span>Editor ({selectedTemplate.language})</span>
-            </span>
-            
-            <div className="flex items-center gap-3">
-              <button
-                onClick={handleCopy}
-                className="hover:text-slate-900 dark:hover:text-white flex items-center gap-1 cursor-pointer"
+      {/* Toast Notification */}
+      {toast && (
+        <div className="fixed bottom-20 right-6 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-cyan-300 border border-cyan-500/40 shadow-xl text-xs font-medium flex items-center gap-2">
+          <Check className="w-4 h-4 text-emerald-400" />
+          <span>{toast}</span>
+        </div>
+      )}
+
+      {/* Project Management Toolbar */}
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          {!renamingProject ? (
+            <>
+              <select
+                value={activeProject.id}
+                onChange={(e) => handleSelectProject(e.target.value)}
+                aria-label="Select saved project"
+                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
+                {projects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.projectType.toUpperCase()})
+                  </option>
+                ))}
+              </select>
 
               <button
-                onClick={() => setCode(selectedTemplate.code)}
-                className="hover:text-slate-900 dark:hover:text-white flex items-center gap-1 cursor-pointer"
+                type="button"
+                onClick={() => {
+                  setProjectNameDraft(activeProject.name);
+                  setRenamingProject(true);
+                }}
+                title="Rename current project"
+                className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-cyan-400 cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset</span>
+                <Edit3 className="w-3.5 h-3.5" />
               </button>
-            </div>
-          </div>
-
-          <textarea
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            rows={16}
-            className="w-full font-mono text-xs p-4 bg-slate-950 text-cyan-300 border border-slate-800 rounded-xl focus:outline-none focus:border-cyan-500 resize-y leading-relaxed"
-          />
-
-          <div className="flex items-center justify-between pt-2">
-            <span className="text-[11px] font-mono text-slate-400">Auto-saves locally</span>
-
-            <button
-              onClick={handleAiDebug}
-              disabled={debugLoading}
-              className="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+            </>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (projectNameDraft.trim()) {
+                  updateActiveProject((p) => ({ ...p, name: projectNameDraft.trim() }));
+                  showToast('Project renamed');
+                }
+                setRenamingProject(false);
+              }}
+              className="flex items-center gap-1.5"
             >
-              <Bug className="w-3.5 h-3.5" />
-              <span>{debugLoading ? 'AI Inspecting Code...' : 'AI Review & Debug Code'}</span>
-            </button>
-          </div>
+              <input
+                type="text"
+                value={projectNameDraft}
+                onChange={(e) => setProjectNameDraft(e.target.value)}
+                autoFocus
+                className="bg-slate-950 border border-cyan-500 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="p-1.5 rounded-lg bg-emerald-600 text-white cursor-pointer"
+              >
+                <Check className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setRenamingProject(false)}
+                className="p-1.5 rounded-lg bg-slate-800 text-slate-300 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          )}
+
+          {/* Project Environment Selector */}
+          <select
+            value={activeProject.projectType}
+            onChange={(e) => handleSwitchProjectLanguage(e.target.value as ProjectType)}
+            aria-label="Runtime Environment"
+            className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-cyan-600 dark:text-cyan-300 font-mono focus:outline-none cursor-pointer"
+          >
+            <option value="web">Web (HTML/CSS/JS)</option>
+            <option value="javascript">JavaScript (Node)</option>
+            <option value="typescript">TypeScript (esbuild)</option>
+            <option value="python">Python 3.10</option>
+            <option value="c">C (Isolated Sandbox)</option>
+            <option value="cpp">C++ (Isolated Sandbox)</option>
+          </select>
         </div>
 
-        <div className="lg:col-span-5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-4 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800">
-            <span className="flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Live Output View</span>
-            </span>
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400">Sandbox Ready</span>
-          </div>
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <button
+            type="button"
+            onClick={handleCreateBlankProject}
+            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+          >
+            <FolderPlus className="w-3.5 h-3.5" />
+            <span>New</span>
+          </button>
 
-          {selectedTemplate.language === 'html' ? (
-            <div className="flex-1 min-h-[350px] bg-white rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-              <iframe
-                srcDoc={srcDoc}
-                title="Live Output"
-                sandbox="allow-scripts"
-                className="w-full h-full border-none"
-              />
-            </div>
-          ) : (
-            <div className="flex-1 min-h-[350px] bg-white dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-800 dark:text-slate-300 space-y-2">
-              <div className="text-[11px] text-slate-400 uppercase font-bold">Simulated Terminal Execution</div>
-              <p className="text-cyan-600 dark:text-cyan-400">$ node code-runner.js</p>
-              <pre className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
-                {selectedTemplate.language === 'python'
-                  ? `🏆 High-Value Hackathons:\n- AI Builders: $25000\n- EcoTech Sprint: $15000`
-                  : `🚀 Express server listening on port 3000\nConnected to Gemini 3.8 Flash SDK`}
-              </pre>
-            </div>
-          )}
+          <button
+            type="button"
+            onClick={handleSaveProject}
+            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+          >
+            <Save className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Save</span>
+          </button>
+
+          <input
+            ref={importInputRef}
+            type="file"
+            multiple
+            accept=".html,.css,.js,.jsx,.ts,.tsx,.py,.c,.cpp,.h,.txt"
+            onChange={handleImportFiles}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => importInputRef.current?.click()}
+            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            <span>Import</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportActiveFile}
+            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleDeleteProject}
+            title="Delete current project"
+            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-600 hover:text-white text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer transition-colors"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Delete</span>
+          </button>
         </div>
       </div>
 
-      {debugAnalysis && (
-        <div className="bg-white dark:bg-slate-900/90 border border-purple-500/40 rounded-2xl p-6 space-y-4 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-            <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 text-sm font-bold">
-              <Sparkles className="w-4 h-4" />
-              <span>AI Code Audit & Bug Analysis</span>
+      {/* Main Split-Pane Workspace */}
+      <div
+        ref={splitContainerRef}
+        className="flex flex-col lg:flex-row gap-4 lg:gap-0 items-stretch"
+      >
+        {/* LEFT PANE: Multi-File Tabs + Code Editor + Primary Action Bar */}
+        <div
+          style={{ '--left-w': `${leftPanePercent}%` } as React.CSSProperties}
+          className="lg:w-[var(--left-w)] bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-3 shadow-sm flex flex-col justify-between min-w-0"
+        >
+          <div className="space-y-3 flex-1 flex flex-col">
+            {/* Multi-file Tabs */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800">
+              {activeProject.files.map((file) => {
+                const isSelected = file.id === activeFile.id;
+                return (
+                  <div
+                    key={file.id}
+                    className={`group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono shrink-0 border transition-colors ${
+                      isSelected
+                        ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-600 dark:text-cyan-300 font-semibold'
+                        : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateActiveProject((p) => ({ ...p, activeFileId: file.id }))
+                      }
+                      className="cursor-pointer"
+                    >
+                      {file.name}
+                    </button>
+                    {activeProject.files.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteFile(file.id)}
+                        title={`Remove ${file.name}`}
+                        className="opacity-60 hover:opacity-100 hover:text-rose-400 cursor-pointer"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+
+              {!creatingFile ? (
+                <button
+                  type="button"
+                  onClick={() => setCreatingFile(true)}
+                  title="Add file to project"
+                  className="px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1 shrink-0 cursor-pointer"
+                >
+                  <FilePlus className="w-3.5 h-3.5" />
+                  <span>Add File</span>
+                </button>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleAddFile();
+                  }}
+                  className="inline-flex items-center gap-1 shrink-0"
+                >
+                  <input
+                    type="text"
+                    value={newFileName}
+                    onChange={(e) => setNewFileName(e.target.value)}
+                    placeholder="utils.py / app.js"
+                    autoFocus
+                    className="w-32 bg-slate-950 border border-cyan-500 rounded px-2 py-1 text-xs text-white font-mono focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="p-1 rounded bg-emerald-600 text-white cursor-pointer"
+                  >
+                    <Check className="w-3 h-3" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCreatingFile(false);
+                      setNewFileName('');
+                    }}
+                    className="p-1 rounded bg-slate-800 text-slate-300 cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </form>
+              )}
             </div>
-            <button
-              onClick={() => setDebugAnalysis(null)}
-              className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-            >
-              Close Report
-            </button>
+
+            {/* Code Editor */}
+            <div className="flex-1">
+              <CodeEditor
+                code={activeFile.content}
+                language={activeFile.language}
+                filename={activeFile.name}
+                onChange={handleCodeChange}
+                errorLines={editorErrorLines}
+                highlightedLine={highlightedLine}
+                onToast={showToast}
+              />
+            </div>
           </div>
 
-          <div className="prose prose-xs max-w-none text-slate-800 dark:text-slate-300 leading-relaxed whitespace-pre-line font-sans">
-            {debugAnalysis}
+          {/* Sandbox Action Footer */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-2">
+              {activeFile.language !== 'html' && activeFile.language !== 'css' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleRunBackendCode}
+                    disabled={running}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    <span>{running ? 'Executing...' : 'Run Code'}</span>
+                  </button>
+
+                  {running && (
+                    <button
+                      type="button"
+                      onClick={handleStopBackendCode}
+                      className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Square className="w-3 h-3" />
+                      <span>Stop</span>
+                    </button>
+                  )}
+                </>
+              )}
+
+              {isWebPreviewMode && activeFile.language === 'html' && (
+                <button
+                  type="button"
+                  onClick={() => setRightTab('output')}
+                  className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>View Live Preview</span>
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleAnalyseWithAI()}
+              className="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+            >
+              <Bug className="w-3.5 h-3.5" />
+              <span>Analyse with AI</span>
+            </button>
           </div>
         </div>
-      )}
+
+        {/* Draggable Resizer Handle (Desktop) */}
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          title="Drag to resize editor and output panels"
+          onMouseDown={() => {
+            isResizingRef.current = true;
+          }}
+          className="hidden lg:flex w-3 items-center justify-center cursor-col-resize group select-none"
+        >
+          <div className="w-1 h-16 rounded-full bg-slate-300 dark:bg-slate-800 group-hover:bg-cyan-500 transition-colors" />
+        </div>
+
+        {/* RIGHT PANE: Output / Live Preview OR AI Bug Troubleshooter */}
+        <div
+          className="lg:flex-1 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col min-w-0 shadow-sm"
+        >
+          {/* Right Pane Tab Switcher */}
+          <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => setRightTab('output')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  rightTab === 'output'
+                    ? 'bg-emerald-600 text-white shadow'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {isWebPreviewMode ? <Eye className="w-3.5 h-3.5" /> : <Terminal className="w-3.5 h-3.5" />}
+                <span>{isWebPreviewMode ? 'Live Web Preview' : 'Execution Output'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRightTab('troubleshooter')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  rightTab === 'troubleshooter'
+                    ? 'bg-purple-600 text-white shadow'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Bug className="w-3.5 h-3.5" />
+                <span>AI Bug Troubleshooter</span>
+                {bugReport && bugReport.bugs.length > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px]">
+                    {bugReport.bugs.length}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            <span className="hidden xl:inline-flex items-center gap-1 text-[10px] font-mono text-slate-400">
+              <SplitSquareHorizontal className="w-3.5 h-3.5" /> Drag divider to resize
+            </span>
+          </div>
+
+          {/* Right Pane Content */}
+          <div className="flex-1 flex flex-col min-h-[420px]">
+            {rightTab === 'output' ? (
+              isWebPreviewMode ? (
+                <LiveWebPreview
+                  files={activeProject.files}
+                  onDebugRuntimeError={(errMsg) => handleAnalyseWithAI(errMsg)}
+                />
+              ) : (
+                <div className="flex flex-col h-full space-y-3">
+                  {/* Stdin Input Box */}
+                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                      <span>Standard Input (stdin)</span>
+                      <button
+                        type="button"
+                        onClick={handleResetOutput}
+                        className="text-slate-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+                      >
+                        <RotateCcw className="w-3 h-3" /> Clear Output
+                      </button>
+                    </div>
+                    <textarea
+                      value={activeProject.stdin}
+                      onChange={(e) =>
+                        updateActiveProject((p) => ({ ...p, stdin: e.target.value }))
+                      }
+                      rows={2}
+                      placeholder="Optional program input lines (e.g., for input(), scanf, cin)..."
+                      className="w-full font-mono text-xs bg-slate-900 text-slate-200 border border-slate-800 rounded-lg p-2 focus:outline-none focus:border-cyan-500 resize-y"
+                    />
+                  </div>
+
+                  {/* Execution Result Panel */}
+                  <div className="flex-1 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
+                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                      <div className="flex items-center gap-2">
+                        <span className="text-slate-300 font-semibold">Sandbox Terminal</span>
+                        {executionOutput && (
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                              executionOutput.ok
+                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                            }`}
+                          >
+                            {executionOutput.status.replace('_', ' ')}
+                          </span>
+                        )}
+                      </div>
+
+                      {executionOutput && (
+                        <span className="text-[10px] text-slate-400">
+                          {executionOutput.engine} · {executionOutput.executionTimeMs}ms · exit{' '}
+                          {executionOutput.exitCode ?? '—'}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex-1 p-3 font-mono text-xs overflow-y-auto space-y-3">
+                      {!executionOutput && !running && (
+                        <div className="text-slate-500 py-8 text-center space-y-2">
+                          <p>Click <strong>Run Code</strong> to execute {activeFile.name} inside an isolated backend sandbox.</p>
+                          <p className="text-[11px] text-slate-600">Time limit: 4s · Output cap: 64KB · No host access</p>
+                        </div>
+                      )}
+
+                      {running && (
+                        <div className="text-cyan-400 animate-pulse">
+                          Running {activeFile.name} in isolated sandbox...
+                        </div>
+                      )}
+
+                      {executionOutput && !running && (
+                        <>
+                          {executionOutput.stdout && (
+                            <div className="space-y-1">
+                              <div className="text-[10px] uppercase text-emerald-400 font-bold">
+                                stdout
+                              </div>
+                              <pre className="p-2.5 rounded-lg bg-slate-900 text-slate-100 whitespace-pre-wrap break-words border border-slate-800">
+                                {executionOutput.stdout}
+                              </pre>
+                            </div>
+                          )}
+
+                          {executionOutput.stderr && (
+                            <div className="space-y-1.5">
+                              <div className="flex items-center justify-between">
+                                <span className="text-[10px] uppercase text-rose-400 font-bold">
+                                  stderr / error output
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleAnalyseWithAI(executionOutput.stderr)}
+                                  className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-sans font-semibold flex items-center gap-1 cursor-pointer shadow"
+                                >
+                                  <Sparkles className="w-3 h-3" />
+                                  <span>Debug This Error</span>
+                                </button>
+                              </div>
+                              <pre className="p-2.5 rounded-lg bg-rose-950/30 text-rose-300 whitespace-pre-wrap break-words border border-rose-500/30">
+                                {executionOutput.stderr}
+                              </pre>
+                            </div>
+                          )}
+
+                          {!executionOutput.stdout && !executionOutput.stderr && executionOutput.ok && (
+                            <div className="text-slate-400">
+                              Program exited with code 0 and produced no output.
+                            </div>
+                          )}
+
+                          {/* Original vs Corrected Output Comparison after AI Auto Fix */}
+                          {awaitingPostFixComparison && previousOutputSnapshot && (
+                            <div className="pt-2 border-t border-slate-800 space-y-2">
+                              <div className="flex items-center gap-1.5 text-[11px] font-sans font-bold text-cyan-300">
+                                <GitCompare className="w-3.5 h-3.5" />
+                                <span>Original vs Corrected Output Comparison</span>
+                              </div>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <div className="p-2 rounded-lg bg-slate-900 border border-rose-500/30 space-y-1">
+                                  <div className="text-[10px] uppercase text-rose-400 font-bold">
+                                    Before AI Fix ({previousOutputSnapshot.status})
+                                  </div>
+                                  <pre className="text-[11px] text-slate-300 whitespace-pre-wrap break-words max-h-28 overflow-y-auto">
+                                    {previousOutputSnapshot.stderr || previousOutputSnapshot.stdout || '(empty)'}
+                                  </pre>
+                                </div>
+                                <div className="p-2 rounded-lg bg-slate-900 border border-emerald-500/30 space-y-1">
+                                  <div className="text-[10px] uppercase text-emerald-400 font-bold">
+                                    After AI Fix ({executionOutput.status})
+                                  </div>
+                                  <pre className="text-[11px] text-emerald-200 whitespace-pre-wrap break-words max-h-28 overflow-y-auto">
+                                    {executionOutput.ok
+                                      ? executionOutput.stdout || '(exited cleanly with 0)'
+                                      : executionOutput.stderr || executionOutput.stdout}
+                                  </pre>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )
+            ) : (
+              <BugTroubleshooterPanel
+                sandboxCode={activeFile.content}
+                sandboxLanguage={activeFile.language}
+                sandboxFilename={activeFile.name}
+                projectFiles={activeProject.files}
+                latestRuntimeError={activeRuntimeError}
+                analysisTriggerCount={analysisTriggerCount}
+                report={bugReport}
+                onReportChange={setBugReport}
+                onJumpToLine={(line) => {
+                  setHighlightedLine(line);
+                  showToast(`Highlighted line ${line} in ${activeFile.name}`);
+                }}
+                onApplyFixedCodeToSandbox={handleApplyFixedCodeToSandbox}
+                onToast={showToast}
+              />
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

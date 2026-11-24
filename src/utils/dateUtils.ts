@@ -173,3 +173,33 @@ export function formatTimeString(isoString?: string): string {
     return '';
   }
 }
+
+export function toLocalYMD(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function isoToLocalYMD(isoString?: string): string {
+  if (!isoString) return '';
+  // If already plain YYYY-MM-DD, return directly
+  if (/^\d{4}-\d{2}-\d{2}$/.test(isoString)) return isoString;
+  const d = new Date(isoString);
+  if (isNaN(d.getTime())) return '';
+  return toLocalYMD(d);
+}
+
+export function getWeekDays(anchorDate: Date): Date[] {
+  const start = new Date(anchorDate.getFullYear(), anchorDate.getMonth(), anchorDate.getDate());
+  const day = start.getDay(); // 0 = Sun
+  start.setDate(start.getDate() - day);
+  const days: Date[] = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    days.push(d);
+  }
+  return days;
+}
+

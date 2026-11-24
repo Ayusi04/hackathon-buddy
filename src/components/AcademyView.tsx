@@ -6,6 +6,8 @@ import {
 } from 'lucide-react';
 import { LEARNING_PATHS } from '../data/learningPaths';
 import { LearningPath, Lesson, Level, ShortNote, VideoLecture } from '../types';
+import { useAuth } from '../context/AuthContext';
+import { loadWorkspaceState, saveWorkspaceStatePatch } from '../services/userDataService';
 
 interface AcademyViewProps {
   initialPathId?: string;
@@ -13,6 +15,8 @@ interface AcademyViewProps {
 }
 
 export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: AcademyViewProps) {
+  const { firebaseUser } = useAuth();
+  const uid = firebaseUser?.uid || '';
   const [selectedPath, setSelectedPath] = useState<LearningPath>(
     LEARNING_PATHS.find((p) => p.id === initialPathId) || LEARNING_PATHS[0]
   );
@@ -24,24 +28,15 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
   const [activeVideo, setActiveVideo] = useState<VideoLecture | null>(null);
   const [videoSearchQuery, setVideoSearchQuery] = useState('');
   const [videoLevelFilter, setVideoLevelFilter] = useState<Level | 'All'>('All');
-  const [watchedVideos, setWatchedVideos] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('hb_watched_videos');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [watchedVideos, setWatchedVideos] = useState<string[]>([]);
 
   const toggleVideoWatched = (videoId: string) => {
     setWatchedVideos((prev) => {
       const next = prev.includes(videoId)
         ? prev.filter((id) => id !== videoId)
         : [...prev, videoId];
-      try {
-        localStorage.setItem('hb_watched_videos', JSON.stringify(next));
-      } catch (e) {
-        console.error(e);
+      if (uid) {
+        void saveWorkspaceStatePatch(uid, { watchedVideos: next }).catch(() => {});
       }
       return next;
     });
@@ -55,14 +50,21 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
   const [copiedNoteIndex, setCopiedNoteIndex] = useState<number | null>(null);
 
   // Persistent user progress
-  const [completedLessons, setCompletedLessons] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('hb_completed_lessons');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
+  const [completedLessons, setCompletedLessons] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!uid) {
+      setWatchedVideos([]);
+      setCompletedLessons([]);
+      return;
     }
-  });
+    loadWorkspaceState(uid)
+      .then((ws) => {
+        setWatchedVideos(ws.watchedVideos || []);
+        setCompletedLessons(ws.completedLessons || []);
+      })
+      .catch(() => {});
+  }, [uid]);
 
   useEffect(() => {
     if (initialPathId) {
@@ -88,10 +90,8 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
       const next = prev.includes(lessonId)
         ? prev.filter((id) => id !== lessonId)
         : [...prev, lessonId];
-      try {
-        localStorage.setItem('hb_completed_lessons', JSON.stringify(next));
-      } catch (e) {
-        console.error(e);
+      if (uid) {
+        void saveWorkspaceStatePatch(uid, { completedLessons: next }).catch(() => {});
       }
       return next;
     });

@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { 
   Rocket, Trophy, Code2, Sparkles, Terminal, Globe, Cpu, 
-  ArrowRight, Users, CheckCircle2, ChevronRight, Zap, Star,
-  Bell, Heart, Layout, Smartphone, Palette, Flame, MessageCircle, BookOpen
+  ArrowRight, Users, ChevronRight, Star,
+  Bell, Heart, Layout, Smartphone, Palette, Flame, MessageCircle, BookOpen, Calendar
 } from 'lucide-react';
 import { HACKATHONS } from '../data/hackathons';
-import { LEARNING_PATHS } from '../data/learningPaths';
 import { DEV_TOOLS } from '../data/devTools';
 import { SHOWCASE_PROJECTS } from '../data/showcaseProjects';
+import { formatDateString } from '../utils/dateUtils';
+import { useAuth } from '../context/AuthContext';
 
 interface HeroSectionProps {
   onStartLearning: () => void;
@@ -26,6 +27,7 @@ export function HeroSection({
   onOpenStudyPlan,
   onNavigateTab
 }: HeroSectionProps) {
+  const { profile, firebaseUser } = useAuth();
   const [alertEnabled, setAlertEnabled] = useState(true);
 
   const featuredHackathon = HACKATHONS[0];
@@ -43,6 +45,46 @@ export function HeroSection({
 
   return (
     <div className="space-y-12 pb-16">
+      {/* Personalized Student Dashboard Strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            {profile?.avatarUrl ? (
+              <img
+                src={profile.avatarUrl}
+                alt={profile.fullName}
+                className="w-11 h-11 rounded-xl object-cover shrink-0"
+              />
+            ) : (
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                {(profile?.fullName || firebaseUser?.displayName || 'HB').slice(0, 2).toUpperCase()}
+              </div>
+            )}
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                Welcome back, {profile?.fullName || firebaseUser?.displayName || 'Student Developer'}
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                {profile?.college || 'Set your college'} · {profile?.course || 'Set your course'} · {profile?.academicYear || '1st Year'}
+              </div>
+              {(profile?.skills?.length || 0) > 0 && (
+                <div className="text-[11px] text-purple-600 dark:text-cyan-400 truncate mt-0.5">
+                  Skills: {profile!.skills.slice(0, 5).join(' · ')}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigateTab('profile')}
+            className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 shrink-0 cursor-pointer whitespace-nowrap"
+          >
+            Edit Student Profile
+          </button>
+        </div>
+      </section>
+
       {/* Hero Section Container matching attached mockup */}
       <section className="relative overflow-hidden pt-8 pb-12 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 sm:p-10 border border-purple-500/20 shadow-2xl">
         {/* Glowing background shapes */}
@@ -165,16 +207,26 @@ export function HeroSection({
               </div>
 
               <div className="text-xs text-slate-500 dark:text-slate-400 space-y-1 font-mono text-[11px]">
-                <div>📅 Apr 10 – Apr 20, 2026</div>
+                <div>📅 {formatDateString(featuredHackathon.startDate)} – {formatDateString(featuredHackathon.endDate)}</div>
+                <div className="text-rose-500 font-semibold">⏰ Reg Closes: {formatDateString(featuredHackathon.registrationDeadline)}</div>
                 <div className="text-emerald-600 dark:text-emerald-400 font-bold">🏆 {featuredHackathon.prizePool}</div>
               </div>
 
-              <button
-                onClick={onExploreHackathons}
-                className="w-full py-2 text-xs font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 rounded-xl cursor-pointer shadow-sm"
-              >
-                Register Now →
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={onExploreHackathons}
+                  className="py-2 text-xs font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 rounded-xl cursor-pointer shadow-sm"
+                >
+                  Register Now →
+                </button>
+                <button
+                  onClick={() => onNavigateTab('calendar')}
+                  className="py-2 text-xs font-semibold text-cyan-600 dark:text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 rounded-xl cursor-pointer flex items-center justify-center gap-1"
+                >
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Calendar</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

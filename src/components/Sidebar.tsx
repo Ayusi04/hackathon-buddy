@@ -1,6 +1,7 @@
-import { 
-  Home, BookOpen, Code2, Wrench, Trophy, Bot, Users, User, Rocket, Sparkles, Terminal, ChevronRight, GraduationCap
+import {
+  Home, BookOpen, Code2, Wrench, Trophy, Bot, Users, Rocket, ChevronRight, GraduationCap, Calendar, User, ShieldCheck, LogOut
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 interface SidebarProps {
   activeTab: string;
@@ -10,15 +11,20 @@ interface SidebarProps {
 }
 
 export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps) {
+  const { profile, role, logout } = useAuth();
+
   const navItems = [
     { id: 'dashboard', label: 'Home', icon: Home },
     { id: 'academy', label: 'Learn', icon: BookOpen },
     { id: 'playground', label: 'Build', icon: Code2 },
     { id: 'tools', label: 'Tools', icon: Wrench },
     { id: 'radar', label: 'Tech Radar 📡', icon: Trophy },
+    { id: 'calendar', label: 'Event Calendar 📅', icon: Calendar },
     { id: 'wb-radar', label: 'WB Colleges 🎓', icon: GraduationCap },
     { id: 'ai-buddy', label: 'AI Buddy', icon: Bot, action: onOpenAiBuddy },
     { id: 'showcase', label: 'Community', icon: Users },
+    { id: 'profile', label: 'My Profile', icon: User },
+    ...(role === 'ADMIN' ? [{ id: 'admin', label: 'Admin Console', icon: ShieldCheck }] : []),
   ];
 
   return (
@@ -70,15 +76,33 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
         </nav>
       </div>
 
-      {/* Bottom Promo Card */}
-      <div className="mt-6 bg-gradient-to-br from-purple-900/40 via-slate-900 to-indigo-950 border border-purple-500/30 rounded-2xl p-4 text-center space-y-2 relative overflow-hidden">
-        <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
-          <Trophy className="w-5 h-5" />
+      {/* Authenticated Student Card */}
+      <div className="mt-6 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+        <div className="flex items-center gap-2.5">
+          {profile?.avatarUrl ? (
+            <img src={profile.avatarUrl} alt={profile.fullName} className="w-8 h-8 rounded-full object-cover" />
+          ) : (
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+              {(profile?.fullName || 'HB').slice(0, 2).toUpperCase()}
+            </div>
+          )}
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+              {profile?.fullName || 'Student'}
+            </div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              {profile?.college || 'Verified Account'}
+            </div>
+          </div>
         </div>
-        <h3 className="text-xs font-extrabold text-white">Dream Big, Build Bigger!</h3>
-        <p className="text-[11px] text-slate-300 leading-tight">
-          Turn your ideas into working hackathon projects today.
-        </p>
+        <button
+          type="button"
+          onClick={() => void logout()}
+          className="w-full py-1.5 px-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          <span>Log Out</span>
+        </button>
       </div>
     </aside>
   );

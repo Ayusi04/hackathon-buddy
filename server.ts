@@ -1,88 +1,395 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
-import { GoogleGenAI } from '@google/genai';
+import { Type } from '@google/genai';
+import {
+  GEMINI_PRIMARY_MODEL,
+  getGenAIClient,
+  parseGeminiError,
+  runWithTimeoutAndRetry,
+} from './server/geminiHelpers.ts';
+import { executeInSandbox, SandboxLanguage } from './server/sandboxRunner.ts';
+import { buildAiBuddySystemInstruction, MentorMode } from './server/verifiedEventsContext.ts';
+import {
+  customizeStructuredRoadmap,
+  generateStructuredRoadmap,
+  StructuredRoadmap,
+} from './server/studyRoadmapService.ts';
+import {
+  AuthenticatedRequest,
+  checkLoginRateLimit,
+  checkResetRateLimit,
+  deletePendingProfile,
+  getFirebaseProviderStatus,
+  getPendingProfile,
+  recordLoginAttemptResult,
+  requireAdmin,
+  requireAuth,
+  requireVerifiedAuth,
+  savePendingProfile,
+} from './server/firebaseAuth.ts';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: '512kb' }));
 
-// Initialize GoogleGenAI SDK safely
-const getGenAI = () => {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    return null;
+// Security headers across all responses
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
+  next();
+});
+
+const SUPPORTED_SANDBOX_LANGS = new Set<SandboxLanguage>([
+  'python',
+  'javascript',
+  'typescript',
+  'c',
+  'cpp',
+]);
+
+function prepareChatPayload(body: any) {
+  const {
+    message,
+    history = [],
+    context = '',
+    mode = 'mentor',
+    conversationId = '',
+    attachment = null,
+  } = body || {};
+
+  if (!message || typeof message !== 'string' || !message.trim()) {
+    return { error: 'Message is required and must be non-empty.' };
   }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-};
+  if (message.length > 30_000) {
+    return { error: 'Message exceeds 30,000 character limit.' };
+  }
 
-// 1. Chat with AI Buddy / Mentor
-app.post('/api/gemini/chat', async (req, res) => {
+  let userText = message.trim();
+  if (attachment && typeof attachment === 'object' && typeof attachment.content === 'string') {
+    const safeName = String(attachment.name || 'uploaded-file.txt').replace(/[^\w.\- ]+/g, '').slice(0, 80);
+    const safeContent = attachment.content.slice(0, 40_000);
+    userText += `\n\n[Attached File: ${safeName}]\n\`\`\`\n${safeContent}\n\`\`\``;
+  }
+
+  const sanitizedHistory = Array.isArray(history)
+    ? history
+        .slice(-20)
+        .filter((h: any) => h && (typeof h.text === 'string' || typeof h.parts?.[0]?.text === 'string'))
+        .map((h: any) => ({
+          role: h.role === 'user' ? 'user' : 'model',
+          parts: [{ text: String(h.text || h.parts?.[0]?.text || '').slice(0, 20_000) }],
+        }))
+    : [];
+
+  const validModes = new Set<MentorMode>(['mentor', 'code', 'project', 'learn']);
+  const safeMode: MentorMode = validModes.has(mode) ? mode : 'mentor';
+
+  const systemInstruction = buildAiBuddySystemInstruction({
+    mode: safeMode,
+    context: typeof context === 'string' ? context.slice(0, 6000) : '',
+  });
+
+  return {
+    conversationId: typeof conversationId === 'string' ? conversationId.slice(0, 64) : '',
+    systemInstruction,
+    contents: [...sanitizedHistory, { role: 'user', parts: [{ text: userText }] }],
+  };
+}
+
+// 0. Health check
+app.get('/api/health', (_req, res) => {
+  res.json({ ok: true, geminiConfigured: Boolean(getGenAIClient()) });
+});
+
+// 0b. Authentication Provider Readiness & Session / Rate Limit Endpoints
+app.get('/api/auth/provider-status', async (_req, res) => {
+  const status = await getFirebaseProviderStatus(false);
+  return res.json(status);
+});
+
+app.get('/api/auth/session', requireAuth, (req: AuthenticatedRequest, res) => {
+  return res.json({
+    authenticated: true,
+    user: req.authUser,
+  });
+});
+
+app.post('/api/auth/login-rate-limit', (req, res) => {
+  const { email = '', action = 'check', success = false } = req.body || {};
+  if (typeof email !== 'string' || email.length > 254) {
+    return res.status(400).json({ error: 'Valid email string is required.' });
+  }
+  if (action === 'record') {
+    const result = recordLoginAttemptResult(req, email, Boolean(success));
+    if (!result.allowed) {
+      res.setHeader('Retry-After', String(result.retryAfterSeconds));
+      return res.status(429).json({
+        allowed: false,
+        retryAfterSeconds: result.retryAfterSeconds,
+        error: `Too many failed login attempts. Try again in ${Math.ceil(result.retryAfterSeconds / 60)} minute(s).`,
+      });
+    }
+    return res.json(result);
+  }
+  const check = checkLoginRateLimit(req, email);
+  if (!check.allowed) {
+    res.setHeader('Retry-After', String(check.retryAfterSeconds));
+    return res.status(429).json({
+      allowed: false,
+      retryAfterSeconds: check.retryAfterSeconds,
+      error: `Too many failed login attempts. Try again in ${Math.ceil(check.retryAfterSeconds / 60)} minute(s).`,
+    });
+  }
+  return res.json(check);
+});
+
+app.post('/api/auth/reset-rate-limit', (req, res) => {
+  const { email = '' } = req.body || {};
+  if (typeof email !== 'string' || email.length > 254) {
+    return res.status(400).json({ error: 'Valid email string is required.' });
+  }
+  const check = checkResetRateLimit(req, email);
+  if (!check.allowed) {
+    res.setHeader('Retry-After', String(check.retryAfterSeconds));
+    return res.status(429).json({
+      allowed: false,
+      retryAfterSeconds: check.retryAfterSeconds,
+      error: `Too many password reset requests. Please wait ${check.retryAfterSeconds} seconds.`,
+    });
+  }
+  return res.json(check);
+});
+
+app.get('/api/auth/pending-profile', requireAuth, (req: AuthenticatedRequest, res) => {
+  const uid = req.authUser!.uid;
+  return res.json({ profile: getPendingProfile(uid) });
+});
+
+app.post('/api/auth/pending-profile', requireAuth, (req: AuthenticatedRequest, res) => {
+  const uid = req.authUser!.uid;
+  const { fullName, college, course, academicYear, skills, interests, avatarUrl } = req.body || {};
+  const cleanName = String(fullName || '').trim().slice(0, 100);
+  const cleanCollege = String(college || '').trim().slice(0, 160);
+  const cleanCourse = String(course || '').trim().slice(0, 120);
+  const cleanYear = String(academicYear || '1st Year').trim().slice(0, 40);
+
+  if (cleanName.length < 2 || cleanCollege.length < 2 || cleanCourse.length < 2) {
+    return res.status(400).json({ error: 'Full name, college, and course are required.' });
+  }
+
+  savePendingProfile({
+    uid,
+    fullName: cleanName,
+    college: cleanCollege,
+    course: cleanCourse,
+    academicYear: cleanYear,
+    skills: Array.isArray(skills) ? skills.map((s: unknown) => String(s).slice(0, 80)).slice(0, 25) : [],
+    interests: Array.isArray(interests) ? interests.map((s: unknown) => String(s).slice(0, 80)).slice(0, 25) : [],
+    avatarUrl: typeof avatarUrl === 'string' ? avatarUrl.slice(0, 200000) : '',
+    updatedAt: Date.now(),
+  });
+  return res.json({ ok: true });
+});
+
+app.delete('/api/auth/pending-profile', requireAuth, (req: AuthenticatedRequest, res) => {
+  deletePendingProfile(req.authUser!.uid);
+  return res.json({ ok: true });
+});
+
+app.get('/api/admin/overview', requireAdmin, (req: AuthenticatedRequest, res) => {
+  return res.json({
+    ok: true,
+    adminUid: req.authUser!.uid,
+    adminEmail: req.authUser!.email,
+    capabilities: ['Manage Announcements', 'Manage Curated Hackathons', 'Manage Approved Resources'],
+  });
+});
+
+// 1a. Standard JSON Chat with AI Buddy / Mentor
+app.post('/api/gemini/chat', requireVerifiedAuth, async (req, res) => {
   try {
-    const { message, history = [], context = '' } = req.body;
-    if (!message) {
-      return res.status(400).json({ error: 'Message is required' });
+    const prepared = prepareChatPayload(req.body);
+    if ('error' in prepared) {
+      return res.status(400).json({ error: prepared.error });
     }
 
-    const ai = getGenAI();
+    const ai = getGenAIClient();
     if (!ai) {
       return res.status(503).json({
-        error: 'Gemini API key is not configured. Please add GEMINI_API_KEY in Secrets.',
+        error: 'Gemini API key is not configured on the server.',
       });
     }
 
-    const systemInstruction = `You are Hackathon Buddy AI, an energetic, friendly, and expert technical mentor for hackathon participants, college students, and aspiring developers. 
-Your goal is to guide students from beginner concepts to building real-world projects and winning hackathons.
-Key guidelines:
-1. Provide practical, modern, concise advice.
-2. Break down complex programming concepts into step-by-step easy explanations.
-3. Offer actionable code snippets (Clean TypeScript, Python, HTML/CSS, React, Node.js).
-4. Give constructive hackathon advice (pitching, MVP scope, team collaboration).
-${context ? `Current User Context: ${context}` : ''}`;
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prepared.contents,
+        config: { systemInstruction: prepared.systemInstruction },
+      })
+    );
 
-    const contents = [
-      ...history.map((h: any) => ({
-        role: h.role === 'user' ? 'user' : 'model',
-        parts: [{ text: h.text || h.parts?.[0]?.text || '' }],
-      })),
-      { role: 'user', parts: [{ text: message }] },
-    ];
+    const reply = (response.text || '').trim();
+    if (!reply) {
+      return res.status(502).json({
+        error: 'AI Buddy received an empty response from Gemini. Please retry.',
+        code: 'EMPTY_RESPONSE',
+      });
+    }
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents,
-      config: {
-        systemInstruction,
-      },
+    return res.json({ reply, conversationId: prepared.conversationId });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('Gemini Chat Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
+  }
+});
+
+// 1b. Streaming SSE Chat with AI Buddy (supports Stop Generation, fallback model, and full-loop timeout)
+app.post('/api/gemini/chat/stream', requireVerifiedAuth, async (req, res) => {
+  const prepared = prepareChatPayload(req.body);
+  if ('error' in prepared) {
+    return res.status(400).json({ error: prepared.error });
+  }
+
+  const ai = getGenAIClient();
+  if (!ai) {
+    return res.status(503).json({
+      error: 'AI connection failed. Please check the API configuration.',
+      code: 'API_KEY_MISSING',
     });
+  }
 
-    return res.json({ reply: response.text || 'No response generated.' });
-  } catch (error: any) {
-    console.error('Gemini Chat Error:', error);
-    return res.status(500).json({
-      error: error.message || 'Failed to communicate with AI Buddy.',
-    });
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders?.();
+
+  let clientClosed = false;
+  res.on('close', () => {
+    if (!res.writableFinished) {
+      clientClosed = true;
+    }
+  });
+
+  const sendEvent = (payload: Record<string, unknown>) => {
+    if (clientClosed || res.writableEnded) return;
+    res.write(`data: ${JSON.stringify(payload)}\n\n`);
+  };
+
+  const modelsToTry = [GEMINI_PRIMARY_MODEL, 'gemini-3.1-flash-lite'];
+  let fullText = '';
+  let lastError: unknown = null;
+
+  for (let idx = 0; idx < modelsToTry.length; idx++) {
+    const model = modelsToTry[idx];
+    let timedOut = false;
+    const deadlineTimer = setTimeout(() => {
+      timedOut = true;
+    }, 30000);
+
+    try {
+      const stream = await Promise.race([
+        ai.models.generateContentStream({
+          model,
+          contents: prepared.contents,
+          config: { systemInstruction: prepared.systemInstruction },
+        }),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('TIMEOUT: Stream connection exceeded 25s limit.')), 25000)
+        ),
+      ]);
+
+      const deadlineAt = Date.now() + 30000;
+      const iterator = stream[Symbol.asyncIterator]();
+
+      while (!clientClosed && !timedOut) {
+        const remainingMs = deadlineAt - Date.now();
+        if (remainingMs <= 0) {
+          timedOut = true;
+          break;
+        }
+        const nextResult = await Promise.race([
+          iterator.next(),
+          new Promise<{ done: true; value: undefined }>((resolve) =>
+            setTimeout(() => {
+              timedOut = true;
+              resolve({ done: true, value: undefined });
+            }, remainingMs)
+          ),
+        ]);
+        if (nextResult.done) break;
+        const delta = nextResult.value?.text || '';
+        if (delta) {
+          fullText += delta;
+          sendEvent({ type: 'delta', text: delta });
+        }
+      }
+
+      clearTimeout(deadlineTimer);
+
+      if (timedOut && !fullText.trim()) {
+        throw new Error('TIMEOUT: The AI response took too long.');
+      }
+
+      // Stream succeeded or produced partial content before timeout/abort
+      lastError = null;
+      break;
+    } catch (error) {
+      clearTimeout(deadlineTimer);
+      lastError = error;
+      const parsed = parseGeminiError(error);
+      const canFallback =
+        !clientClosed &&
+        !fullText.trim() &&
+        idx < modelsToTry.length - 1 &&
+        (parsed.status === 429 || parsed.status === 503 || parsed.status === 500);
+
+      if (canFallback) {
+        console.warn(`Stream model ${model} hit ${parsed.code}; retrying with fallback model.`);
+        await new Promise((r) => setTimeout(r, 450));
+        continue;
+      }
+      break;
+    }
+  }
+
+  if (!clientClosed) {
+    if (lastError) {
+      const parsed = parseGeminiError(lastError);
+      console.error('Gemini Chat Stream Error:', parsed.code, parsed.message);
+      sendEvent({ type: 'error', error: parsed.message, code: parsed.code });
+    } else if (!fullText.trim()) {
+      sendEvent({
+        type: 'error',
+        code: 'EMPTY_RESPONSE',
+        error: 'Unable to process the AI response. Please try again.',
+      });
+    } else {
+      sendEvent({
+        type: 'done',
+        fullText,
+        conversationId: prepared.conversationId,
+      });
+    }
+    if (!res.writableEnded) res.end();
   }
 });
 
 // 2. Generate Hackathon Pitch & Ideas
-app.post('/api/gemini/generate-pitch', async (req, res) => {
+app.post('/api/gemini/generate-pitch', requireVerifiedAuth, async (req, res) => {
   try {
-    const { topic, targetAudience, techStack } = req.body;
-    const ai = getGenAI();
+    const { topic, targetAudience, techStack } = req.body || {};
+    const ai = getGenAIClient();
     if (!ai) {
       return res.status(503).json({
-        error: 'Gemini API key is not configured. Please add GEMINI_API_KEY in Secrets.',
+        error: 'Gemini API key is not configured on the server.',
       });
     }
 
@@ -99,95 +406,509 @@ Return a structured response with:
 5. 60-Second Demo Pitch Script (Word for word script for presenting to judges)
 6. Hackathon Winning Tip (What will impress judges most)`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents: prompt,
-      config: {
-        systemInstruction: 'You are an elite Hackathon Judge & Accelerator Mentor specializing in high-impact student project pitches.',
-      },
-    });
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          systemInstruction:
+            'You are an elite Hackathon Judge & Accelerator Mentor specializing in high-impact student project pitches.',
+        },
+      })
+    );
 
-    return res.json({ pitch: response.text });
-  } catch (error: any) {
-    console.error('Pitch Generator Error:', error);
-    return res.status(500).json({ error: error.message || 'Failed to generate pitch.' });
+    return res.json({ pitch: response.text || '' });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('Pitch Generator Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
   }
 });
 
-// 3. Debug Code & Error Troubleshooter
-app.post('/api/gemini/debug-code', async (req, res) => {
+// 3. Structured AI Code Analysis & Bug Troubleshooter
+app.post('/api/gemini/debug-code', requireVerifiedAuth, async (req, res) => {
   try {
-    const { code, language = 'javascript', errorDescription = '' } = req.body;
-    const ai = getGenAI();
+    const { code, language = 'javascript', runtimeError = '', errorDescription = '', stdin = '', files = [] } = req.body || {};
+    const combinedError = String(runtimeError || errorDescription || '').trim();
+
+    if (!code || typeof code !== 'string' || !code.trim()) {
+      return res.status(400).json({ error: 'Source code is required for analysis.' });
+    }
+    if (code.length > 100_000) {
+      return res.status(400).json({ error: 'Code exceeds 100,000 character analysis limit.' });
+    }
+
+    const ai = getGenAIClient();
     if (!ai) {
       return res.status(503).json({
-        error: 'Gemini API key is not configured. Please add GEMINI_API_KEY in Secrets.',
+        error: 'Gemini API key is not configured on the server.',
       });
     }
 
-    const prompt = `Perform a high-level code review and bug fix for the following ${language} snippet.
-${errorDescription ? `Reported Error: ${errorDescription}` : ''}
+    const lines = code.split('\n');
+    const numberedCode = lines
+      .map((line, idx) => `${idx + 1}: ${line}`)
+      .join('\n');
 
-Code:
+    const extraFilesContext = Array.isArray(files) && files.length > 0
+      ? files
+          .slice(0, 6)
+          .map((f: any) => `--- File: ${String(f.name || 'file')} ---\n${String(f.content || '').slice(0, 12000)}`)
+          .join('\n\n')
+      : '';
+
+    const prompt = `Analyze the following ${language} code for bugs, runtime issues, logic flaws, security vulnerabilities, performance bottlenecks, and best-practice improvements.
+
+${combinedError ? `Observed Compiler/Runtime Error Output:\n${combinedError}\n` : ''}
+${stdin ? `Provided Standard Input (stdin):\n${stdin}\n` : ''}
+Primary Source Code (with 1-indexed line numbers):
+\`\`\`${language}
+${numberedCode}
+\`\`\`
+${extraFilesContext ? `\nAdditional Project Files:\n${extraFilesContext}\n` : ''}
+
+Instructions:
+- Inspect line-by-line carefully against exact 1-indexed line numbers shown above.
+- Check all 6 categories: Syntax Error, Runtime Error, Logic Error, Security Vulnerability, Performance Issue, Best Practice.
+- Be honest and conservative: never claim code is guaranteed 100% bug-free or completely secure.
+- Keep explanations beginner-friendly yet technically accurate.
+- For each finding, provide exact lineNumber (integer >= 1 and <= ${lines.length}), severity (Critical | High | Medium | Low), clear root cause, suggested solution, and a concise correctedSnippet.`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          systemInstruction:
+            'You are a senior software engineer and patient code debugger. Return strictly valid JSON matching the requested schema.',
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              summary: {
+                type: Type.STRING,
+                description: 'High-level 2-3 sentence assessment of what the code does and main problems found.',
+              },
+              overallHealth: {
+                type: Type.STRING,
+                description: 'One of: critical, warnings, clean',
+              },
+              securityNotes: {
+                type: Type.STRING,
+                description: 'Brief note on security posture or edge-case caveats without overclaiming.',
+              },
+              bugs: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    title: { type: Type.STRING },
+                    errorType: {
+                      type: Type.STRING,
+                      description:
+                        'One of: Syntax Error, Runtime Error, Logic Error, Security Vulnerability, Performance Issue, Best Practice',
+                    },
+                    severity: {
+                      type: Type.STRING,
+                      description: 'One of: Critical, High, Medium, Low',
+                    },
+                    lineNumber: { type: Type.INTEGER },
+                    explanation: { type: Type.STRING },
+                    rootCause: { type: Type.STRING },
+                    suggestedSolution: { type: Type.STRING },
+                    correctedSnippet: { type: Type.STRING },
+                  },
+                  required: [
+                    'title',
+                    'errorType',
+                    'severity',
+                    'lineNumber',
+                    'explanation',
+                    'rootCause',
+                    'suggestedSolution',
+                    'correctedSnippet',
+                  ],
+                },
+              },
+            },
+            required: ['summary', 'overallHealth', 'securityNotes', 'bugs'],
+          },
+        },
+      })
+    );
+
+    const rawText = (response.text || '{}').trim();
+    let report: any;
+    try {
+      report = JSON.parse(rawText);
+    } catch {
+      return res.status(502).json({
+        error: 'AI returned malformed JSON response. Please try analysing again.',
+      });
+    }
+
+    const totalLines = lines.length;
+    const validSeverities = new Set(['Critical', 'High', 'Medium', 'Low']);
+    const validTypes = new Set([
+      'Syntax Error',
+      'Runtime Error',
+      'Logic Error',
+      'Security Vulnerability',
+      'Performance Issue',
+      'Best Practice',
+    ]);
+
+    const normalizedBugs = Array.isArray(report?.bugs)
+      ? report.bugs.map((b: any, idx: number) => {
+          const rawLine = Number(b?.lineNumber);
+          const clampedLine =
+            Number.isFinite(rawLine) && rawLine >= 1
+              ? Math.min(Math.round(rawLine), totalLines)
+              : 1;
+          return {
+            id: `bug-${idx + 1}`,
+            title: String(b?.title || `Issue #${idx + 1}`),
+            errorType: validTypes.has(b?.errorType) ? b.errorType : 'Logic Error',
+            severity: validSeverities.has(b?.severity) ? b.severity : 'Medium',
+            lineNumber: clampedLine,
+            explanation: String(b?.explanation || ''),
+            rootCause: String(b?.rootCause || ''),
+            suggestedSolution: String(b?.suggestedSolution || ''),
+            correctedSnippet: String(b?.correctedSnippet || ''),
+          };
+        })
+      : [];
+
+    const health = ['critical', 'warnings', 'clean'].includes(report?.overallHealth)
+      ? report.overallHealth
+      : normalizedBugs.some((b: any) => b.severity === 'Critical' || b.severity === 'High')
+        ? 'critical'
+        : normalizedBugs.length > 0
+          ? 'warnings'
+          : 'clean';
+
+    const structuredReport = {
+      summary: String(report?.summary || 'Analysis completed.'),
+      overallHealth: health,
+      securityNotes: String(
+        report?.securityNotes ||
+          'Automated static review may not detect every runtime or environment-specific edge case.'
+      ),
+      bugs: normalizedBugs,
+    };
+
+    return res.json({
+      report: structuredReport,
+      analysis: structuredReport.summary,
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('Debug Code Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
+  }
+});
+
+// 3b. AI Auto Fix Generator (returns diffable fixed code — never mutates client without confirmation)
+app.post('/api/gemini/autofix-code', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { code, language = 'javascript', runtimeError = '', bugSummary = '' } = req.body || {};
+    if (!code || typeof code !== 'string' || !code.trim()) {
+      return res.status(400).json({ error: 'Source code is required to generate a fix.' });
+    }
+    if (code.length > 100_000) {
+      return res.status(400).json({ error: 'Code exceeds 100,000 character limit.' });
+    }
+
+    const ai = getGenAIClient();
+    if (!ai) {
+      return res.status(503).json({
+        error: 'Gemini API key is not configured on the server.',
+      });
+    }
+
+    const prompt = `Fix the bugs and issues in the following ${language} code while strictly preserving the original program structure, variable names where valid, and intended behavior.
+
+${runtimeError ? `Runtime/Compiler Error:\n${runtimeError}\n` : ''}
+${bugSummary ? `Identified Issues Context:\n${bugSummary}\n` : ''}
+
+Original Code:
 \`\`\`${language}
 ${code}
 \`\`\`
 
-Provide response in this clear structure:
-- 🔍 **Root Cause**: What went wrong in plain English.
-- 💡 **The Fix**: Clear explanation of how to fix it.
-- 🛠️ **Corrected Code**: Clean, well-commented complete snippet.
-- 🎓 **Pro Tip**: How to avoid this common beginner mistake in the future.`;
+Return JSON containing:
+- fixedCode: the complete, runnable, corrected ${language} file (not a partial diff, no markdown fences inside the string).
+- changeSummary: concise summary of what was fixed.
+- changes: list of specific line-level fixes made.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents: prompt,
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          systemInstruction:
+            'You are a careful code repair assistant. Return complete, valid, clean source code in fixedCode that runs directly without placeholders or markdown backticks.',
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              fixedCode: { type: Type.STRING },
+              changeSummary: { type: Type.STRING },
+              changes: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    lineHint: { type: Type.STRING },
+                    description: { type: Type.STRING },
+                  },
+                  required: ['lineHint', 'description'],
+                },
+              },
+            },
+            required: ['fixedCode', 'changeSummary', 'changes'],
+          },
+        },
+      })
+    );
+
+    const parsedJson = JSON.parse((response.text || '{}').trim());
+    if (!parsedJson.fixedCode || typeof parsedJson.fixedCode !== 'string') {
+      return res.status(502).json({ error: 'AI failed to generate a valid fixed code output.' });
+    }
+
+    return res.json({
+      fixedCode: parsedJson.fixedCode,
+      changeSummary: String(parsedJson.changeSummary || 'Applied fixes to resolve detected issues.'),
+      changes: Array.isArray(parsedJson.changes) ? parsedJson.changes : [],
     });
-
-    return res.json({ analysis: response.text });
-  } catch (error: any) {
-    console.error('Debug Code Error:', error);
-    return res.status(500).json({ error: error.message || 'Failed to analyze code.' });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('Autofix Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
   }
 });
 
-// 4. Personalized Study Plan Generator
-app.post('/api/gemini/study-plan', async (req, res) => {
+// 3c. Interactive AI Debug Chat (context-aware around active code + error + analysis)
+app.post('/api/gemini/debug-chat', requireVerifiedAuth, async (req, res) => {
   try {
-    const { goal, level = 'Beginner', days = 7 } = req.body;
-    const ai = getGenAI();
+    const {
+      message,
+      code = '',
+      language = 'javascript',
+      runtimeError = '',
+      analysisSummary = '',
+      history = [],
+    } = req.body || {};
+
+    if (!message || typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ error: 'Question message is required.' });
+    }
+
+    const ai = getGenAIClient();
     if (!ai) {
       return res.status(503).json({
-        error: 'Gemini API key is not configured. Please add GEMINI_API_KEY in Secrets.',
+        error: 'Gemini API key is not configured on the server.',
       });
     }
 
-    const prompt = `Create a ultra-practical ${days}-Day Learning Roadmap for a ${level} developer who wants to master: "${goal || 'Full-Stack Web Development & Hackathons'}".
-Format it with:
-- Target Goal Summary
-- Daily Milestones (Day 1 to Day ${days}): Each day should include Concept to Learn, Hands-on Mini Exercise, and Expected Project Artifact.
-- Final Capstone Project Idea ready for submission to a hackathon.`;
+    const systemInstruction = `You are an interactive AI Debugging Mentor embedded inside a student's Code Sandbox.
+Active Language: ${language}
+${runtimeError ? `Latest Runtime/Compiler Error:\n${runtimeError.slice(0, 2000)}` : 'No runtime error reported yet.'}
+${analysisSummary ? `Previous Audit Summary:\n${analysisSummary.slice(0, 1500)}` : ''}
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents: prompt,
-    });
+Current Code in Editor:
+\`\`\`${language}
+${String(code).slice(0, 25000)}
+\`\`\`
 
-    return res.json({ plan: response.text });
-  } catch (error: any) {
-    console.error('Study Plan Error:', error);
-    return res.status(500).json({ error: error.message || 'Failed to generate plan.' });
+Answer the developer's question clearly, reference exact lines or symbols from their code, explain why something breaks or behaves a certain way, and provide concrete minimal improvements.`;
+
+    const sanitizedHistory = Array.isArray(history)
+      ? history.slice(-14).map((h: any) => ({
+          role: h.role === 'user' ? 'user' : 'model',
+          parts: [{ text: String(h.text || h.parts?.[0]?.text || '') }],
+        }))
+      : [];
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: [
+          ...sanitizedHistory,
+          { role: 'user', parts: [{ text: message }] },
+        ],
+        config: { systemInstruction },
+      })
+    );
+
+    return res.json({ reply: response.text || 'No response generated.' });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('Debug Chat Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
   }
 });
 
-// 5. West Bengal Institution Event Discovery API
-app.post('/api/wb-institutions/discover', async (req, res) => {
+// 4. Isolated Backend Code Execution Sandbox (Python, JS, TS, C, C++)
+app.post('/api/sandbox/execute', requireVerifiedAuth, async (req, res) => {
   try {
-    const { institutionName = 'Jadavpur University', district = 'Kolkata', category = 'All' } = req.body;
-    const ai = getGenAI();
+    const { language, code, stdin = '' } = req.body || {};
+
+    if (!language || !SUPPORTED_SANDBOX_LANGS.has(language)) {
+      return res.status(400).json({
+        error: `Unsupported language "${String(language)}". Supported backend languages: python, javascript, typescript, c, cpp.`,
+      });
+    }
+    if (typeof code !== 'string' || !code.trim()) {
+      return res.status(400).json({ error: 'Cannot execute empty source code.' });
+    }
+
+    const result = await executeInSandbox({
+      language,
+      code,
+      stdin: typeof stdin === 'string' ? stdin : '',
+    });
+
+    return res.json(result);
+  } catch (error: any) {
+    console.error('Sandbox Execution Error:', error);
+    return res.status(500).json({
+      ok: false,
+      status: 'runtime_error',
+      stdout: '',
+      stderr: error?.message || 'Sandbox execution failed unexpectedly.',
+      exitCode: 1,
+      timedOut: false,
+      executionTimeMs: 0,
+      engine: 'Sandbox Manager',
+      errorLine: null,
+    });
+  }
+});
+
+// In-flight / short-TTL idempotency store to prevent duplicate roadmap creation on retries
+const roadmapRequestCache = new Map<string, { createdAt: number; roadmap: StructuredRoadmap }>();
+
+// 5a. Personalized Structured Study Roadmap Generator
+app.post('/api/gemini/study-plan', requireVerifiedAuth, async (req, res) => {
+  try {
+    const {
+      subject = '',
+      category = 'Programming',
+      level = 'Beginner',
+      goal = '',
+      dailyHours = 2,
+      durationDays,
+      days,
+      learningStyle = 'Balanced',
+      targetCompletionDate = '',
+      requestId = '',
+    } = req.body || {};
+
+    const cleanSubject = String(subject || goal || '').trim();
+    const cleanGoal = String(goal || `Master ${cleanSubject}`).trim();
+    const numericDays = Number(durationDays ?? days ?? 14);
+    const numericHours = Number(dailyHours ?? 2);
+
+    if (!cleanSubject || cleanSubject.length < 2) {
+      return res.status(400).json({ error: 'Please specify a valid subject or technology to learn.' });
+    }
+    if (!Number.isFinite(numericDays) || numericDays < 3 || numericDays > 90) {
+      return res.status(400).json({ error: 'Learning duration must be between 3 and 90 days.' });
+    }
+    if (!Number.isFinite(numericHours) || numericHours < 0.5 || numericHours > 12) {
+      return res.status(400).json({ error: 'Daily study time must be between 0.5 and 12 hours.' });
+    }
+    const validLevels = new Set(['Beginner', 'Intermediate', 'Advanced']);
+    const safeLevel = validLevels.has(level) ? (level as 'Beginner' | 'Intermediate' | 'Advanced') : 'Beginner';
+
+    // Check idempotency cache for retried identical requests
+    const cleanReqId = typeof requestId === 'string' ? requestId.trim() : '';
+    if (cleanReqId) {
+      const cached = roadmapRequestCache.get(cleanReqId);
+      if (cached && Date.now() - cached.createdAt < 120_000) {
+        return res.json({ roadmap: cached.roadmap, deduplicated: true });
+      }
+    }
+
+    const ai = getGenAIClient();
     if (!ai) {
       return res.status(503).json({
-        error: 'Gemini API key is not configured. Please add GEMINI_API_KEY in Secrets.',
+        error: 'Gemini API key is not configured on the server.',
+      });
+    }
+
+    const roadmap = await generateStructuredRoadmap({
+      subject: cleanSubject.slice(0, 120),
+      category: String(category || 'Custom').slice(0, 60),
+      level: safeLevel,
+      goal: cleanGoal.slice(0, 240),
+      dailyHours: numericHours,
+      durationDays: Math.round(numericDays),
+      learningStyle: String(learningStyle || 'Balanced').slice(0, 60),
+      targetCompletionDate: String(targetCompletionDate || '').trim(),
+    });
+
+    if (cleanReqId) {
+      roadmapRequestCache.set(cleanReqId, { createdAt: Date.now(), roadmap });
+      if (roadmapRequestCache.size > 40) {
+        const oldestKey = roadmapRequestCache.keys().next().value;
+        if (oldestKey) roadmapRequestCache.delete(oldestKey);
+      }
+    }
+
+    return res.json({ roadmap });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('Study Plan Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
+  }
+});
+
+// 5b. AI Study Roadmap Customisation (preserves completed tasks)
+app.post('/api/gemini/study-plan/customize', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { roadmap, instruction } = req.body || {};
+    if (!roadmap || !Array.isArray(roadmap.dailyTasks) || !Array.isArray(roadmap.weeks)) {
+      return res.status(400).json({ error: 'Valid existing roadmap payload is required.' });
+    }
+    if (!instruction || typeof instruction !== 'string' || !instruction.trim()) {
+      return res.status(400).json({ error: 'Please enter a customization instruction.' });
+    }
+
+    const ai = getGenAIClient();
+    if (!ai) {
+      return res.status(503).json({
+        error: 'Gemini API key is not configured on the server.',
+      });
+    }
+
+    const updatedRoadmap = await customizeStructuredRoadmap({
+      roadmap,
+      instruction: instruction.trim().slice(0, 600),
+    });
+
+    return res.json({ roadmap: updatedRoadmap });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('Study Plan Customize Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
+  }
+});
+
+// 6. West Bengal Institution Event Discovery API
+app.post('/api/wb-institutions/discover', requireVerifiedAuth, async (req, res) => {
+  try {
+    const {
+      institutionName = 'Jadavpur University',
+      district = 'Kolkata',
+      category = 'All',
+    } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) {
+      return res.status(503).json({
+        error: 'Gemini API key is not configured on the server.',
       });
     }
 
@@ -228,13 +949,15 @@ Return a valid JSON array of 3 discovered events matching this exact TypeScript 
 ]
 Respond ONLY with raw JSON array.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents: prompt,
-      config: {
-        responseMimeType: 'application/json'
-      }
-    });
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+        },
+      })
+    );
 
     let data = [];
     try {
@@ -244,9 +967,10 @@ Respond ONLY with raw JSON array.`;
     }
 
     return res.json({ events: data });
-  } catch (error: any) {
-    console.error('WB Event Discovery Error:', error);
-    return res.status(500).json({ error: error.message || 'Failed to discover WB events.' });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    console.error('WB Event Discovery Error:', parsed.code, parsed.message);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
   }
 });
 
@@ -262,7 +986,7 @@ async function startServer() {
     app.use('*', async (req, res, next) => {
       const url = req.originalUrl;
       try {
-        let template = await vite.transformIndexHtml(
+        const template = await vite.transformIndexHtml(
           url,
           `<!doctype html>
 <html lang="en" class="dark">

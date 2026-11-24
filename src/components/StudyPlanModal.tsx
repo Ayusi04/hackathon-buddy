@@ -1,5 +1,40 @@
-import { useState } from 'react';
-import { Sparkles, X, Calendar, Rocket } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Sparkles,
+  X,
+  Plus,
+  CheckCircle2,
+  Circle,
+  Flame,
+  Calendar,
+  BookOpen,
+  ExternalLink,
+  Wand2,
+  Pause,
+  Play,
+  Trash2,
+  LayoutDashboard,
+  Clock,
+  Target,
+  AlertTriangle,
+  Award,
+  RefreshCw,
+} from 'lucide-react';
+import {
+  CUSTOMIZE_PRESETS,
+  LEARNING_STYLES,
+  ROADMAP_CATEGORIES,
+  RoadmapLevel,
+  SavedRoadmap,
+  computeRoadmapStats,
+} from './roadmap/types';
+import { useAuth } from '../context/AuthContext';
+import {
+  deleteUserRoadmapDoc,
+  loadUserRoadmaps,
+  saveUserRoadmap,
+} from '../services/userDataService';
+import { authFetch } from '../utils/authFetch';
 
 interface StudyPlanModalProps {
   isOpen: boolean;
@@ -7,130 +42,1009 @@ interface StudyPlanModalProps {
 }
 
 export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
-  const [goal, setGoal] = useState('Full-Stack Web Development & Hackathon Readiness');
-  const [level, setLevel] = useState('Beginner');
-  const [days, setDays] = useState(7);
+  const { firebaseUser } = useAuth();
+  const uid = firebaseUser?.uid || '';
 
-  const [loading, setLoading] = useState(false);
-  const [generatedPlan, setGeneratedPlan] = useState<string | null>(null);
+  const [roadmaps, setRoadmaps] = useState<SavedRoadmap[]>([]);
+  const [activeRoadmapId, setActiveRoadmapId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'dashboard' | 'create' | 'workspace'>('create');
+  const [hydratedUid, setHydratedUid] = useState<string | null>(null);
+
+  // Form state for Create Roadmap
+  const [category, setCategory] = useState<string>(ROADMAP_CATEGORIES[0].id);
+  const [subject, setSubject] = useState<string>('Python');
+  const [level, setLevel] = useState<RoadmapLevel>('Beginner');
+  const [goal, setGoal] = useState<string>('Build real-world projects & get hackathon ready');
+  const [dailyHours, setDailyHours] = useState<number>(2);
+  const [durationDays, setDurationDays] = useState<number>(14);
+  const [learningStyle, setLearningStyle] = useState<string>(LEARNING_STYLES[0]);
+  const [targetCompletionDate, setTargetCompletionDate] = useState<string>('');
+  const [pendingRequestId, setPendingRequestId] = useState<string>(() => `req-${Date.now()}`);
+
+  const [generating, setGenerating] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  // Active workspace controls
+  const [selectedWeek, setSelectedWeek] = useState<number>(1);
+  const [customInstruction, setCustomInstruction] = useState<string>('');
+  const [customizing, setCustomizing] = useState<boolean>(false);
+  const [customizeError, setCustomizeError] = useState<string | null>(null);
+
+  // Load user-scoped roadmaps from Firestore
+  useEffect(() => {
+    if (!uid) {
+      setRoadmaps([]);
+      setActiveRoadmapId(null);
+      setViewMode('create');
+      setHydratedUid(null);
+      return;
+    }
+    let cancelled = false;
+    loadUserRoadmaps<SavedRoadmap>(uid)
+      .then((loaded) => {
+        if (cancelled) return;
+        loaded.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        setRoadmaps(loaded);
+        setActiveRoadmapId(loaded[0]?.id ?? null);
+        setViewMode(loaded.length > 0 ? 'dashboard' : 'create');
+        setHydratedUid(uid);
+      })
+      .catch(() => {
+        if (!cancelled) setHydratedUid(uid);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [uid]);
+
+  // Persist active roadmap updates to Firestore
+  useEffect(() => {
+    if (!uid || hydratedUid !== uid || !activeRoadmap) return;
+    const timer = setTimeout(() => {
+      void saveUserRoadmap(uid, activeRoadmap as unknown as { id: string; subject: string; level: string; status: string } & Record<string, unknown>).catch(() => {});
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [uid, hydratedUid, roadmaps]);
+
+  const activeRoadmap = useMemo(
+    () => roadmaps.find((r) => r.id === activeRoadmapId) || null,
+    [roadmaps, activeRoadmapId]
+  );
+
+  // Aggregate metrics across all saved roadmaps for Dashboard
+  const dashboardSummary = useMemo(() => {
+    const activeList = roadmaps.filter((r) => r.status === 'active');
+    let completedTotal = 0;
+    let totalTasks = 0;
+    let bestStreak = 0;
+    for (const r of roadmaps) {
+      const s = computeRoadmapStats(r);
+      completedTotal += s.completedTasks;
+      totalTasks += s.totalTasks;
+      if (r.streakDays > bestStreak) bestStreak = r.streakDays;
+    }
+    const overallPct = totalTasks > 0 ? Math.round((completedTotal / totalTasks) * 100) : 0;
+    return {
+      activeCount: activeList.length,
+      totalCount: roadmaps.length,
+      completedTasks: completedTotal,
+      pendingTasks: Math.max(0, totalTasks - completedTotal),
+      overallPct,
+      bestStreak,
+    };
+  }, [roadmaps]);
 
   if (!isOpen) return null;
 
-  const handleGeneratePlan = async () => {
-    setLoading(true);
-    setGeneratedPlan(null);
+  const validateForm = (): string | null => {
+    if (!subject.trim() || subject.trim().length < 2) {
+      return 'Please enter or select a subject/technology to learn.';
+    }
+    if (!goal.trim() || goal.trim().length < 4) {
+      return 'Please describe a short learning goal.';
+    }
+    if (!Number.isFinite(dailyHours) || dailyHours < 0.5 || dailyHours > 12) {
+      return 'Available study time per day must be between 0.5 and 12 hours.';
+    }
+    if (!Number.isFinite(durationDays) || durationDays < 3 || durationDays > 90) {
+      return 'Total learning duration must be between 3 and 90 days.';
+    }
+    if (targetCompletionDate) {
+      const targetMs = new Date(`${targetCompletionDate}T00:00:00`).getTime();
+      const todayMs = new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00').getTime();
+      if (Number.isNaN(targetMs) || targetMs < todayMs) {
+        return 'Target completion date must be today or in the future.';
+      }
+    }
+    return null;
+  };
+
+  const handleGenerateRoadmap = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (generating) return;
+
+    const validationErr = validateForm();
+    if (validationErr) {
+      setFormError(validationErr);
+      return;
+    }
+
+    setGenerating(true);
+    setFormError(null);
+
     try {
-      const res = await fetch('/api/gemini/study-plan', {
+      const res = await authFetch('/api/gemini/study-plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ goal, level, days })
+        body: JSON.stringify({
+          subject: subject.trim(),
+          category,
+          level,
+          goal: goal.trim(),
+          dailyHours,
+          durationDays,
+          learningStyle,
+          targetCompletionDate: targetCompletionDate || undefined,
+          requestId: pendingRequestId,
+        }),
       });
+
       const data = await res.json();
-      if (data.plan) {
-        setGeneratedPlan(data.plan);
-      } else {
-        setGeneratedPlan('Could not generate study plan.');
+      if (!res.ok || !data.roadmap) {
+        throw new Error(data.error || `Roadmap generation failed (${res.status})`);
       }
+
+      // Prevent duplicate saved roadmap if requestId already stored
+      const existingByReq = roadmaps.find((r) => r.requestId === pendingRequestId);
+      if (existingByReq) {
+        setActiveRoadmapId(existingByReq.id);
+        setSelectedWeek(1);
+        setViewMode('workspace');
+        return;
+      }
+
+      const now = Date.now();
+      const saved: SavedRoadmap = {
+        ...data.roadmap,
+        id: `rm-${now}-${Math.random().toString(36).slice(2, 6)}`,
+        requestId: pendingRequestId,
+        status: 'active',
+        startedDate: new Date().toISOString().slice(0, 10),
+        createdAt: now,
+        updatedAt: now,
+        streakDays: 0,
+      };
+
+      setRoadmaps((prev) => [saved, ...prev]);
+      setActiveRoadmapId(saved.id);
+      setSelectedWeek(1);
+      setViewMode('workspace');
+      // Rotate requestId only after successful creation
+      setPendingRequestId(`req-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`);
     } catch (err: any) {
-      setGeneratedPlan('Error: ' + err.message);
+      setFormError(err?.message || 'Network error while generating roadmap. Click Generate to retry safely.');
     } finally {
-      setLoading(false);
+      setGenerating(false);
     }
   };
 
+  const handleToggleTask = (roadmapId: string, dayId: string) => {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    setRoadmaps((prev) =>
+      prev.map((rm) => {
+        if (rm.id !== roadmapId) return rm;
+        let becameCompleted = false;
+        const nextTasks = rm.dailyTasks.map((t) => {
+          if (t.id !== dayId) return t;
+          const nextDone = !t.completed;
+          if (nextDone) becameCompleted = true;
+          return {
+            ...t,
+            completed: nextDone,
+            completedAt: nextDone ? new Date().toISOString() : null,
+          };
+        });
+
+        let nextStreak = rm.streakDays;
+        let nextLastDate = rm.lastActivityDate;
+        if (becameCompleted && rm.lastActivityDate !== todayStr) {
+          const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+          nextStreak = rm.lastActivityDate === yesterday ? rm.streakDays + 1 : Math.max(1, rm.streakDays);
+          nextLastDate = todayStr;
+        }
+
+        return {
+          ...rm,
+          dailyTasks: nextTasks,
+          streakDays: nextStreak,
+          lastActivityDate: nextLastDate,
+          updatedAt: Date.now(),
+        };
+      })
+    );
+  };
+
+  const handleTogglePauseRoadmap = (id: string) => {
+    setRoadmaps((prev) =>
+      prev.map((r) =>
+        r.id === id
+          ? { ...r, status: r.status === 'active' ? 'paused' : 'active', updatedAt: Date.now() }
+          : r
+      )
+    );
+  };
+
+  const handleDeleteRoadmap = (id: string) => {
+    if (uid) {
+      void deleteUserRoadmapDoc(uid, id).catch(() => {});
+    }
+    setRoadmaps((prev) => {
+      const remaining = prev.filter((r) => r.id !== id);
+      if (activeRoadmapId === id) {
+        setActiveRoadmapId(remaining[0]?.id ?? null);
+        if (remaining.length === 0) setViewMode('create');
+        else if (viewMode === 'workspace') setViewMode('dashboard');
+      }
+      return remaining;
+    });
+  };
+
+  const handleCustomizeRoadmap = async (instructionText: string) => {
+    if (!activeRoadmap || customizing || !instructionText.trim()) return;
+    setCustomizing(true);
+    setCustomizeError(null);
+
+    try {
+      const res = await authFetch('/api/gemini/study-plan/customize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          roadmap: activeRoadmap,
+          instruction: instructionText.trim(),
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.roadmap) {
+        throw new Error(data.error || 'Failed to customize roadmap.');
+      }
+
+      setRoadmaps((prev) =>
+        prev.map((r) =>
+          r.id === activeRoadmap.id
+            ? {
+                ...r,
+                ...data.roadmap,
+                updatedAt: Date.now(),
+              }
+            : r
+        )
+      );
+      setCustomInstruction('');
+      setSelectedWeek(1);
+    } catch (err: any) {
+      setCustomizeError(err?.message || 'Failed to modify roadmap with AI.');
+    } finally {
+      setCustomizing(false);
+    }
+  };
+
+  const activeCategoryObj =
+    ROADMAP_CATEGORIES.find((c) => c.id === category) || ROADMAP_CATEGORIES[0];
+
+  const activeStats = activeRoadmap ? computeRoadmapStats(activeRoadmap) : null;
+  const activeWeekObj = activeRoadmap
+    ? activeRoadmap.weeks.find((w) => w.weekNumber === selectedWeek) || activeRoadmap.weeks[0]
+    : null;
+  const activeWeekTasks = activeRoadmap && activeWeekObj
+    ? activeRoadmap.dailyTasks.filter((t) => t.weekNumber === activeWeekObj.weekNumber)
+    : [];
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 space-y-5 relative max-h-[90vh] flex flex-col justify-between shadow-2xl">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs text-purple-600 dark:text-purple-400 font-mono">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>AI Customized Learning Roadmap</span>
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+        {/* Top Modal Header */}
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <div className="inline-flex items-center gap-1.5 text-[11px] text-purple-600 dark:text-purple-400 font-mono">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>AI Study Roadmap Maker & Tracker</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              Personalized Learning Roadmaps
+            </h2>
           </div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white">Generate Your Personal Study Plan</h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Tell AI Buddy your goals and time commitment to get a day-by-day project-based learning schedule.
-          </p>
-        </div>
 
-        {!generatedPlan ? (
-          <div className="space-y-4">
-            <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Target Skill Goal / Technology</label>
-              <input
-                type="text"
-                value={goal}
-                onChange={(e) => setGoal(e.target.value)}
-                className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none"
-              />
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setViewMode('dashboard')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                viewMode === 'dashboard'
+                  ? 'bg-purple-600 text-white shadow'
+                  : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
+              }`}
+            >
+              <LayoutDashboard className="w-3.5 h-3.5" />
+              <span>Dashboard ({roadmaps.length})</span>
+            </button>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Experience Level</label>
-                <select
-                  value={level}
-                  onChange={(e) => setLevel(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 dark:text-slate-200 focus:outline-none"
-                >
-                  <option value="Beginner">Absolute Beginner</option>
-                  <option value="Intermediate">Intermediate Developer</option>
-                  <option value="Advanced">Advanced Engineer</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Timeframe</label>
-                <select
-                  value={days}
-                  onChange={(e) => setDays(Number(e.target.value))}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 dark:text-slate-200 focus:outline-none"
-                >
-                  <option value={3}>3 Days (Express Crash Course)</option>
-                  <option value={7}>7 Days (Recommended standard)</option>
-                  <option value={14}>14 Days (Comprehensive Mastery)</option>
-                </select>
-              </div>
-            </div>
+            {activeRoadmap && (
+              <button
+                type="button"
+                onClick={() => setViewMode('workspace')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  viewMode === 'workspace'
+                    ? 'bg-cyan-600 text-white shadow'
+                    : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="max-w-[140px] truncate">{activeRoadmap.subject}</span>
+              </button>
+            )}
 
             <button
-              onClick={handleGeneratePlan}
-              disabled={loading}
-              className="w-full py-3 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              type="button"
+              onClick={() => {
+                setFormError(null);
+                setViewMode('create');
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                viewMode === 'create'
+                  ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow'
+                  : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
+              }`}
             >
-              <Sparkles className="w-4 h-4" />
-              <span>{loading ? 'AI Creating Roadmap...' : 'Generate Roadmap'}</span>
+              <Plus className="w-3.5 h-3.5" />
+              <span>New Roadmap</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close Study Roadmap"
+              className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-lg cursor-pointer"
+            >
+              <X className="w-5 h-5" />
             </button>
           </div>
-        ) : (
-          <div className="flex-1 overflow-y-auto space-y-4">
-            <div className="prose prose-xs max-w-none text-slate-800 dark:text-slate-300 whitespace-pre-line leading-relaxed font-sans bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-              {generatedPlan}
-            </div>
+        </div>
 
-            <div className="flex items-center justify-between pt-2">
-              <button
-                onClick={() => setGeneratedPlan(null)}
-                className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-              >
-                ← Edit Parameters
-              </button>
+        {/* Main Scrollable Content */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+          {/* VIEW 1: DASHBOARD */}
+          {viewMode === 'dashboard' && (
+            <div className="space-y-6">
+              {/* Summary Metrics */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Active Roadmaps</div>
+                  <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
+                    {dashboardSummary.activeCount}
+                    <span className="text-xs font-normal text-slate-400 ml-1">/ {dashboardSummary.totalCount} total</span>
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Overall Progress</div>
+                  <div className="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 mt-1">
+                    {dashboardSummary.overallPct}%
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Tasks Completed / Pending</div>
+                  <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
+                    {dashboardSummary.completedTasks}
+                    <span className="text-sm font-semibold text-slate-400 ml-1">
+                      / {dashboardSummary.pendingTasks} left
+                    </span>
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Best Study Streak</div>
+                  <div className="text-2xl font-extrabold text-amber-500 mt-1 flex items-center gap-1.5">
+                    <Flame className="w-5 h-5" />
+                    <span>{dashboardSummary.bestStreak}d</span>
+                  </div>
+                </div>
+              </div>
+
+              {roadmaps.length === 0 ? (
+                <div className="text-center py-12 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 space-y-3">
+                  <BookOpen className="w-10 h-10 text-purple-500 mx-auto" />
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    No Study Roadmaps Created Yet
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                    Generate a personalized day-by-day curriculum with practical exercises, mini-projects, verified resources, and streak tracking.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('create')}
+                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Create Your First Roadmap</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {roadmaps.map((rm) => {
+                    const stats = computeRoadmapStats(rm);
+                    return (
+                      <div
+                        key={rm.id}
+                        className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 flex flex-col justify-between"
+                      >
+                        <div className="space-y-2">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span
+                                  className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                                    rm.status === 'active'
+                                      ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+                                      : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+                                  }`}
+                                >
+                                  {rm.status}
+                                </span>
+                                <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-mono">
+                                  {rm.level} · {rm.durationDays}d
+                                </span>
+                              </div>
+                              <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1.5">
+                                {rm.title}
+                              </h3>
+                            </div>
+                            <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400">
+                              {stats.progressPercent}%
+                            </span>
+                          </div>
+
+                          <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <div
+                              className="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 transition-all"
+                              style={{ width: `${stats.progressPercent}%` }}
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+                            <div>Week {stats.currentWeek} of {rm.weeks.length}</div>
+                            <div>{stats.completedTasks}/{stats.totalTasks} tasks done</div>
+                            <div className="truncate">Milestone: {stats.upcomingMilestone}</div>
+                            <div>Est. finish: {rm.estimatedCompletionDate}</div>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveRoadmapId(rm.id);
+                              setSelectedWeek(stats.currentWeek);
+                              setViewMode('workspace');
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer"
+                          >
+                            {stats.completedTasks > 0 ? 'Continue Learning' : 'View Roadmap'}
+                          </button>
+
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleTogglePauseRoadmap(rm.id)}
+                              title={rm.status === 'active' ? 'Pause roadmap' : 'Resume roadmap'}
+                              className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-amber-400 cursor-pointer"
+                            >
+                              {rm.status === 'active' ? (
+                                <Pause className="w-3.5 h-3.5" />
+                              ) : (
+                                <Play className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteRoadmap(rm.id)}
+                              title="Delete roadmap"
+                              className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-rose-500 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* VIEW 2: CREATE ROADMAP FORM */}
+          {viewMode === 'create' && (
+            <form onSubmit={handleGenerateRoadmap} className="max-w-3xl mx-auto space-y-5">
+              {/* Category Tabs & Quick Topics */}
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  1. Select Category & Topic (or enter any custom subject)
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {ROADMAP_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setCategory(cat.id);
+                        setSubject(cat.topics[0]);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                        category === cat.id
+                          ? 'bg-purple-600 text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {activeCategoryObj.topics.map((topic) => (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => setSubject(topic)}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-medium border cursor-pointer transition-colors ${
+                        subject === topic
+                          ? 'bg-cyan-500/15 border-cyan-500 text-cyan-600 dark:text-cyan-300'
+                          : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-cyan-500/40'
+                      }`}
+                    >
+                      {topic}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Subject / Technology *
+                  </label>
+                  <input
+                    type="text"
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    placeholder="e.g., Python, Full-Stack Web Dev, Machine Learning"
+                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Current Knowledge Level
+                  </label>
+                  <select
+                    value={level}
+                    onChange={(e) => setLevel(e.target.value as RoadmapLevel)}
+                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-200 focus:outline-none"
+                  >
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Learning Goal *
+                </label>
+                <input
+                  type="text"
+                  value={goal}
+                  onChange={(e) => setGoal(e.target.value)}
+                  placeholder="e.g., Crack campus interviews, build a hackathon MVP, pass semester exams"
+                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Total Duration (Days)
+                  </label>
+                  <select
+                    value={[7, 14, 30, 45, 60].includes(durationDays) ? String(durationDays) : 'custom'}
+                    onChange={(e) => {
+                      if (e.target.value !== 'custom') setDurationDays(Number(e.target.value));
+                    }}
+                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-200 focus:outline-none"
+                  >
+                    <option value="7">7 Days (Sprint)</option>
+                    <option value="14">14 Days (2 Weeks)</option>
+                    <option value="30">30 Days (1 Month)</option>
+                    <option value="45">45 Days (1.5 Months)</option>
+                    <option value="60">60 Days (2 Months)</option>
+                    <option value="custom">Custom ({durationDays} days)</option>
+                  </select>
+                  <input
+                    type="number"
+                    min={3}
+                    max={90}
+                    value={durationDays}
+                    onChange={(e) => setDurationDays(Number(e.target.value))}
+                    className="w-full mt-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-200"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Daily Study Time (Hours/Day)
+                  </label>
+                  <input
+                    type="number"
+                    step={0.5}
+                    min={0.5}
+                    max={12}
+                    value={dailyHours}
+                    onChange={(e) => setDailyHours(Number(e.target.value))}
+                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Target Date (Optional)
+                  </label>
+                  <input
+                    type="date"
+                    value={targetCompletionDate}
+                    onChange={(e) => setTargetCompletionDate(e.target.value)}
+                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Preferred Learning Style
+                </label>
+                <select
+                  value={learningStyle}
+                  onChange={(e) => setLearningStyle(e.target.value)}
+                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-200 focus:outline-none"
+                >
+                  {LEARNING_STYLES.map((style) => (
+                    <option key={style} value={style}>
+                      {style}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {formError && (
+                <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-400 flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{formError}</span>
+                </div>
+              )}
 
               <button
-                onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 rounded-lg"
+                type="submit"
+                disabled={generating}
+                className="w-full py-3.5 text-xs font-bold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:opacity-95 disabled:opacity-60 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
               >
-                Start Learning Now
+                <Sparkles className={`w-4 h-4 ${generating ? 'animate-spin' : ''}`} />
+                <span>
+                  {generating
+                    ? `AI Building ${durationDays}-Day ${subject} Roadmap...`
+                    : 'Generate Roadmap'}
+                </span>
               </button>
+            </form>
+          )}
+
+          {/* VIEW 3: INTERACTIVE ROADMAP WORKSPACE */}
+          {viewMode === 'workspace' && activeRoadmap && activeStats && (
+            <div className="space-y-5">
+              {/* Top Progress Banner */}
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-[10px] font-bold">
+                        {activeRoadmap.category}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 text-[10px] font-mono">
+                        {activeRoadmap.level} · {activeRoadmap.dailyHours}h/day · {activeRoadmap.durationDays} days
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 text-[10px] font-bold inline-flex items-center gap-1">
+                        <Flame className="w-3 h-3" /> {activeRoadmap.streakDays}d Streak
+                      </span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                      {activeRoadmap.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                      {activeRoadmap.learningObjective}
+                    </p>
+                  </div>
+
+                  <div className="text-right shrink-0">
+                    <div className="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">
+                      {activeStats.progressPercent}%
+                    </div>
+                    <div className="text-[11px] text-slate-500 font-mono">
+                      {activeStats.completedTasks}/{activeStats.totalTasks} tasks completed
+                    </div>
+                    <div className="text-[10px] text-slate-400 mt-0.5 flex items-center justify-end gap-1">
+                      <Calendar className="w-3 h-3" /> Target: {activeRoadmap.estimatedCompletionDate}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 transition-all duration-300"
+                    style={{ width: `${activeStats.progressPercent}%` }}
+                  />
+                </div>
+
+                {/* Missed tasks & Revision reminders */}
+                <div className="flex flex-wrap items-center gap-3 text-[11px]">
+                  {activeStats.missedTasksCount > 0 && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 border border-amber-500/30">
+                      <Clock className="w-3.5 h-3.5" />
+                      {activeStats.missedTasksCount} overdue task(s) — catch up at your own pace
+                    </span>
+                  )}
+                  {activeStats.nextRevisionDay && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      Next Revision Session: Day {activeStats.nextRevisionDay}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                    <Target className="w-3.5 h-3.5 text-emerald-500" />
+                    Current Week Milestone: {activeStats.upcomingMilestone}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                {/* Left 8 Cols: Weeks, Daily Checklist, Resources */}
+                <div className="lg:col-span-8 space-y-4">
+                  {/* Week Tabs */}
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    {activeRoadmap.weeks.map((w) => {
+                      const weekTasks = activeRoadmap.dailyTasks.filter(
+                        (t) => t.weekNumber === w.weekNumber
+                      );
+                      const weekDone = weekTasks.filter((t) => t.completed).length;
+                      const isSelected = activeWeekObj?.weekNumber === w.weekNumber;
+                      return (
+                        <button
+                          key={w.weekNumber}
+                          type="button"
+                          onClick={() => setSelectedWeek(w.weekNumber)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 border cursor-pointer transition-colors ${
+                            isSelected
+                              ? 'bg-cyan-600 text-white border-cyan-500'
+                              : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                          }`}
+                        >
+                          Week {w.weekNumber} ({weekDone}/{weekTasks.length})
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active Week Targets & Mini-Project */}
+                  {activeWeekObj && (
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          Week {activeWeekObj.weekNumber}: {activeWeekObj.title}
+                        </h4>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                          <strong>Target:</strong> {activeWeekObj.weeklyTarget}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                          <div className="text-[10px] uppercase font-bold text-purple-500">Milestone</div>
+                          <div className="text-slate-700 dark:text-slate-300 mt-0.5">
+                            {activeWeekObj.milestone}
+                          </div>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                          <div className="text-[10px] uppercase font-bold text-emerald-500">Weekly Mini-Project</div>
+                          <div className="text-slate-700 dark:text-slate-300 mt-0.5">
+                            {activeWeekObj.miniProject}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Verified Learning Resources */}
+                      {activeWeekObj.resources?.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">
+                            Verified Learning Resources
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {activeWeekObj.resources.map((res, idx) => (
+                              <a
+                                key={idx}
+                                href={res.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 text-xs text-cyan-600 dark:text-cyan-300"
+                              >
+                                <span className="text-[10px] text-slate-400">[{res.type}]</span>
+                                <span>{res.title}</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Daily Study Checklist */}
+                  <div className="space-y-2.5">
+                    {activeWeekTasks.map((task) => (
+                      <div
+                        key={task.id}
+                        className={`p-3.5 rounded-xl border transition-colors ${
+                          task.completed
+                            ? 'bg-emerald-500/5 border-emerald-500/30'
+                            : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleTask(activeRoadmap.id, task.id)}
+                            className="flex items-start gap-2.5 text-left flex-1 cursor-pointer"
+                          >
+                            {task.completed ? (
+                              <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                            ) : (
+                              <Circle className="w-5 h-5 text-slate-400 hover:text-cyan-500 shrink-0 mt-0.5" />
+                            )}
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400">
+                                  Day {task.dayNumber}
+                                </span>
+                                {task.isRevision && (
+                                  <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-400 text-[10px] font-bold">
+                                    REVISION
+                                  </span>
+                                )}
+                                <span
+                                  className={`text-xs font-bold ${
+                                    task.completed
+                                      ? 'line-through text-slate-400'
+                                      : 'text-slate-900 dark:text-white'
+                                  }`}
+                                >
+                                  {task.title}
+                                </span>
+                              </div>
+
+                              <div className="text-[11px] text-slate-600 dark:text-slate-400 space-y-0.5">
+                                {task.topics.length > 0 && (
+                                  <div>
+                                    <strong>Topics:</strong> {task.topics.join(' · ')}
+                                  </div>
+                                )}
+                                {task.concepts.length > 0 && (
+                                  <div>
+                                    <strong>Concepts:</strong> {task.concepts.join(' · ')}
+                                  </div>
+                                )}
+                                <div className="text-slate-700 dark:text-slate-300">
+                                  <strong>Exercise:</strong> {task.practicalExercise}
+                                </div>
+                              </div>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleToggleTask(activeRoadmap.id, task.id)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 cursor-pointer ${
+                              task.completed
+                                ? 'bg-emerald-500/20 text-emerald-400'
+                                : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-slate-700 dark:text-slate-300'
+                            }`}
+                          >
+                            {task.completed ? 'Completed' : 'Mark Done'}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Final Assessment */}
+                  <div className="p-4 rounded-xl bg-gradient-to-br from-purple-900/20 to-cyan-900/20 border border-purple-500/30 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-purple-400">
+                      <Award className="w-4 h-4" />
+                      <span>Final Assessment: {activeRoadmap.finalAssessment.title}</span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                      {activeRoadmap.finalAssessment.description}
+                    </p>
+                    <ul className="list-disc pl-5 text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
+                      {activeRoadmap.finalAssessment.deliverables.map((d, i) => (
+                        <li key={i}>{d}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Right 4 Cols: AI Roadmap Customisation Panel */}
+                <div className="lg:col-span-4 space-y-3">
+                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-purple-500/30 space-y-3 sticky top-0">
+                    <div className="flex items-center gap-2 text-xs font-bold text-purple-500 dark:text-purple-400">
+                      <Wand2 className="w-4 h-4" />
+                      <span>AI Roadmap Customisation</span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                      Adapt this roadmap while preserving your completed tasks ({activeStats.completedTasks} done).
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {CUSTOMIZE_PRESETS.map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          disabled={customizing}
+                          onClick={() => handleCustomizeRoadmap(preset)}
+                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 hover:border-purple-500 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-300 disabled:opacity-50 cursor-pointer transition-colors text-left"
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        handleCustomizeRoadmap(customInstruction);
+                      }}
+                      className="space-y-2 pt-1"
+                    >
+                      <textarea
+                        rows={3}
+                        value={customInstruction}
+                        onChange={(e) => setCustomInstruction(e.target.value)}
+                        placeholder="Custom request (e.g. 'Focus Week 3 on FastAPI and PostgreSQL deployment')"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-purple-500 resize-none"
+                      />
+                      {customizeError && (
+                        <div className="text-[11px] text-rose-400">{customizeError}</div>
+                      )}
+                      <button
+                        type="submit"
+                        disabled={customizing || !customInstruction.trim()}
+                        className="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <Sparkles className={`w-3.5 h-3.5 ${customizing ? 'animate-spin' : ''}`} />
+                        <span>{customizing ? 'AI Adapting Roadmap...' : 'Apply Customisation'}</span>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

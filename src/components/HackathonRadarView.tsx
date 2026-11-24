@@ -10,6 +10,14 @@ import { WB_EVENTS } from '../data/wbInstitutions';
 import { TechEvent, TechCategory, TeamPost, HackathonReminder } from '../types';
 import { computeEventDateStatus, formatDateString } from '../utils/dateUtils';
 import { MonthlyEventCalendar } from './MonthlyEventCalendar';
+import { useAuth } from '../context/AuthContext';
+import {
+  deleteUserReminderDoc,
+  loadUserReminders,
+  saveUserProjectIdea,
+  saveUserReminder,
+} from '../services/userDataService';
+import { authFetch } from '../utils/authFetch';
 
 interface HackathonRadarViewProps {
   onOpenAiBuddyWithContext: (context: string) => void;
@@ -87,37 +95,21 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
   const [detectingLocation, setDetectingLocation] = useState(false);
   const [locationStatusText, setLocationStatusText] = useState<string | null>(null);
 
-  // Reminders State
-  const [reminders, setReminders] = useState<HackathonReminder[]>(() => {
-    try {
-      const saved = localStorage.getItem('hb_hackathon_reminders');
-      return saved ? JSON.parse(saved) : [
-        {
-          id: 'rem-default-1',
-          hackathonId: 'h-kol-1',
-          hackathonTitle: 'Jadavpur University JU HackSprint 2026',
-          registrationDeadline: new Date(Date.now() + 2 * 86400000).toISOString(),
-          remindTiming: '24h',
-          reminderDate: new Date(Date.now() + 1 * 86400000).toISOString(),
-          deliveryMethod: 'in-app',
-          createdAt: 'Just now'
-        },
-        {
-          id: 'rem-default-2',
-          hackathonId: 'w-1',
-          hackathonTitle: 'AWS Cloud & Serverless Hands-On Bootcamp 2026',
-          registrationDeadline: new Date(Date.now() + 3 * 86400000).toISOString(),
-          remindTiming: '3d',
-          reminderDate: new Date(Date.now() + 1 * 86400000).toISOString(),
-          deliveryMethod: 'email',
-          userEmail: 'student@example.com',
-          createdAt: 'Yesterday'
-        }
-      ];
-    } catch {
-      return [];
+  const { firebaseUser } = useAuth();
+  const uid = firebaseUser?.uid || '';
+
+  // Reminders State (per-user Firestore)
+  const [reminders, setReminders] = useState<HackathonReminder[]>([]);
+
+  useEffect(() => {
+    if (!uid) {
+      setReminders([]);
+      return;
     }
-  });
+    loadUserReminders<HackathonReminder>(uid)
+      .then(setReminders)
+      .catch(() => {});
+  }, [uid]);
 
   // Reminder Modal state
   const [reminderModalEvent, setReminderModalEvent] = useState<TechEvent | null>(null);
@@ -208,16 +200,14 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       remindTiming: reminderTiming,
       reminderDate: reminderDateISO,
       deliveryMethod: reminderMethod,
-      userEmail: reminderEmail || 'user@hackathonbuddy.dev',
+      userEmail: reminderEmail || firebaseUser?.email || 'student@hackathonbuddy.dev',
       createdAt: 'Just now'
     };
 
     const nextReminders = [newReminder, ...reminders];
     setReminders(nextReminders);
-    try {
-      localStorage.setItem('hb_hackathon_reminders', JSON.stringify(nextReminders));
-    } catch (err) {
-      console.error(err);
+    if (uid) {
+      void saveUserReminder(uid, newReminder as unknown as { id: string; hackathonId: string; hackathonTitle: string } & Record<string, unknown>).catch(() => {});
     }
 
     setReminderModalEvent(null);
@@ -228,10 +218,8 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
   const handleDeleteReminder = (id: string) => {
     const next = reminders.filter((r) => r.id !== id);
     setReminders(next);
-    try {
-      localStorage.setItem('hb_hackathon_reminders', JSON.stringify(next));
-    } catch (err) {
-      console.error(err);
+    if (uid) {
+      void deleteUserReminderDoc(uid, id).catch(() => {});
     }
   };
 
@@ -262,7 +250,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
     setPitchLoading(true);
     setGeneratedPitch(null);
     try {
-      const res = await fetch('/api/gemini/generate-pitch', {
+      const res = await authFetch('/api/gemini/generate-pitch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -274,6 +262,14 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       const data = await res.json();
       if (data.pitch) {
         setGeneratedPitch(data.pitch);
+        if (uid) {
+          void saveUserProjectIdea(uid, {
+            id: `pitch-${Date.now()}`,
+            title: pitchTopic.slice(0, 180) || 'AI Pitch Idea',
+            description: String(data.pitch).slice(0, 7000),
+            techStack: pitchTechStack,
+          }).catch(() => {});
+        }
       } else {
         setGeneratedPitch('Failed to generate pitch script.');
       }

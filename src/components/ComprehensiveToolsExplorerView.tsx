@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { 
   Search, Wrench, ExternalLink, Code2, Copy, Check, Bookmark, BookmarkCheck,
   Sparkles, Layers, ShieldCheck, ArrowRight, X, ChevronRight, CheckCircle2,
@@ -6,6 +6,8 @@ import {
 } from 'lucide-react';
 import { COMPREHENSIVE_DEV_TOOLS } from '../data/comprehensiveDevTools';
 import { DevTool, ToolCategory } from '../types';
+import { useAuth } from '../context/AuthContext';
+import { loadWorkspaceState, saveWorkspaceStatePatch } from '../services/userDataService';
 
 interface ComprehensiveToolsExplorerViewProps {
   onOpenAiBuddyWithContext?: (context: string) => void;
@@ -22,23 +24,27 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
 
   const [copiedSnippet, setCopiedSnippet] = useState(false);
 
-  // Bookmarks in localStorage
-  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('hb_bookmarked_tools');
-      return saved ? JSON.parse(saved) : ['ai-antigravity', 'ai-aistudio', 'db-supabase'];
-    } catch {
-      return ['ai-antigravity', 'ai-aistudio', 'db-supabase'];
+  const { firebaseUser } = useAuth();
+  const uid = firebaseUser?.uid || '';
+
+  // Per-user Bookmarks in Firestore
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!uid) {
+      setBookmarkedIds([]);
+      return;
     }
-  });
+    loadWorkspaceState(uid)
+      .then((ws) => setBookmarkedIds(ws.bookmarkedTools || []))
+      .catch(() => {});
+  }, [uid]);
 
   const toggleBookmark = (id: string) => {
     setBookmarkedIds((prev) => {
       const next = prev.includes(id) ? prev.filter((b) => b !== id) : [...prev, id];
-      try {
-        localStorage.setItem('hb_bookmarked_tools', JSON.stringify(next));
-      } catch (e) {
-        console.error(e);
+      if (uid) {
+        void saveWorkspaceStatePatch(uid, { bookmarkedTools: next }).catch(() => {});
       }
       return next;
     });

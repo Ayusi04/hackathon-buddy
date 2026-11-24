@@ -7,12 +7,17 @@ import {
 import { WB_INSTITUTIONS, WB_EVENTS } from '../data/wbInstitutions';
 import { WBInstitution, WBEvent, InstitutionCategory, EligibilityScope } from '../types';
 import { computeEventDateStatus } from '../utils/dateUtils';
+import { useAuth } from '../context/AuthContext';
+import { loadWorkspaceState, saveWorkspaceStatePatch } from '../services/userDataService';
+import { authFetch } from '../utils/authFetch';
 
 interface WBInstitutionRadarViewProps {
   onOpenAiBuddyWithContext?: (context: string) => void;
 }
 
 export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstitutionRadarViewProps) {
+  const { firebaseUser } = useAuth();
+  const uid = firebaseUser?.uid || '';
   // Institutions & Events State
   const [institutions] = useState<WBInstitution[]>(WB_INSTITUTIONS);
   const [events, setEvents] = useState<WBEvent[]>(WB_EVENTS);
@@ -21,21 +26,25 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
   const [selectedInstitutionProfile, setSelectedInstitutionProfile] = useState<WBInstitution | null>(null);
   const [selectedEventDetails, setSelectedEventDetails] = useState<WBEvent | null>(null);
 
-  // User Followed Home Institution
-  const [followedInstId, setFollowedInstId] = useState<string>(() => {
-    try {
-      return localStorage.getItem('hb_followed_institution') || 'inst-ju';
-    } catch {
-      return 'inst-ju';
+  // User Followed Home Institution (per-user Firestore)
+  const [followedInstId, setFollowedInstId] = useState<string>('inst-ju');
+
+  useEffect(() => {
+    if (!uid) {
+      setFollowedInstId('inst-ju');
+      return;
     }
-  });
+    loadWorkspaceState(uid)
+      .then((ws) => {
+        if (ws.followedInstitutionId) setFollowedInstId(ws.followedInstitutionId);
+      })
+      .catch(() => {});
+  }, [uid]);
 
   const handleSetFollowedInstitution = (id: string) => {
     setFollowedInstId(id);
-    try {
-      localStorage.setItem('hb_followed_institution', id);
-    } catch (e) {
-      console.error(e);
+    if (uid) {
+      void saveWorkspaceStatePatch(uid, { followedInstitutionId: id }).catch(() => {});
     }
   };
 
@@ -78,7 +87,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
   const handleRunLiveCrawl = async () => {
     setCrawlingLoading(true);
     try {
-      const res = await fetch('/api/wb-institutions/discover', {
+      const res = await authFetch('/api/wb-institutions/discover', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

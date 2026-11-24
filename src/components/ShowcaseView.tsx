@@ -1,14 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sparkles, ExternalLink, Github, Star, Plus, X } from 'lucide-react';
 import { SHOWCASE_PROJECTS } from '../data/showcaseProjects';
 import { ShowcaseProject } from '../types';
+import { useAuth } from '../context/AuthContext';
+import {
+  createShowcaseProjectDoc,
+  loadShowcaseProjectsDocs,
+  updateShowcaseLikesDoc,
+} from '../services/userDataService';
 
 export function ShowcaseView() {
+  const { firebaseUser, profile } = useAuth();
+  const uid = firebaseUser?.uid || '';
+
   const [projects, setProjects] = useState<ShowcaseProject[]>(SHOWCASE_PROJECTS);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
 
   const [title, setTitle] = useState('');
-  const [author, setAuthor] = useState('');
+  const [author, setAuthor] = useState(profile?.fullName || '');
   const [tagline, setTagline] = useState('');
   const [description, setDescription] = useState('');
   const [techStack, setTechStack] = useState('React, Tailwind, Node.js, Gemini API');
@@ -17,12 +26,36 @@ export function ShowcaseView() {
 
   const [likedProjects, setLikedProjects] = useState<string[]>([]);
 
+  useEffect(() => {
+    if (profile?.fullName && !author) {
+      setAuthor(profile.fullName);
+    }
+  }, [profile?.fullName, author]);
+
+  useEffect(() => {
+    if (!uid) return;
+    loadShowcaseProjectsDocs<ShowcaseProject>()
+      .then((userSubmitted) => {
+        if (userSubmitted.length > 0) {
+          setProjects([...userSubmitted, ...SHOWCASE_PROJECTS]);
+        }
+      })
+      .catch(() => {});
+  }, [uid]);
+
   const toggleLike = (id: string) => {
     setLikedProjects((prev) => {
       const isLiked = prev.includes(id);
       const next = isLiked ? prev.filter((p) => p !== id) : [...prev, id];
       setProjects((current) =>
-        current.map((p) => (p.id === id ? { ...p, likes: p.likes + (isLiked ? -1 : 1) } : p))
+        current.map((p) => {
+          if (p.id !== id) return p;
+          const nextLikes = Math.max(0, p.likes + (isLiked ? -1 : 1));
+          if (!SHOWCASE_PROJECTS.some((sp) => sp.id === id)) {
+            void updateShowcaseLikesDoc(id, nextLikes).catch(() => {});
+          }
+          return { ...p, likes: nextLikes };
+        })
       );
       return next;
     });
@@ -38,7 +71,7 @@ export function ShowcaseView() {
       author,
       tagline: tagline || title,
       description,
-      techStack: techStack.split(',').map((s) => s.trim()),
+      techStack: techStack.split(',').map((s) => s.trim()).filter(Boolean),
       githubUrl: githubUrl || 'https://github.com',
       demoUrl: demoUrl || undefined,
       likes: 1,
@@ -46,6 +79,9 @@ export function ShowcaseView() {
     };
 
     setProjects([newProject, ...projects]);
+    if (uid) {
+      void createShowcaseProjectDoc(uid, newProject).catch(() => {});
+    }
     setShowSubmitModal(false);
     setTitle('');
     setDescription('');

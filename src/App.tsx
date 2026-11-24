@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { AnnouncementBar } from './components/AnnouncementBar';
@@ -11,23 +11,31 @@ import { HeroSection } from './components/HeroSection';
 import { AcademyView } from './components/AcademyView';
 import { HackathonRadarView } from './components/HackathonRadarView';
 import { WBInstitutionRadarView } from './components/WBInstitutionRadarView';
+import { MonthlyEventCalendar } from './components/MonthlyEventCalendar';
+import { TECH_EVENTS } from './data/hackathons';
+import { WB_EVENTS } from './data/wbInstitutions';
 import { ComprehensiveToolsExplorerView } from './components/ComprehensiveToolsExplorerView';
 import { PlaygroundView } from './components/PlaygroundView';
 import { ShowcaseView } from './components/ShowcaseView';
 import { AIBuddyDrawer } from './components/AIBuddyDrawer';
 import { StudyPlanModal } from './components/StudyPlanModal';
 import { SearchModal } from './components/SearchModal';
+import { AuthPortalView } from './components/auth/AuthPortalView';
+import { ProfileDashboardView } from './components/profile/ProfileDashboardView';
+import { AdminDashboardView } from './components/admin/AdminDashboardView';
+import { useAuth } from './context/AuthContext';
 import { Terminal } from 'lucide-react';
 
 export default function App() {
+  const { firebaseUser, authReady, isAuthenticated, isVerified, role, syncThemePreference } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [selectedAcademyPathId, setSelectedAcademyPathId] = useState<string | undefined>(undefined);
-  
-  // Theme state persistent in localStorage
+
+  // Theme state persistent in localStorage & synced to user private preferences when signed in
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('hb_theme');
-      return saved ? saved === 'dark' : true; // Default dark theme as requested
+      return saved ? saved === 'dark' : true;
     } catch {
       return true;
     }
@@ -47,9 +55,37 @@ export default function App() {
     }
   }, [isDark]);
 
+  // Reset UI view state on user switch or logout so no stale account state leaks
+  useEffect(() => {
+    setActiveTab('dashboard');
+    setSelectedAcademyPathId(undefined);
+    setAiBuddyOpen(false);
+    setStudyPlanOpen(false);
+    setSearchModalOpen(false);
+  }, [firebaseUser?.uid]);
+
+  // Sync local React state with any Firestore-loaded theme after login
+  useEffect(() => {
+    if (isAuthenticated && isVerified) {
+      const domDark = document.documentElement.classList.contains('dark');
+      setIsDark(domDark);
+    }
+  }, [isAuthenticated, isVerified, firebaseUser?.uid]);
+
+  const handleToggleTheme = useCallback(() => {
+    setIsDark((prev) => {
+      const next = !prev;
+      if (isAuthenticated && isVerified) {
+        void syncThemePreference(next ? 'dark' : 'light');
+      }
+      return next;
+    });
+  }, [isAuthenticated, isVerified, syncThemePreference]);
+
   // Modals & Drawers state
   const [aiBuddyOpen, setAiBuddyOpen] = useState<boolean>(false);
   const [aiBuddyContext, setAiBuddyContext] = useState<string | undefined>(undefined);
+  const [aiBuddyContextSeq, setAiBuddyContextSeq] = useState<number>(0);
   const [studyPlanOpen, setStudyPlanOpen] = useState<boolean>(false);
   const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
 
@@ -60,11 +96,34 @@ export default function App() {
 
   const handleOpenAiWithContext = (context: string) => {
     setAiBuddyContext(context);
+    setAiBuddyContextSeq((s) => s + 1);
     setAiBuddyOpen(true);
   };
 
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg animate-pulse">
+            <Terminal className="w-5 h-5" />
+          </div>
+          <p className="text-xs font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400">
+            Restoring Hackathon Buddy session...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !isVerified) {
+    return <AuthPortalView isDark={isDark} onToggleTheme={handleToggleTheme} />;
+  }
+
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-row selection:bg-pink-500/30 selection:text-pink-300 transition-colors">
+    <div
+      key={firebaseUser?.uid || 'authenticated'}
+      className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-row selection:bg-pink-500/30 selection:text-pink-300 transition-colors"
+    >
       {/* Left Desktop Sidebar matching mockup layout */}
       <Sidebar
         activeTab={activeTab}
@@ -95,7 +154,7 @@ export default function App() {
             onOpenStudyPlan={() => setStudyPlanOpen(true)}
             onOpenSearch={() => setSearchModalOpen(true)}
             isDark={isDark}
-            onToggleTheme={() => setIsDark(!isDark)}
+            onToggleTheme={handleToggleTheme}
           />
 
           {/* Scrolling Ticker */}
@@ -130,6 +189,14 @@ export default function App() {
               <HackathonRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
             )}
 
+            {activeTab === 'calendar' && (
+              <MonthlyEventCalendar
+                techEvents={TECH_EVENTS}
+                wbEvents={WB_EVENTS}
+                onOpenAiBuddyWithContext={handleOpenAiWithContext}
+              />
+            )}
+
             {activeTab === 'wb-radar' && (
               <WBInstitutionRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
             )}
@@ -143,6 +210,12 @@ export default function App() {
             {activeTab === 'playground' && <PlaygroundView />}
 
             {activeTab === 'showcase' && <ShowcaseView />}
+
+            {activeTab === 'profile' && (
+              <ProfileDashboardView isDark={isDark} onToggleTheme={handleToggleTheme} />
+            )}
+
+            {activeTab === 'admin' && role === 'ADMIN' && <AdminDashboardView />}
           </main>
         </div>
 
@@ -161,6 +234,7 @@ export default function App() {
           isOpen={aiBuddyOpen}
           onClose={() => setAiBuddyOpen(false)}
           contextMessage={aiBuddyContext}
+          contextSeq={aiBuddyContextSeq}
         />
 
         <StudyPlanModal
@@ -191,10 +265,12 @@ export default function App() {
 
             <div className="flex flex-wrap items-center gap-6">
               <button onClick={() => setActiveTab('academy')} className="hover:text-slate-900 dark:hover:text-slate-200">Academy</button>
-              <button onClick={() => setActiveTab('radar')} className="hover:text-slate-900 dark:hover:text-slate-200">Hackathon Radar</button>
+              <button onClick={() => setActiveTab('radar')} className="hover:text-slate-900 dark:hover:text-slate-200">Tech Radar</button>
+              <button onClick={() => setActiveTab('calendar')} className="hover:text-slate-900 dark:hover:text-slate-200">Event Calendar</button>
               <button onClick={() => setActiveTab('tools')} className="hover:text-slate-900 dark:hover:text-slate-200">Developer Tools</button>
               <button onClick={() => setActiveTab('playground')} className="hover:text-slate-900 dark:hover:text-slate-200">Code Sandbox</button>
               <button onClick={() => setActiveTab('showcase')} className="hover:text-slate-900 dark:hover:text-slate-200">Showcase</button>
+              <button onClick={() => setActiveTab('profile')} className="hover:text-slate-900 dark:hover:text-slate-200">Profile</button>
             </div>
 
             <div className="flex items-center gap-1 text-slate-400">

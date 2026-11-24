@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Search, Wrench, ExternalLink, Code2, Copy, Check, Bookmark, BookmarkCheck } from 'lucide-react';
 import { DEV_TOOLS } from '../data/devTools';
 import { DevTool } from '../types';
+import { useAuth } from '../context/AuthContext';
+import { loadWorkspaceState, saveWorkspaceStatePatch } from '../services/userDataService';
 
 export function ToolsExplorerView() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -9,22 +11,25 @@ export function ToolsExplorerView() {
   const [selectedTool, setSelectedTool] = useState<DevTool | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const [bookmarkedTools, setBookmarkedTools] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('hb_bookmarked_tools');
-      return saved ? JSON.parse(saved) : ['tool-1', 'tool-2'];
-    } catch {
-      return ['tool-1', 'tool-2'];
+  const { firebaseUser } = useAuth();
+  const uid = firebaseUser?.uid || '';
+  const [bookmarkedTools, setBookmarkedTools] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!uid) {
+      setBookmarkedTools([]);
+      return;
     }
-  });
+    loadWorkspaceState(uid)
+      .then((ws) => setBookmarkedTools(ws.bookmarkedTools || []))
+      .catch(() => {});
+  }, [uid]);
 
   const toggleBookmark = (id: string) => {
     setBookmarkedTools((prev) => {
       const next = prev.includes(id) ? prev.filter((b) => b !== id) : [...prev, id];
-      try {
-        localStorage.setItem('hb_bookmarked_tools', JSON.stringify(next));
-      } catch (e) {
-        console.error(e);
+      if (uid) {
+        void saveWorkspaceStatePatch(uid, { bookmarkedTools: next }).catch(() => {});
       }
       return next;
     });
