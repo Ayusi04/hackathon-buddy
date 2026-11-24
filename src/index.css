@@ -31,6 +31,120 @@
   box-shadow: 0 0 25px -5px rgba(236, 72, 153, 0.35);
 }
 
+@keyframes welcomeLogoEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes welcomeFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes welcomeFloatY {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes welcomeFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(2deg);
+  }
+}
+
+@keyframes welcomeGradientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+@keyframes welcomeParticleTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+  }
+}
+
+.animate-welcome-logo {
+  animation: welcomeLogoEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-welcome-fade-1 {
+  animation: welcomeFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-welcome-fade-2 {
+  animation: welcomeFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-welcome-fade-3 {
+  animation: welcomeFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-welcome-fade-4 {
+  animation: welcomeFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.animate-welcome-float {
+  animation: welcomeFloatY 5.5s ease-in-out infinite;
+}
+
+.animate-welcome-float-slow {
+  animation: welcomeFloatAlt 6.8s ease-in-out infinite;
+}
+
+.animate-welcome-drift {
+  animation: welcomeGradientDrift 12s ease-in-out infinite;
+}
+
+.animate-welcome-particle {
+  animation: welcomeParticleTwinkle 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-welcome-logo,
+  .animate-welcome-fade-1,
+  .animate-welcome-fade-2,
+  .animate-welcome-fade-3,
+  .animate-welcome-fade-4,
+  .animate-welcome-float,
+  .animate-welcome-float-slow,
+  .animate-welcome-drift,
+  .animate-welcome-particle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

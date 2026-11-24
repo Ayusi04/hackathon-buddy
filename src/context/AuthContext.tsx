@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   applyActionCode,
   browserLocalPersistence,
@@ -99,6 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [providerStatus, setProviderStatus] = useState<ProviderStatus | null>(null);
   const [sessionNotice, setSessionNotice] = useState<string | null>(null);
+  const syncInFlightRef = useRef<{ uid: string; promise: Promise<void> } | null>(null);
 
   const clearSessionNotice = useCallback(() => setSessionNotice(null), []);
 
@@ -115,7 +116,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const syncVerifiedUser = useCallback(async (user: User, rememberMe = true) => {
-    const token = await user.getIdToken();
+    if (syncInFlightRef.current && syncInFlightRef.current.uid === user.uid) {
+      return syncInFlightRef.current.promise;
+    }
+    const promise = (async () => {
+      const token = await user.getIdToken();
     const sessionResp = await fetch('/api/auth/session', {
       headers: { Authorization: `Bearer ${token}` },
     }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -194,8 +199,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    setProfile(loadedProfile);
-    setRole(isAdminFlag ? 'ADMIN' : loadedProfile.role || 'STUDENT');
+      setProfile(loadedProfile);
+      setRole(isAdminFlag ? 'ADMIN' : loadedProfile.role || 'STUDENT');
+    })();
+    syncInFlightRef.current = { uid: user.uid, promise };
+    try {
+      await promise;
+    } finally {
+      if (syncInFlightRef.current?.promise === promise) {
+        syncInFlightRef.current = null;
+      }
+    }
   }, []);
 
   const logout = useCallback(async (reason?: string) => {

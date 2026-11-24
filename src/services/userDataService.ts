@@ -4,10 +4,12 @@ import {
   doc,
   getDoc,
   getDocs,
+  query,
   serverTimestamp,
   setDoc,
   Timestamp,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { ACADEMIC_YEARS, AcademicYear, sanitizeText } from '../utils/validation';
@@ -82,20 +84,29 @@ export function toSafeFirestoreId(raw: string): string {
   return cleaned || `id-${Date.now()}`;
 }
 
+function isPlainObject(val: unknown): val is Record<string, unknown> {
+  if (val === null || typeof val !== 'object') return false;
+  const proto = Object.getPrototypeOf(val);
+  return proto === Object.prototype || proto === null;
+}
+
 function stripUndefined<T>(obj: T): T {
   if (Array.isArray(obj)) {
-    return obj.map((item) => stripUndefined(item)) as unknown as T;
+    return obj
+      .filter((item) => item !== undefined)
+      .map((item) => stripUndefined(item)) as unknown as T;
   }
-  if (obj !== null && typeof obj === 'object' && !(obj instanceof Timestamp)) {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
-      if (v !== undefined) {
-        out[k] = stripUndefined(v);
-      }
+  // Preserve Firestore FieldValue (e.g. serverTimestamp()), Timestamp, Date, and other class instances
+  if (obj instanceof Timestamp || !isPlainObject(obj)) {
+    return obj;
+  }
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v !== undefined) {
+      out[k] = stripUndefined(v);
     }
-    return out as T;
   }
-  return obj;
+  return out as T;
 }
 
 export async function loadUserProfile(uid: string): Promise<StudentProfile | null> {
@@ -329,7 +340,8 @@ export async function saveWorkspaceStatePatch(
 export async function loadUserConversations<T extends { id: string }>(uid: string): Promise<T[]> {
   const path = `users/${uid}/conversations`;
   try {
-    const snap = await getDocs(collection(db, 'users', uid, 'conversations'));
+    const q = query(collection(db, 'users', uid, 'conversations'), where('ownerId', '==', uid));
+    const snap = await getDocs(q);
     const list = snap.docs.map((d) => d.data() as T & { clientUpdatedAt?: number });
     list.sort((a, b) => (b.clientUpdatedAt || 0) - (a.clientUpdatedAt || 0));
     return list;
@@ -386,7 +398,8 @@ export async function deleteUserConversationDoc(uid: string, convId: string): Pr
 export async function loadUserRoadmaps<T>(uid: string): Promise<T[]> {
   const path = `users/${uid}/roadmaps`;
   try {
-    const snap = await getDocs(collection(db, 'users', uid, 'roadmaps'));
+    const q = query(collection(db, 'users', uid, 'roadmaps'), where('ownerId', '==', uid));
+    const snap = await getDocs(q);
     return snap.docs.map((d) => d.data().payload as T).filter(Boolean);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -448,7 +461,8 @@ export async function deleteUserRoadmapDoc(uid: string, roadmapId: string): Prom
 export async function loadUserSandboxProjects<T>(uid: string): Promise<T[]> {
   const path = `users/${uid}/sandboxProjects`;
   try {
-    const snap = await getDocs(collection(db, 'users', uid, 'sandboxProjects'));
+    const q = query(collection(db, 'users', uid, 'sandboxProjects'), where('ownerId', '==', uid));
+    const snap = await getDocs(q);
     return snap.docs.map((d) => d.data().payload as T).filter(Boolean);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -502,7 +516,8 @@ export async function deleteUserSandboxProjectDoc(uid: string, projectId: string
 export async function loadUserBugHistory(uid: string): Promise<BugHistoryRecord[]> {
   const path = `users/${uid}/bugHistory`;
   try {
-    const snap = await getDocs(collection(db, 'users', uid, 'bugHistory'));
+    const q = query(collection(db, 'users', uid, 'bugHistory'), where('ownerId', '==', uid));
+    const snap = await getDocs(q);
     const list = snap.docs
       .map((d) => d.data().payload as BugHistoryRecord)
       .filter(Boolean);
@@ -539,7 +554,8 @@ export async function saveUserBugHistoryEntry(
 export async function loadUserReminders<T>(uid: string): Promise<T[]> {
   const path = `users/${uid}/reminders`;
   try {
-    const snap = await getDocs(collection(db, 'users', uid, 'reminders'));
+    const q = query(collection(db, 'users', uid, 'reminders'), where('ownerId', '==', uid));
+    const snap = await getDocs(q);
     return snap.docs.map((d) => d.data().payload as T).filter(Boolean);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -593,7 +609,8 @@ export async function deleteUserReminderDoc(uid: string, reminderId: string): Pr
 export async function loadUserProjectIdeas(uid: string): Promise<ProjectIdeaRecord[]> {
   const path = `users/${uid}/projectIdeas`;
   try {
-    const snap = await getDocs(collection(db, 'users', uid, 'projectIdeas'));
+    const q = query(collection(db, 'users', uid, 'projectIdeas'), where('ownerId', '==', uid));
+    const snap = await getDocs(q);
     const items = snap.docs.map((d) => {
       const data = d.data();
       return {
@@ -657,7 +674,8 @@ export async function deleteUserProjectIdeaDoc(uid: string, ideaId: string): Pro
 export async function loadShowcaseProjectsDocs<T>(): Promise<T[]> {
   const path = 'showcaseProjects';
   try {
-    const snap = await getDocs(collection(db, 'showcaseProjects'));
+    const q = query(collection(db, 'showcaseProjects'), where('likes', '>=', 0));
+    const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as T);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -720,7 +738,8 @@ export async function updateShowcaseLikesDoc(projectId: string, nextLikes: numbe
 export async function loadPlatformContentDocs(): Promise<PlatformContentRecord[]> {
   const path = 'platformContent';
   try {
-    const snap = await getDocs(collection(db, 'platformContent'));
+    const q = query(collection(db, 'platformContent'), where('kind', 'in', ['announcement', 'event', 'resource']));
+    const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as PlatformContentRecord);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);

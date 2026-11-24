@@ -23,6 +23,7 @@ import { SearchModal } from './components/SearchModal';
 import { AuthPortalView } from './components/auth/AuthPortalView';
 import { ProfileDashboardView } from './components/profile/ProfileDashboardView';
 import { AdminDashboardView } from './components/admin/AdminDashboardView';
+import { WelcomeView } from './components/WelcomeView';
 import { useAuth } from './context/AuthContext';
 import { Terminal } from 'lucide-react';
 
@@ -30,6 +31,16 @@ export default function App() {
   const { firebaseUser, authReady, isAuthenticated, isVerified, role, syncThemePreference } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [selectedAcademyPathId, setSelectedAcademyPathId] = useState<string | undefined>(undefined);
+  const [pendingTabAfterAuth, setPendingTabAfterAuth] = useState<string | null>(null);
+  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode');
+      return mode !== 'resetPassword' && mode !== 'verifyEmail';
+    } catch {
+      return true;
+    }
+  });
 
   // Theme state persistent in localStorage & synced to user private preferences when signed in
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -57,7 +68,12 @@ export default function App() {
 
   // Reset UI view state on user switch or logout so no stale account state leaks
   useEffect(() => {
-    setActiveTab('dashboard');
+    if (firebaseUser && pendingTabAfterAuth) {
+      setActiveTab(pendingTabAfterAuth);
+      setPendingTabAfterAuth(null);
+    } else {
+      setActiveTab('dashboard');
+    }
     setSelectedAcademyPathId(undefined);
     setAiBuddyOpen(false);
     setStudyPlanOpen(false);
@@ -100,6 +116,21 @@ export default function App() {
     setAiBuddyOpen(true);
   };
 
+  const handleExploreFromWelcome = useCallback(
+    (preferredTab?: string) => {
+      if (preferredTab) {
+        if (isAuthenticated && isVerified) {
+          setActiveTab(preferredTab);
+        } else {
+          setPendingTabAfterAuth(preferredTab);
+        }
+      }
+      setShowWelcome(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [isAuthenticated, isVerified]
+  );
+
   if (!authReady) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center">
@@ -113,6 +144,10 @@ export default function App() {
         </div>
       </div>
     );
+  }
+
+  if (!isAuthenticated && showWelcome) {
+    return <WelcomeView isAuthenticated={false} onExplore={handleExploreFromWelcome} />;
   }
 
   if (!isAuthenticated || !isVerified) {

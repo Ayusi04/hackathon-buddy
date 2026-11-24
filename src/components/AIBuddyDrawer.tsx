@@ -239,9 +239,10 @@ export function AIBuddyDrawer({
     };
   }, [uid]);
 
-  // Persist active conversation to Firestore cleanly (skip transient streaming placeholder)
+  // Persist active conversation to Firestore cleanly (skip transient streaming placeholder and untouched initial welcome state)
   useEffect(() => {
     if (!uid || hydratedUid !== uid || !activeConversation || streamingMsgId) return;
+    if (activeConversation.messages.length <= 1) return;
     const timer = setTimeout(() => {
       void saveUserConversation(uid, activeConversation).catch(() => {});
       void saveWorkspaceStatePatch(uid, { activeConversationId: activeConversation.id }).catch(() => {});
