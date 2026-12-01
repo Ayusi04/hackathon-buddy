@@ -342,7 +342,27 @@ export async function loadUserConversations<T extends { id: string }>(uid: strin
   try {
     const q = query(collection(db, 'users', uid, 'conversations'), where('ownerId', '==', uid));
     const snap = await getDocs(q);
-    const list = snap.docs.map((d) => d.data() as T & { clientUpdatedAt?: number });
+    const list = snap.docs.map((d) => {
+      const data = d.data() as Record<string, unknown> & {
+        clientUpdatedAt?: unknown;
+        updatedAt?: { toMillis?: () => number } | number;
+      };
+      const updatedAtMs =
+        typeof data.clientUpdatedAt === 'number' && Number.isFinite(data.clientUpdatedAt)
+          ? data.clientUpdatedAt
+          : typeof data.updatedAt === 'object' &&
+              data.updatedAt !== null &&
+              typeof data.updatedAt.toMillis === 'function'
+            ? data.updatedAt.toMillis()
+            : typeof data.updatedAt === 'number' && Number.isFinite(data.updatedAt)
+              ? data.updatedAt
+              : Date.now();
+      return {
+        ...data,
+        updatedAt: updatedAtMs,
+        clientUpdatedAt: updatedAtMs,
+      } as unknown as T & { clientUpdatedAt?: number };
+    });
     list.sort((a, b) => (b.clientUpdatedAt || 0) - (a.clientUpdatedAt || 0));
     return list;
   } catch (error) {
@@ -352,20 +372,29 @@ export async function loadUserConversations<T extends { id: string }>(uid: strin
 
 export async function saveUserConversation(
   uid: string,
-  conv: { id: string; title: string; mode: string; messages: unknown[]; updatedAt: number }
+  conv: { id: string; title: string; mode: string; messages: unknown[]; updatedAt: unknown }
 ): Promise<void> {
   const safeId = toSafeFirestoreId(conv.id);
   const path = `users/${uid}/conversations/${safeId}`;
   try {
     const ref = doc(db, 'users', uid, 'conversations', safeId);
     const existing = await getDoc(ref);
+    const rawUpdatedAt = conv.updatedAt as { toMillis?: () => number } | number | null | undefined;
+    const numericUpdatedAt =
+      typeof rawUpdatedAt === 'number' && Number.isFinite(rawUpdatedAt)
+        ? rawUpdatedAt
+        : typeof rawUpdatedAt === 'object' &&
+            rawUpdatedAt !== null &&
+            typeof rawUpdatedAt.toMillis === 'function'
+          ? rawUpdatedAt.toMillis()
+          : Date.now();
     const base = stripUndefined({
       id: safeId,
       ownerId: uid,
       title: sanitizeText(conv.title || 'New Chat', 200) || 'New Chat',
       mode: ['mentor', 'code', 'project', 'learn'].includes(conv.mode) ? conv.mode : 'mentor',
-      messages: conv.messages.slice(-200),
-      clientUpdatedAt: conv.updatedAt || Date.now(),
+      messages: Array.isArray(conv.messages) ? conv.messages.slice(-200) : [],
+      clientUpdatedAt: numericUpdatedAt,
       updatedAt: serverTimestamp(),
     });
     if (!existing.exists()) {

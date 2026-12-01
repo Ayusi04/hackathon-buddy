@@ -202,17 +202,22 @@ export function AIBuddyDrawer({
   const abortControllerRef = useRef<AbortController | null>(null);
   const userCancelledRef = useRef<boolean>(false);
   const lastHandledContextSeqRef = useRef<number>(0);
+  const dirtyConvIdsRef = useRef<Set<string>>(new Set());
+  const lastSavedActiveConvIdRef = useRef<string>('');
 
   // Load user-scoped conversations from Firestore when authenticated
   useEffect(() => {
     if (!uid) {
       const fresh = createNewConversation();
+      dirtyConvIdsRef.current.clear();
+      lastSavedActiveConvIdRef.current = '';
       setConversations([fresh]);
       setActiveConvId(fresh.id);
       setHydratedUid(null);
       return;
     }
     let cancelled = false;
+    dirtyConvIdsRef.current.clear();
     Promise.all([
       loadUserConversations<Conversation>(uid).catch(() => []),
       loadWorkspaceState(uid).catch(() => null),
@@ -222,13 +227,15 @@ export function AIBuddyDrawer({
         const cleaned = loaded.map(recoverInterruptedMessages);
         setConversations(cleaned);
         const preferredId = ws?.activeConversationId;
-        if (preferredId && cleaned.some((c) => c.id === preferredId)) {
-          setActiveConvId(preferredId);
-        } else {
-          setActiveConvId(cleaned[0].id);
-        }
+        const resolvedId =
+          preferredId && cleaned.some((c) => c.id === preferredId)
+            ? preferredId
+            : cleaned[0].id;
+        lastSavedActiveConvIdRef.current = preferredId || '';
+        setActiveConvId(resolvedId);
       } else {
         const fresh = createNewConversation();
+        lastSavedActiveConvIdRef.current = ws?.activeConversationId || '';
         setConversations([fresh]);
         setActiveConvId(fresh.id);
       }
@@ -239,13 +246,24 @@ export function AIBuddyDrawer({
     };
   }, [uid]);
 
-  // Persist active conversation to Firestore cleanly (skip transient streaming placeholder and untouched initial welcome state)
+  // Persist active conversation to Firestore only when locally modified (skip hydration and untouched welcome state)
   useEffect(() => {
     if (!uid || hydratedUid !== uid || !activeConversation || streamingMsgId) return;
     if (activeConversation.messages.length <= 1) return;
+
+    const isDirty = dirtyConvIdsRef.current.has(activeConversation.id);
+    const activeChanged = lastSavedActiveConvIdRef.current !== activeConversation.id;
+    if (!isDirty && !activeChanged) return;
+
     const timer = setTimeout(() => {
-      void saveUserConversation(uid, activeConversation).catch(() => {});
-      void saveWorkspaceStatePatch(uid, { activeConversationId: activeConversation.id }).catch(() => {});
+      if (dirtyConvIdsRef.current.has(activeConversation.id)) {
+        dirtyConvIdsRef.current.delete(activeConversation.id);
+        void saveUserConversation(uid, activeConversation).catch(() => {});
+      }
+      if (lastSavedActiveConvIdRef.current !== activeConversation.id) {
+        lastSavedActiveConvIdRef.current = activeConversation.id;
+        void saveWorkspaceStatePatch(uid, { activeConversationId: activeConversation.id }).catch(() => {});
+      }
     }, 350);
     return () => clearTimeout(timer);
   }, [uid, hydratedUid, activeConversation, streamingMsgId]);
@@ -260,6 +278,7 @@ export function AIBuddyDrawer({
     if (isOpen && contextMessage && contextSeq > 0 && contextSeq !== lastHandledContextSeqRef.current) {
       lastHandledContextSeqRef.current = contextSeq;
       const newConv = createNewConversation('mentor', contextMessage.slice(0, 42));
+      dirtyConvIdsRef.current.add(newConv.id);
       setConversations((prev) => [newConv, ...prev]);
       setActiveConvId(newConv.id);
       setHistoryOpen(false);
@@ -269,6 +288,7 @@ export function AIBuddyDrawer({
   }, [isOpen, contextMessage, contextSeq]);
 
   const updateConversation = (convId: string, updater: (c: Conversation) => Conversation) => {
+    dirtyConvIdsRef.current.add(convId);
     setConversations((prev) =>
       prev.map((c) => (c.id === convId ? updater({ ...c, updatedAt: Date.now() }) : c))
     );
@@ -762,7 +782,7 @@ export function AIBuddyDrawer({
                   </div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                     {conv.mode.toUpperCase()} · {conv.messages.length} msgs ·{' '}
-                    {new Date(conv.updatedAt).toLocaleTimeString([], {
+                    {new Date(typeof conv.updatedAt === 'number' ? conv.updatedAt : Date.now()).toLocaleTimeString([], {
                       hour: '2-digit',
                       minute: '2-digit',
                     })}

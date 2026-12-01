@@ -974,6 +974,272 @@ Respond ONLY with raw JSON array.`;
   }
 });
 
+// 7. Advanced AI Developer Suite Endpoints
+
+// 7a. Hackathon Readiness Score
+app.post('/api/ai/readiness-score', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { skills, experienceLevel, projectCount, hackathonCount, teamExperience, presentationExperience } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
+
+    const prompt = `Evaluate student hackathon readiness based on:
+- Skills: ${skills || 'General Programming'}
+- Experience Level: ${experienceLevel || 'Beginner'}
+- Projects Built: ${projectCount || '0'}
+- Hackathons Attended: ${hackathonCount || '0'}
+- Teamwork Experience: ${teamExperience || 'Moderate'}
+- Pitching/Presentation: ${presentationExperience || 'Moderate'}
+
+Return strict JSON:
+{
+  "overallScore": number (0 to 100),
+  "preparationPlan": [
+    { "step": 1, "title": "string", "description": "string" },
+    { "step": 2, "title": "string", "description": "string" },
+    { "step": 3, "title": "string", "description": "string" }
+  ]
+}`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      })
+    );
+    const data = JSON.parse(response.text || '{}');
+    return res.json({
+      overallScore: Number(data.overallScore || 75),
+      preparationPlan: Array.isArray(data.preparationPlan) ? data.preparationPlan : [],
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message });
+  }
+});
+
+// 7b. GitHub Portfolio Analyser
+app.post('/api/ai/github-analyser', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { username } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
+
+    const prompt = `Analyze GitHub profile "${username || 'student'}" for hackathon portfolio quality.
+Return strict JSON:
+{
+  "portfolioScore": number (0 to 100),
+  "strengths": ["string", "string"],
+  "improvements": ["string", "string"]
+}`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      })
+    );
+    const data = JSON.parse(response.text || '{}');
+    return res.json({
+      portfolioScore: Number(data.portfolioScore || 80),
+      strengths: Array.isArray(data.strengths) ? data.strengths : ['Good project structure', 'Consistent commits'],
+      improvements: Array.isArray(data.improvements) ? data.improvements : ['Add detailed README files', 'Include live deployment links'],
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message });
+  }
+});
+
+// 7c. Project Evaluator
+app.post('/api/ai/project-evaluator', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { title, description, techStack } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
+
+    const prompt = `Evaluate hackathon project "${title}" (${description}) built with ${techStack}.
+Return strict JSON:
+{
+  "overallScore": number (0 to 100),
+  "judgeQuestions": ["question 1", "question 2", "question 3"]
+}`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      })
+    );
+    const data = JSON.parse(response.text || '{}');
+    return res.json({
+      overallScore: Number(data.overallScore || 85),
+      judgeQuestions: Array.isArray(data.judgeQuestions) ? data.judgeQuestions : ['How does this scale?', 'What is your monetization strategy?'],
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message });
+  }
+});
+
+// 7d. Doc Generator
+app.post('/api/ai/doc-generator', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { projectName, summary, techStack, features } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
+
+    const prompt = `Generate a professional Markdown README for project "${projectName}".
+Summary: ${summary}
+Tech Stack: ${techStack}
+Features: ${features}
+
+Return strict JSON:
+{
+  "markdownContent": "# ${projectName}\\n..."
+}`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      })
+    );
+    const data = JSON.parse(response.text || '{}');
+    return res.json({
+      markdownContent: String(data.markdownContent || `# ${projectName}\\n\\n${summary}\\n\\n## Tech Stack\\n${techStack}`),
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message });
+  }
+});
+
+// 7e. Mock Hackathon Arena
+app.post('/api/ai/mock-arena', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { difficulty, problemStatement, studentSolution } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
+
+    const prompt = `Evaluate mock hackathon submission for challenge: "${problemStatement}".
+Solution: "${studentSolution}"
+Difficulty: ${difficulty || 'Beginner'}
+
+Return strict JSON:
+{
+  "score": number (0 to 100),
+  "feedback": "Detailed mentor feedback string"
+}`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      })
+    );
+    const data = JSON.parse(response.text || '{}');
+    return res.json({
+      score: Number(data.score || 88),
+      feedback: String(data.feedback || 'Great MVP implementation with clear architecture.'),
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message });
+  }
+});
+
+// 7f. Opportunity Matcher
+app.post('/api/ai/opportunity-matcher', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { skills, interests } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
+
+    const prompt = `Recommend 3 hackathons or tech opportunities for a student with skills: ${Array.isArray(skills) ? skills.join(', ') : skills} and interests: ${Array.isArray(interests) ? interests.join(', ') : interests}.
+Return strict JSON array of objects:
+[
+  {
+    "title": "string",
+    "type": "Hackathon | Internship | Workshop",
+    "matchScore": number,
+    "description": "string",
+    "whyItMatches": "string",
+    "link": "https://example.com"
+  }
+]`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      })
+    );
+    const data = JSON.parse(response.text || '[]');
+    return res.json({
+      recommendations: Array.isArray(data) ? data : [
+        {
+          title: 'Smart India Hackathon',
+          type: 'Hackathon',
+          matchScore: 95,
+          description: 'National level hackathon for solving real-world government and industry problems.',
+          whyItMatches: 'Matches your core web development skills.',
+          link: 'https://sih.gov.in',
+        },
+      ],
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message });
+  }
+});
+
+// 7g. Project Troubleshooter
+app.post('/api/ai/troubleshooter', requireVerifiedAuth, async (req, res) => {
+  try {
+    const { codeSnippet, errorMessage, description } = req.body || {};
+    const ai = getGenAIClient();
+    if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
+
+    const prompt = `Troubleshoot code snippet:
+\`\`\`
+${codeSnippet}
+\`\`\`
+Error / Symptom: ${errorMessage}
+Description: ${description}
+
+Return strict JSON:
+{
+  "errorCause": "string",
+  "explanation": "string",
+  "correctedCode": "string"
+}`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      })
+    );
+    const data = JSON.parse(response.text || '{}');
+    return res.json({
+      errorCause: String(data.errorCause || errorMessage || 'Logic or state synchronization issue'),
+      explanation: String(data.explanation || 'Ensure proper dependency arrays and state updates.'),
+      correctedCode: String(data.correctedCode || codeSnippet),
+    });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message });
+  }
+});
+
 // Setup Vite middleware in dev mode
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
