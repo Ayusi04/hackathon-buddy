@@ -3,29 +3,30 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useCallback } from 'react';
-import { Header } from './components/Header';
-import { Sidebar } from './components/Sidebar';
-import { AnnouncementBar } from './components/AnnouncementBar';
-import { HeroSection } from './components/HeroSection';
-import { AcademyView } from './components/AcademyView';
-import { HackathonRadarView } from './components/HackathonRadarView';
-import { WBInstitutionRadarView } from './components/WBInstitutionRadarView';
-import { MonthlyEventCalendar } from './components/MonthlyEventCalendar';
-import { TECH_EVENTS } from './data/hackathons';
-import { WB_EVENTS } from './data/wbInstitutions';
-import { ComprehensiveToolsExplorerView } from './components/ComprehensiveToolsExplorerView';
-import { PlaygroundView } from './components/PlaygroundView';
-import { ShowcaseView } from './components/ShowcaseView';
+import { lazy, Suspense, useState, useEffect, useCallback } from 'react';
 import { AIBuddyDrawer } from './components/AIBuddyDrawer';
-import { StudyPlanModal } from './components/StudyPlanModal';
-import { SearchModal } from './components/SearchModal';
+import { AnnouncementBar } from './components/AnnouncementBar';
 import { AuthPortalView } from './components/auth/AuthPortalView';
-import { ProfileDashboardView } from './components/profile/ProfileDashboardView';
-import { AdminDashboardView } from './components/admin/AdminDashboardView';
+import { Header } from './components/Header';
+import { HeroSection } from './components/HeroSection';
+import { SearchModal } from './components/SearchModal';
+import { Sidebar } from './components/Sidebar';
+import { StudyPlanModal } from './components/StudyPlanModal';
 import { WelcomeView } from './components/WelcomeView';
 import { useAuth } from './context/AuthContext';
+import { TECH_EVENTS } from './data/hackathons';
+import { WB_EVENTS } from './data/wbInstitutions';
 import { Terminal } from 'lucide-react';
+
+const AcademyView = lazy(() => import('./components/AcademyView').then((module) => ({ default: module.AcademyView })));
+const HackathonRadarView = lazy(() => import('./components/HackathonRadarView').then((module) => ({ default: module.HackathonRadarView })));
+const WBInstitutionRadarView = lazy(() => import('./components/WBInstitutionRadarView').then((module) => ({ default: module.WBInstitutionRadarView })));
+const MonthlyEventCalendar = lazy(() => import('./components/MonthlyEventCalendar').then((module) => ({ default: module.MonthlyEventCalendar })));
+const ComprehensiveToolsExplorerView = lazy(() => import('./components/ComprehensiveToolsExplorerView').then((module) => ({ default: module.ComprehensiveToolsExplorerView })));
+const PlaygroundView = lazy(() => import('./components/PlaygroundView').then((module) => ({ default: module.PlaygroundView })));
+const ShowcaseView = lazy(() => import('./components/ShowcaseView').then((module) => ({ default: module.ShowcaseView })));
+const ProfileDashboardView = lazy(() => import('./components/profile/ProfileDashboardView').then((module) => ({ default: module.ProfileDashboardView })));
+const AdminDashboardView = lazy(() => import('./components/admin/AdminDashboardView').then((module) => ({ default: module.AdminDashboardView })));
 
 export default function App() {
   const { firebaseUser, authReady, isAuthenticated, isVerified, role, syncThemePreference } = useAuth();
@@ -202,6 +203,7 @@ export default function App() {
 
           {/* View Container */}
           <main className="pt-6">
+            <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-12 text-center text-sm text-slate-500" role="status">Loading this section…</div>}>
             {activeTab === 'dashboard' && (
               <HeroSection
                 onStartLearning={() => setActiveTab('academy')}
@@ -251,6 +253,7 @@ export default function App() {
             )}
 
             {activeTab === 'admin' && role === 'ADMIN' && <AdminDashboardView />}
+            </Suspense>
           </main>
         </div>
 

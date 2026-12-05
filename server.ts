@@ -31,19 +31,22 @@ import {
 
 dotenv.config();
 
-const app = express();
+export const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json({ limit: '512kb' }));
-
-// Security headers across all responses
+// Security headers across all responses, including malformed request bodies.
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
+  if (process.env.NODE_ENV === 'production') {
+    res.setHeader('Strict-Transport-Security', 'max-age=63072000');
+  }
   next();
 });
+
+app.use(express.json({ limit: '512kb' }));
 
 const SUPPORTED_SANDBOX_LANGS = new Set<SandboxLanguage>([
   'python',
@@ -52,6 +55,28 @@ const SUPPORTED_SANDBOX_LANGS = new Set<SandboxLanguage>([
   'c',
   'cpp',
 ]);
+
+function parseModelJson(text: string): Record<string, unknown> | null {
+  try {
+    const value: unknown = JSON.parse(text);
+    return value !== null && typeof value === 'object' && !Array.isArray(value)
+      ? value as Record<string, unknown>
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function invalidAiResponse(res: express.Response) {
+  return res.status(502).json({
+    error: 'AI returned an incomplete or invalid response. Please retry.',
+    code: 'AI_INVALID_RESPONSE',
+  });
+}
+
+function parseAiScore(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
 
 function prepareChatPayload(body: any) {
   const {
@@ -752,6 +777,15 @@ Answer the developer's question clearly, reference exact lines or symbols from t
 
 // 4. Isolated Backend Code Execution Sandbox (Python, JS, TS, C, C++)
 app.post('/api/sandbox/execute', requireVerifiedAuth, async (req, res) => {
+  if (process.env.VERCEL) {
+    return res.status(503).json({
+      ok: false,
+      status: 'unavailable',
+      error: 'Code execution requires an isolated sandbox service and is unavailable in this deployment.',
+      code: 'SANDBOX_UNAVAILABLE',
+    });
+  }
+
   try {
     const { language, code, stdin = '' } = req.body || {};
 
@@ -959,12 +993,13 @@ Respond ONLY with raw JSON array.`;
       })
     );
 
-    let data = [];
+    let data: unknown;
     try {
-      data = JSON.parse(response.text || '[]');
+      data = JSON.parse(response.text || '');
     } catch {
-      data = [];
+      return invalidAiResponse(res);
     }
+    if (!Array.isArray(data)) return invalidAiResponse(res);
 
     return res.json({ events: data });
   } catch (error) {
@@ -1008,10 +1043,13 @@ Return strict JSON:
         config: { responseMimeType: 'application/json' },
       })
     );
-    const data = JSON.parse(response.text || '{}');
+    const data = parseModelJson(response.text || '');
+    if (!data || !parseAiScore(data.overallScore) || !Array.isArray(data.preparationPlan)) {
+      return invalidAiResponse(res);
+    }
     return res.json({
-      overallScore: Number(data.overallScore || 75),
-      preparationPlan: Array.isArray(data.preparationPlan) ? data.preparationPlan : [],
+      overallScore: data.overallScore,
+      preparationPlan: data.preparationPlan,
     });
   } catch (error) {
     const parsed = parseGeminiError(error);
@@ -1022,17 +1060,49 @@ Return strict JSON:
 // 7b. GitHub Portfolio Analyser
 app.post('/api/ai/github-analyser', requireVerifiedAuth, async (req, res) => {
   try {
-    const { username } = req.body || {};
+    const { username: rawUsername } = req.body || {};
+    const username = typeof rawUsername === 'string' ? rawUsername.trim() : '';
+    if (!/^[A-Za-z0-9-]{1,39}$/.test(username)) {
+      return res.status(400).json({ error: 'Enter a valid public GitHub username.' });
+    }
     const ai = getGenAIClient();
     if (!ai) return res.status(503).json({ error: 'Gemini API key not configured.' });
 
-    const prompt = `Analyze GitHub profile "${username || 'student'}" for hackathon portfolio quality.
-Return strict JSON:
-{
-  "portfolioScore": number (0 to 100),
-  "strengths": ["string", "string"],
-  "improvements": ["string", "string"]
-}`;
+    const githubResponse = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=50&sort=updated`,
+      {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'Hackathon-Buddy-Portfolio-Analyser',
+        },
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    if (githubResponse.status === 404) {
+      return res.status(404).json({ error: 'That public GitHub username was not found.' });
+    }
+    if (githubResponse.status === 403 || githubResponse.status === 429) {
+      return res.status(429).json({ error: 'GitHub is rate-limiting public profile requests. Please retry later.' });
+    }
+    if (!githubResponse.ok) {
+      return res.status(502).json({ error: 'GitHub could not provide public repository data right now.' });
+    }
+    const repositories = await githubResponse.json() as Array<Record<string, unknown>>;
+    if (!Array.isArray(repositories)) {
+      return res.status(502).json({ error: 'GitHub returned an invalid repository response.' });
+    }
+    const portfolio = repositories.slice(0, 50).map((repo) => ({
+      name: String(repo.name || '').slice(0, 100),
+      description: typeof repo.description === 'string' ? repo.description.slice(0, 500) : '',
+      language: typeof repo.language === 'string' ? repo.language.slice(0, 60) : '',
+      stars: Number(repo.stargazers_count) || 0,
+      forks: Number(repo.forks_count) || 0,
+      updatedAt: typeof repo.updated_at === 'string' ? repo.updated_at : '',
+      hasWiki: Boolean(repo.has_wiki),
+      hasPages: Boolean(repo.has_pages),
+      archived: Boolean(repo.archived),
+    }));
+    const prompt = `Assess this public GitHub portfolio for hackathon readiness using only the supplied repository data. Do not infer private activity, commit quality, README quality, or deployment status when it is not provided. Mention this limitation in your recommendations.\nUsername: ${username}\nPublic repository data: ${JSON.stringify(portfolio)}\nReturn strict JSON: {"portfolioScore": number from 0 to 100, "strengths": ["..."], "improvements": ["..."]}.`;
 
     const response = await runWithTimeoutAndRetry((model) =>
       ai.models.generateContent({
@@ -1041,11 +1111,18 @@ Return strict JSON:
         config: { responseMimeType: 'application/json' },
       })
     );
-    const data = JSON.parse(response.text || '{}');
+    const data = parseModelJson(response.text || '');
+    if (
+      !data || !parseAiScore(data.portfolioScore) ||
+      !Array.isArray(data.strengths) || !data.strengths.every((item) => typeof item === 'string') ||
+      !Array.isArray(data.improvements) || !data.improvements.every((item) => typeof item === 'string')
+    ) {
+      return invalidAiResponse(res);
+    }
     return res.json({
-      portfolioScore: Number(data.portfolioScore || 80),
-      strengths: Array.isArray(data.strengths) ? data.strengths : ['Good project structure', 'Consistent commits'],
-      improvements: Array.isArray(data.improvements) ? data.improvements : ['Add detailed README files', 'Include live deployment links'],
+      portfolioScore: data.portfolioScore,
+      strengths: data.strengths,
+      improvements: data.improvements,
     });
   } catch (error) {
     const parsed = parseGeminiError(error);
@@ -1074,10 +1151,13 @@ Return strict JSON:
         config: { responseMimeType: 'application/json' },
       })
     );
-    const data = JSON.parse(response.text || '{}');
+    const data = parseModelJson(response.text || '');
+    if (!data || !parseAiScore(data.overallScore) || !Array.isArray(data.judgeQuestions)) {
+      return invalidAiResponse(res);
+    }
     return res.json({
-      overallScore: Number(data.overallScore || 85),
-      judgeQuestions: Array.isArray(data.judgeQuestions) ? data.judgeQuestions : ['How does this scale?', 'What is your monetization strategy?'],
+      overallScore: data.overallScore,
+      judgeQuestions: data.judgeQuestions,
     });
   } catch (error) {
     const parsed = parseGeminiError(error);
@@ -1109,10 +1189,11 @@ Return strict JSON:
         config: { responseMimeType: 'application/json' },
       })
     );
-    const data = JSON.parse(response.text || '{}');
-    return res.json({
-      markdownContent: String(data.markdownContent || `# ${projectName}\\n\\n${summary}\\n\\n## Tech Stack\\n${techStack}`),
-    });
+    const data = parseModelJson(response.text || '');
+    if (!data || typeof data.markdownContent !== 'string' || !data.markdownContent.trim()) {
+      return invalidAiResponse(res);
+    }
+    return res.json({ markdownContent: data.markdownContent });
   } catch (error) {
     const parsed = parseGeminiError(error);
     return res.status(parsed.status).json({ error: parsed.message });
@@ -1143,11 +1224,11 @@ Return strict JSON:
         config: { responseMimeType: 'application/json' },
       })
     );
-    const data = JSON.parse(response.text || '{}');
-    return res.json({
-      score: Number(data.score || 88),
-      feedback: String(data.feedback || 'Great MVP implementation with clear architecture.'),
-    });
+    const data = parseModelJson(response.text || '');
+    if (!data || !parseAiScore(data.score) || typeof data.feedback !== 'string' || !data.feedback.trim()) {
+      return invalidAiResponse(res);
+    }
+    return res.json({ score: data.score, feedback: data.feedback });
   } catch (error) {
     const parsed = parseGeminiError(error);
     return res.status(parsed.status).json({ error: parsed.message });
@@ -1181,19 +1262,14 @@ Return strict JSON array of objects:
         config: { responseMimeType: 'application/json' },
       })
     );
-    const data = JSON.parse(response.text || '[]');
-    return res.json({
-      recommendations: Array.isArray(data) ? data : [
-        {
-          title: 'Smart India Hackathon',
-          type: 'Hackathon',
-          matchScore: 95,
-          description: 'National level hackathon for solving real-world government and industry problems.',
-          whyItMatches: 'Matches your core web development skills.',
-          link: 'https://sih.gov.in',
-        },
-      ],
-    });
+    let data: unknown;
+    try {
+      data = JSON.parse(response.text || '');
+    } catch {
+      return invalidAiResponse(res);
+    }
+    if (!Array.isArray(data)) return invalidAiResponse(res);
+    return res.json({ recommendations: data });
   } catch (error) {
     const parsed = parseGeminiError(error);
     return res.status(parsed.status).json({ error: parsed.message });
@@ -1228,16 +1304,39 @@ Return strict JSON:
         config: { responseMimeType: 'application/json' },
       })
     );
-    const data = JSON.parse(response.text || '{}');
+    const data = parseModelJson(response.text || '');
+    if (
+      !data || typeof data.errorCause !== 'string' || !data.errorCause.trim() ||
+      typeof data.explanation !== 'string' || !data.explanation.trim() ||
+      typeof data.correctedCode !== 'string' || !data.correctedCode.trim()
+    ) {
+      return invalidAiResponse(res);
+    }
     return res.json({
-      errorCause: String(data.errorCause || errorMessage || 'Logic or state synchronization issue'),
-      explanation: String(data.explanation || 'Ensure proper dependency arrays and state updates.'),
-      correctedCode: String(data.correctedCode || codeSnippet),
+      errorCause: data.errorCause,
+      explanation: data.explanation,
+      correctedCode: data.correctedCode,
     });
   } catch (error) {
     const parsed = parseGeminiError(error);
     return res.status(parsed.status).json({ error: parsed.message });
   }
+});
+
+// Return consistent JSON for unmatched API paths and malformed request bodies.
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.', code: 'NOT_FOUND' });
+});
+
+app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  const status = typeof error === 'object' && error !== null && 'status' in error
+    ? Number((error as { status?: unknown }).status)
+    : 500;
+  const isClientError = status === 400 || status === 413;
+  res.status(isClientError ? status : 500).json({
+    error: isClientError ? 'Invalid or oversized request body.' : 'An unexpected server error occurred.',
+    code: isClientError ? 'INVALID_REQUEST' : 'INTERNAL_ERROR',
+  });
 });
 
 // Setup Vite middleware in dev mode
@@ -1280,9 +1379,18 @@ async function startServer() {
     app.use(express.static('dist'));
   }
 
-  app.listen(PORT, () => {
-    console.log(`🚀 Hackathon Buddy Server running on port ${PORT}`);
+  if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+      console.log(`Hackathon Buddy Server running on port ${PORT}`);
+    });
+  }
+}
+
+if (!process.env.VERCEL) {
+  void startServer().catch((error) => {
+    console.error('Failed to start Hackathon Buddy server:', error);
+    process.exitCode = 1;
   });
 }
 
-startServer();
+export default app;
