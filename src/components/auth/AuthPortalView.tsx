@@ -461,9 +461,9 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#f5f7ff] dark:bg-[#060919] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Top Bar */}
-      <header className="border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+      <header className="border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#080d22]/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
@@ -495,7 +495,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
       {/* Main Split Workspace */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Branding Panel */}
-        <section className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-7 sm:p-9 border border-purple-500/20 shadow-2xl space-y-6">
+        <section className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#0d1330] via-[#13193f] to-[#1e1548] text-white p-7 sm:p-9 border border-purple-500/25 shadow-2xl space-y-6">
           <div className="text-xs font-semibold text-pink-300 tracking-wide">
             Student Developer Platform
           </div>
@@ -532,7 +532,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
         </section>
 
         {/* Right Auth Card */}
-        <section className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <section className="lg:col-span-7 glass-panel-elevated rounded-3xl p-6 sm:p-8 space-y-5">
           {/* Provider configuration notice when Email/Password is disabled in Firebase Console */}
           {providerStatus && !providerStatus.emailPasswordEnabled && (mode === 'login' || mode === 'register' || mode === 'forgot') && (
             <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 space-y-1.5">

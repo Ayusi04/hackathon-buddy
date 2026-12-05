@@ -3,7 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { MotionConfig, AnimatePresence } from 'motion/react';
+import { Terminal } from 'lucide-react';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { AnnouncementBar } from './components/AnnouncementBar';
@@ -12,20 +14,24 @@ import { AcademyView } from './components/AcademyView';
 import { HackathonRadarView } from './components/HackathonRadarView';
 import { WBInstitutionRadarView } from './components/WBInstitutionRadarView';
 import { MonthlyEventCalendar } from './components/MonthlyEventCalendar';
-import { TECH_EVENTS } from './data/hackathons';
+import { TECH_EVENTS, HACKATHONS } from './data/hackathons';
 import { WB_EVENTS } from './data/wbInstitutions';
 import { ComprehensiveToolsExplorerView } from './components/ComprehensiveToolsExplorerView';
 import { PlaygroundView } from './components/PlaygroundView';
 import { ShowcaseView } from './components/ShowcaseView';
+import { AIFeaturesHub } from './components/ai-features/AIFeaturesHub';
+import { TeamFinderCommunityView } from './components/community/TeamFinderCommunityView';
+import { HackathonPrepCenterView } from './components/prep/HackathonPrepCenterView';
 import { AIBuddyDrawer } from './components/AIBuddyDrawer';
 import { StudyPlanModal } from './components/StudyPlanModal';
 import { SearchModal } from './components/SearchModal';
+import { NotificationsModal, NotificationItem } from './components/NotificationsModal';
 import { AuthPortalView } from './components/auth/AuthPortalView';
 import { ProfileDashboardView } from './components/profile/ProfileDashboardView';
 import { AdminDashboardView } from './components/admin/AdminDashboardView';
 import { WelcomeView } from './components/WelcomeView';
+import { CosmicBackdrop, GlowingOrb, PageTransition } from './components/ui/MotionPrimitives';
 import { useAuth } from './context/AuthContext';
-import { Terminal } from 'lucide-react';
 
 export default function App() {
   const { firebaseUser, authReady, isAuthenticated, isVerified, role, syncThemePreference } = useAuth();
@@ -66,6 +72,15 @@ export default function App() {
     }
   }, [isDark]);
 
+  // Modals & Drawers state
+  const [aiBuddyOpen, setAiBuddyOpen] = useState<boolean>(false);
+  const [aiBuddyContext, setAiBuddyContext] = useState<string | undefined>(undefined);
+  const [aiBuddyContextSeq, setAiBuddyContextSeq] = useState<number>(0);
+  const [studyPlanOpen, setStudyPlanOpen] = useState<boolean>(false);
+  const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
+  const [notificationsOpen, setNotificationsOpen] = useState<boolean>(false);
+  const [readNotifIds, setReadNotifIds] = useState<string[]>([]);
+
   // Reset UI view state on user switch or logout so no stale account state leaks
   useEffect(() => {
     if (firebaseUser && pendingTabAfterAuth) {
@@ -78,6 +93,18 @@ export default function App() {
     setAiBuddyOpen(false);
     setStudyPlanOpen(false);
     setSearchModalOpen(false);
+    setNotificationsOpen(false);
+
+    if (firebaseUser?.uid) {
+      try {
+        const stored = localStorage.getItem(`hb_read_notifs_${firebaseUser.uid}`);
+        setReadNotifIds(stored ? JSON.parse(stored) : []);
+      } catch {
+        setReadNotifIds([]);
+      }
+    } else {
+      setReadNotifIds([]);
+    }
   }, [firebaseUser?.uid]);
 
   // Sync local React state with any Firestore-loaded theme after login
@@ -87,6 +114,18 @@ export default function App() {
       setIsDark(domDark);
     }
   }, [isAuthenticated, isVerified, firebaseUser?.uid]);
+
+  // Keyboard shortcut Cmd/Ctrl + K for global Search
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchModalOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const handleToggleTheme = useCallback(() => {
     setIsDark((prev) => {
@@ -98,16 +137,88 @@ export default function App() {
     });
   }, [isAuthenticated, isVerified, syncThemePreference]);
 
-  // Modals & Drawers state
-  const [aiBuddyOpen, setAiBuddyOpen] = useState<boolean>(false);
-  const [aiBuddyContext, setAiBuddyContext] = useState<string | undefined>(undefined);
-  const [aiBuddyContextSeq, setAiBuddyContextSeq] = useState<number>(0);
-  const [studyPlanOpen, setStudyPlanOpen] = useState<boolean>(false);
-  const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
+  const notifications = useMemo<NotificationItem[]>(() => {
+    const featuredHackathon = HACKATHONS[0];
+    const secondHackathon = HACKATHONS[1];
+    const base: NotificationItem[] = [
+      ...(featuredHackathon
+        ? [
+            {
+              id: `hack-${featuredHackathon.id}`,
+              title: featuredHackathon.title,
+              message: `${featuredHackathon.mode} · ${featuredHackathon.prizePool}. Check checklist and submission deadlines on Hackathon Radar.`,
+              time: 'Upcoming',
+              type: 'hackathon' as const,
+              read: false,
+            },
+          ]
+        : []),
+      ...(secondHackathon
+        ? [
+            {
+              id: `hack-${secondHackathon.id}`,
+              title: secondHackathon.title,
+              message: `Hosted by ${secondHackathon.organizer}. Review eligibility and save it to your calendar.`,
+              time: 'Radar',
+              type: 'reminder' as const,
+              read: false,
+            },
+          ]
+        : []),
+      {
+        id: 'ai-suite-launch',
+        title: 'AI Suite Workspace Ready',
+        message:
+          'Test your Hackathon Readiness Score, analyse GitHub profiles, or generate starter project docs inside AI Suite.',
+        time: 'Workspace',
+        type: 'ai',
+        read: false,
+      },
+      {
+        id: 'community-teaming',
+        title: 'Team Finder & Project Board',
+        message:
+          'Browse sample teammate roles or post your own team invite for upcoming college hackathons.',
+        time: 'Community',
+        type: 'team',
+        read: false,
+      },
+    ];
+    return base.map((item) => ({
+      ...item,
+      read: readNotifIds.includes(item.id),
+    }));
+  }, [readNotifIds]);
+
+  const unreadCount = useMemo(
+    () => notifications.filter((n) => !n.read).length,
+    [notifications]
+  );
+
+  const persistReadIds = (ids: string[]) => {
+    setReadNotifIds(ids);
+    if (firebaseUser?.uid) {
+      try {
+        localStorage.setItem(`hb_read_notifs_${firebaseUser.uid}`, JSON.stringify(ids));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+  };
+
+  const handleMarkAllRead = () => {
+    persistReadIds(notifications.map((n) => n.id));
+  };
+
+  const handleToggleRead = (id: string) => {
+    if (readNotifIds.includes(id)) return;
+    persistReadIds([...readNotifIds, id]);
+  };
 
   const handleOpenPath = (pathId: string) => {
     setSelectedAcademyPathId(pathId);
     setActiveTab('academy');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenAiWithContext = (context: string) => {
@@ -131,189 +242,247 @@ export default function App() {
     [isAuthenticated, isVerified]
   );
 
+  const navigateTab = (tab: string) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg animate-pulse">
-            <Terminal className="w-5 h-5" />
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-[#f5f7ff] dark:bg-[#060919] text-slate-900 dark:text-slate-100 flex items-center justify-center relative overflow-hidden">
+          <CosmicBackdrop />
+          <div className="relative z-10 flex flex-col items-center gap-4">
+            <GlowingOrb size="md" active={true} />
+            <p className="text-xs font-mono tracking-widest uppercase text-slate-500 dark:text-cyan-300/80">
+              Restoring Hackathon Buddy session...
+            </p>
           </div>
-          <p className="text-xs font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400">
-            Restoring Hackathon Buddy session...
-          </p>
         </div>
-      </div>
+      </MotionConfig>
     );
   }
 
-  if (!isAuthenticated && showWelcome) {
-    return <WelcomeView isAuthenticated={false} onExplore={handleExploreFromWelcome} />;
+  if (showWelcome && (!isAuthenticated || !isVerified)) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <WelcomeView isAuthenticated={false} onExplore={handleExploreFromWelcome} />
+      </MotionConfig>
+    );
+  }
+
+  if (showWelcome && isAuthenticated && isVerified) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <WelcomeView isAuthenticated={true} onExplore={handleExploreFromWelcome} />
+      </MotionConfig>
+    );
   }
 
   if (!isAuthenticated || !isVerified) {
-    return <AuthPortalView isDark={isDark} onToggleTheme={handleToggleTheme} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <AuthPortalView isDark={isDark} onToggleTheme={handleToggleTheme} />
+      </MotionConfig>
+    );
   }
 
   return (
-    <div
-      key={firebaseUser?.uid || 'authenticated'}
-      className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-row selection:bg-pink-500/30 selection:text-pink-300 transition-colors"
-    >
-      {/* Left Desktop Sidebar matching mockup layout */}
-      <Sidebar
-        activeTab={activeTab}
-        setActiveTab={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onOpenAiBuddy={() => {
-          setAiBuddyContext(undefined);
-          setAiBuddyOpen(true);
-        }}
-      />
+    <MotionConfig reducedMotion="user">
+      <div
+        key={firebaseUser?.uid || 'authenticated'}
+        className="min-h-screen relative bg-[#f5f7ff] dark:bg-[#060919] text-slate-900 dark:text-slate-100 flex flex-row selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors"
+      >
+        <CosmicBackdrop />
 
-      {/* Main Container */}
-      <div className="flex-1 flex flex-col min-w-0 justify-between">
-        <div>
-          {/* Top Bar Header */}
-          <Header
-            activeTab={activeTab}
-            setActiveTab={(tab) => {
-              setActiveTab(tab);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onOpenAiBuddy={() => {
-              setAiBuddyContext(undefined);
-              setAiBuddyOpen(true);
-            }}
-            onOpenStudyPlan={() => setStudyPlanOpen(true)}
-            onOpenSearch={() => setSearchModalOpen(true)}
-            isDark={isDark}
-            onToggleTheme={handleToggleTheme}
-          />
-
-          {/* Scrolling Ticker */}
-          <AnnouncementBar
-            onNavigateToHackathons={() => {
-              setActiveTab('radar');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
-
-          {/* View Container */}
-          <main className="pt-6">
-            {activeTab === 'dashboard' && (
-              <HeroSection
-                onStartLearning={() => setActiveTab('academy')}
-                onExploreHackathons={() => setActiveTab('radar')}
-                onOpenPath={handleOpenPath}
-                onOpenAiBuddy={() => setAiBuddyOpen(true)}
-                onOpenStudyPlan={() => setStudyPlanOpen(true)}
-                onNavigateTab={(tab) => setActiveTab(tab)}
-              />
-            )}
-
-            {activeTab === 'academy' && (
-              <AcademyView
-                initialPathId={selectedAcademyPathId}
-                onOpenAiBuddyWithContext={handleOpenAiWithContext}
-              />
-            )}
-
-            {activeTab === 'radar' && (
-              <HackathonRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
-            )}
-
-            {activeTab === 'calendar' && (
-              <MonthlyEventCalendar
-                techEvents={TECH_EVENTS}
-                wbEvents={WB_EVENTS}
-                onOpenAiBuddyWithContext={handleOpenAiWithContext}
-              />
-            )}
-
-            {activeTab === 'wb-radar' && (
-              <WBInstitutionRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
-            )}
-
-            {activeTab === 'tools' && (
-              <ComprehensiveToolsExplorerView
-                onOpenAiBuddyWithContext={handleOpenAiWithContext}
-              />
-            )}
-
-            {activeTab === 'playground' && <PlaygroundView />}
-
-            {activeTab === 'showcase' && <ShowcaseView />}
-
-            {activeTab === 'profile' && (
-              <ProfileDashboardView isDark={isDark} onToggleTheme={handleToggleTheme} />
-            )}
-
-            {activeTab === 'admin' && role === 'ADMIN' && <AdminDashboardView />}
-          </main>
-        </div>
-
-        {/* Floating AI Mentor Button */}
-        <button
-          onClick={() => setAiBuddyOpen(true)}
-          className="fixed bottom-6 right-6 z-40 px-4 py-3 bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white font-bold text-xs rounded-full shadow-2xl hover:scale-105 transition-all flex items-center gap-2 cursor-pointer glow-pink"
-          title="Open AI Developer Mentor"
-        >
-          <span className="w-2.5 h-2.5 rounded-full bg-pink-300 animate-pulse" />
-          <span>Ask AI Buddy</span>
-        </button>
-
-        {/* Modals & Floating Drawers */}
-        <AIBuddyDrawer
-          isOpen={aiBuddyOpen}
-          onClose={() => setAiBuddyOpen(false)}
-          contextMessage={aiBuddyContext}
-          contextSeq={aiBuddyContextSeq}
-        />
-
-        <StudyPlanModal
-          isOpen={studyPlanOpen}
-          onClose={() => setStudyPlanOpen(false)}
-        />
-
-        <SearchModal
-          isOpen={searchModalOpen}
-          onClose={() => setSearchModalOpen(false)}
-          onSelectResult={(tab, pathId) => {
-            setActiveTab(tab);
-            if (pathId) setSelectedAcademyPathId(pathId);
+        {/* Left Desktop Sidebar */}
+        <Sidebar
+          activeTab={activeTab}
+          setActiveTab={navigateTab}
+          onOpenAiBuddy={() => {
+            setAiBuddyContext(undefined);
+            setAiBuddyOpen(true);
           }}
         />
 
-        {/* Footer */}
-        <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-10 px-4 sm:px-6 lg:px-8 mt-16 text-xs text-slate-500 dark:text-slate-400">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded bg-gradient-to-tr from-pink-500 to-cyan-500 flex items-center justify-center text-white text-xs font-bold">
-                <Terminal className="w-3.5 h-3.5" />
-              </div>
-              <span className="font-bold text-slate-900 dark:text-white tracking-tight">HACKATHON BUDDY</span>
-              <span className="text-slate-400">·</span>
-              <span>Learn. Build. Compete. Grow.</span>
-            </div>
+        {/* Main Container */}
+        <div className="relative z-10 flex-1 flex flex-col min-w-0 justify-between">
+          <div>
+            <Header
+              activeTab={activeTab}
+              setActiveTab={navigateTab}
+              onOpenAiBuddy={() => {
+                setAiBuddyContext(undefined);
+                setAiBuddyOpen(true);
+              }}
+              onOpenStudyPlan={() => setStudyPlanOpen(true)}
+              onOpenSearch={() => setSearchModalOpen(true)}
+              onOpenNotifications={() => setNotificationsOpen(true)}
+              onOpenWelcome={() => setShowWelcome(true)}
+              unreadNotificationsCount={unreadCount}
+              isDark={isDark}
+              onToggleTheme={handleToggleTheme}
+            />
 
-            <div className="flex flex-wrap items-center gap-6">
-              <button onClick={() => setActiveTab('academy')} className="hover:text-slate-900 dark:hover:text-slate-200">Academy</button>
-              <button onClick={() => setActiveTab('radar')} className="hover:text-slate-900 dark:hover:text-slate-200">Tech Radar</button>
-              <button onClick={() => setActiveTab('calendar')} className="hover:text-slate-900 dark:hover:text-slate-200">Event Calendar</button>
-              <button onClick={() => setActiveTab('tools')} className="hover:text-slate-900 dark:hover:text-slate-200">Developer Tools</button>
-              <button onClick={() => setActiveTab('playground')} className="hover:text-slate-900 dark:hover:text-slate-200">Code Sandbox</button>
-              <button onClick={() => setActiveTab('showcase')} className="hover:text-slate-900 dark:hover:text-slate-200">Showcase</button>
-              <button onClick={() => setActiveTab('profile')} className="hover:text-slate-900 dark:hover:text-slate-200">Profile</button>
-            </div>
+            <AnnouncementBar onNavigateToHackathons={() => navigateTab('radar')} />
 
-            <div className="flex items-center gap-1 text-slate-400">
-              <span>Project-Based Platform for Student Developers</span>
-            </div>
+            {/* View Container with Motion Page Transitions */}
+            <main className="pt-6">
+              <AnimatePresence mode="wait">
+                <PageTransition transitionKey={activeTab}>
+                  {activeTab === 'dashboard' && (
+                    <HeroSection
+                      onStartLearning={() => navigateTab('academy')}
+                      onExploreHackathons={() => navigateTab('radar')}
+                      onOpenPath={handleOpenPath}
+                      onOpenAiBuddy={() => setAiBuddyOpen(true)}
+                      onOpenStudyPlan={() => setStudyPlanOpen(true)}
+                      onNavigateTab={navigateTab}
+                    />
+                  )}
+
+                  {activeTab === 'academy' && (
+                    <AcademyView
+                      initialPathId={selectedAcademyPathId}
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                      onNavigateTab={navigateTab}
+                    />
+                  )}
+
+                  {activeTab === 'playground' && (
+                    <PlaygroundView onNavigateTab={navigateTab} />
+                  )}
+
+                  {activeTab === 'ai-features' && <AIFeaturesHub />}
+
+                  {activeTab === 'radar' && (
+                    <HackathonRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
+                  )}
+
+                  {activeTab === 'calendar' && (
+                    <MonthlyEventCalendar
+                      techEvents={TECH_EVENTS}
+                      wbEvents={WB_EVENTS}
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                    />
+                  )}
+
+                  {activeTab === 'wb-radar' && (
+                    <WBInstitutionRadarView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
+                  )}
+
+                  {activeTab === 'tools' && (
+                    <ComprehensiveToolsExplorerView
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                    />
+                  )}
+
+                  {activeTab === 'community' && (
+                    <TeamFinderCommunityView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
+                  )}
+
+                  {activeTab === 'prep' && (
+                    <HackathonPrepCenterView
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                    />
+                  )}
+
+                  {activeTab === 'showcase' && <ShowcaseView />}
+
+                  {activeTab === 'profile' && (
+                    <ProfileDashboardView isDark={isDark} onToggleTheme={handleToggleTheme} />
+                  )}
+
+                  {activeTab === 'admin' && role === 'ADMIN' && <AdminDashboardView />}
+                </PageTransition>
+              </AnimatePresence>
+            </main>
           </div>
-        </footer>
+
+          {/* Floating AI Companion Launcher */}
+          <button
+            type="button"
+            onClick={() => setAiBuddyOpen(true)}
+            className="fixed bottom-6 right-6 z-40 pl-2 pr-4 py-2 glass-panel-elevated hover:border-cyan-400/50 text-slate-900 dark:text-white font-bold text-xs rounded-full shadow-2xl hover:scale-105 transition-all flex items-center gap-2.5 cursor-pointer glow-purple"
+            title="Open AI Developer Companion"
+          >
+            <GlowingOrb size="xs" active={false} />
+            <span>Ask AI Buddy</span>
+          </button>
+
+          {/* Modals & Drawers */}
+          <AIBuddyDrawer
+            isOpen={aiBuddyOpen}
+            onClose={() => setAiBuddyOpen(false)}
+            contextMessage={aiBuddyContext}
+            contextSeq={aiBuddyContextSeq}
+          />
+
+          <StudyPlanModal
+            isOpen={studyPlanOpen}
+            onClose={() => setStudyPlanOpen(false)}
+          />
+
+          <SearchModal
+            isOpen={searchModalOpen}
+            onClose={() => setSearchModalOpen(false)}
+            onSelectResult={(tab, pathId) => {
+              navigateTab(tab);
+              if (pathId) setSelectedAcademyPathId(pathId);
+            }}
+          />
+
+          <NotificationsModal
+            isOpen={notificationsOpen}
+            onClose={() => setNotificationsOpen(false)}
+            notifications={notifications}
+            onMarkAllRead={handleMarkAllRead}
+            onToggleRead={handleToggleRead}
+            onNavigateTab={navigateTab}
+          />
+
+          {/* Footer */}
+          <footer className="border-t border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#060919]/80 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-14 text-xs text-slate-500 dark:text-slate-400">
+            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 flex items-center justify-center text-white text-xs font-bold">
+                  <Terminal className="w-3.5 h-3.5" />
+                </div>
+                <span className="font-bold text-slate-900 dark:text-white tracking-tight">
+                  HACKATHON BUDDY
+                </span>
+                <span className="text-slate-400">·</span>
+                <span>Learn. Build. Compete. Launch.</span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-5">
+                <button type="button" onClick={() => navigateTab('academy')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                  Roadmap
+                </button>
+                <button type="button" onClick={() => navigateTab('playground')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                  Workspace
+                </button>
+                <button type="button" onClick={() => navigateTab('ai-features')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                  AI Suite
+                </button>
+                <button type="button" onClick={() => navigateTab('radar')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                  Hackathon Radar
+                </button>
+                <button type="button" onClick={() => navigateTab('community')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                  Team Finder
+                </button>
+                <button type="button" onClick={() => navigateTab('prep')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                  Prep Guide
+                </button>
+              </div>
+
+              <div className="text-slate-400 font-mono text-[11px]">
+                Student Developer Platform
+              </div>
+            </div>
+          </footer>
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

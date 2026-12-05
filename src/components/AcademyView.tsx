@@ -1,20 +1,28 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import { motion } from 'motion/react';
 import { 
   CheckCircle, Play, Code2, AlertTriangle, BookOpen, Download, 
   Terminal, ExternalLink, ChevronRight, CheckCircle2, RotateCcw, Sparkles,
-  Zap, Copy, Check, ShieldAlert, Lightbulb, FileText, Video, Search, X
+  Zap, Copy, Check, ShieldAlert, Lightbulb, FileText, Video, Search, X, Lock, Unlock, Award, ArrowRight
 } from 'lucide-react';
 import { LEARNING_PATHS } from '../data/learningPaths';
 import { LearningPath, Lesson, Level, ShortNote, VideoLecture } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { loadWorkspaceState, saveWorkspaceStatePatch } from '../services/userDataService';
+import {
+  getAutoCompletedStageIds,
+  HACKATHON_STAGES,
+  loadManualStageIds,
+  saveManualStageIds,
+} from '../data/hackathonJourney';
 
 interface AcademyViewProps {
   initialPathId?: string;
   onOpenAiBuddyWithContext: (context: string) => void;
+  onNavigateTab?: (tab: string) => void;
 }
 
-export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: AcademyViewProps) {
+export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigateTab }: AcademyViewProps) {
   const { firebaseUser } = useAuth();
   const uid = firebaseUser?.uid || '';
   const [selectedPath, setSelectedPath] = useState<LearningPath>(
@@ -23,6 +31,9 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
   const [selectedLesson, setSelectedLesson] = useState<Lesson>(selectedPath.lessons[0]);
   const [activeTab, setActiveTab] = useState<'lessons' | 'youtube' | 'notes' | 'projects' | 'errors' | 'installation' | 'resources'>('lessons');
   const [levelFilter, setLevelFilter] = useState<Level | 'All'>('All');
+  const [selectedStageId, setSelectedStageId] = useState<string>(HACKATHON_STAGES[0].id);
+  const [manualStageIds, setManualStageIds] = useState<string[]>([]);
+  const [savedEventsCount, setSavedEventsCount] = useState(0);
   
   // YouTube Video State
   const [activeVideo, setActiveVideo] = useState<VideoLecture | null>(null);
@@ -56,12 +67,16 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
     if (!uid) {
       setWatchedVideos([]);
       setCompletedLessons([]);
+      setManualStageIds([]);
+      setSavedEventsCount(0);
       return;
     }
+    setManualStageIds(loadManualStageIds(uid));
     loadWorkspaceState(uid)
       .then((ws) => {
         setWatchedVideos(ws.watchedVideos || []);
         setCompletedLessons(ws.completedLessons || []);
+        setSavedEventsCount((ws.savedEventIds || []).length);
       })
       .catch(() => {});
   }, [uid]);
@@ -131,6 +146,46 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
     levelFilter === 'All' ? true : l.level === levelFilter
   );
 
+  const autoStageIds = useMemo(
+    () =>
+      getAutoCompletedStageIds({
+        completedLessonsCount: completedLessons.length,
+        watchedVideosCount: watchedVideos.length,
+        roadmapsCount: 0,
+        sandboxCount: 0,
+        projectIdeasCount: 0,
+        conversationsCount: 0,
+        savedEventsCount,
+      }),
+    [completedLessons.length, watchedVideos.length, savedEventsCount]
+  );
+
+  const completedStagesSet = useMemo(
+    () => new Set([...autoStageIds, ...manualStageIds]),
+    [autoStageIds, manualStageIds]
+  );
+
+  const toggleStageComplete = (stageId: string) => {
+    if (!uid) return;
+    setManualStageIds((prev) => {
+      const next = prev.includes(stageId)
+        ? prev.filter((id) => id !== stageId)
+        : [...prev, stageId];
+      saveManualStageIds(uid, next);
+      return next;
+    });
+  };
+
+  const selectedStage =
+    HACKATHON_STAGES.find((s) => s.id === selectedStageId) || HACKATHON_STAGES[0];
+  const totalXp = HACKATHON_STAGES.filter((s) => completedStagesSet.has(s.id)).reduce(
+    (sum, s) => sum + s.xp,
+    0
+  );
+  const journeyPercent = Math.round(
+    (completedStagesSet.size / HACKATHON_STAGES.length) * 100
+  );
+
   const pathProgressPercent = Math.round(
     (selectedPath.lessons.filter((l) => completedLessons.includes(l.id)).length /
       selectedPath.lessons.length) *
@@ -140,18 +195,184 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Academy Header */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6 space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-600 dark:text-cyan-300">
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Learn & Build Academy</span>
+      <div className="border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Gamified Learning Roadmap</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            From Idea to Live Hackathon Launch
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+            Complete the 9-stage hackathon blueprint and dive into hands-on technology tracks with interactive exercises, short notes, and video courses.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Project-Based Learning Paths & Short Notes
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-          Choose a technology path, read quick revision short notes, follow interactive step-by-step lessons, solve practical exercises, and build real-world hackathon projects.
-        </p>
+
+        <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-panel shrink-0">
+          <Award className="w-5 h-5 text-amber-400" />
+          <div>
+            <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">
+              {totalXp} XP · {journeyPercent}%
+            </div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+              {completedStagesSet.size}/{HACKATHON_STAGES.length} Stages Completed
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Gamified 9-Stage Hackathon Blueprint Map */}
+      <section className="glass-panel-elevated rounded-3xl p-5 sm:p-7 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              9-Stage Hackathon Mastery Map
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Click any stage to inspect beginner guidance, deliverable checklist, and matching workspace tools.
+            </p>
+          </div>
+          <div className="w-full sm:w-52 bg-slate-200 dark:bg-white/10 h-2 rounded-full overflow-hidden">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${journeyPercent}%` }}
+              transition={{ duration: 0.45 }}
+              className="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 rounded-full"
+            />
+          </div>
+        </div>
+
+        {/* Connected 9-Stage Node Rail */}
+        <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 relative">
+          {HACKATHON_STAGES.map((stage, idx) => {
+            const isDone = completedStagesSet.has(stage.id);
+            const isSelected = stage.id === selectedStage.id;
+            const prevDone = idx === 0 || completedStagesSet.has(HACKATHON_STAGES[idx - 1].id);
+            const isUnlocked = isDone || prevDone || idx <= 2;
+
+            return (
+              <motion.button
+                key={stage.id}
+                type="button"
+                whileHover={{ y: -2 }}
+                onClick={() => setSelectedStageId(stage.id)}
+                className={`relative p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                  isSelected
+                    ? 'bg-gradient-to-br from-purple-600/20 to-cyan-500/20 border-cyan-400 shadow-lg shadow-cyan-500/15 ring-1 ring-cyan-400/40'
+                    : isDone
+                    ? 'bg-emerald-500/10 border-emerald-500/35'
+                    : isUnlocked
+                    ? 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 hover:border-purple-400/40'
+                    : 'bg-slate-50/70 dark:bg-white/[0.02] border-slate-200/70 dark:border-white/5 opacity-75'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400">
+                    0{stage.order}
+                  </span>
+                  {isDone ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : isUnlocked ? (
+                    <Unlock className="w-3 h-3 text-purple-400" />
+                  ) : (
+                    <Lock className="w-3 h-3 text-slate-400" />
+                  )}
+                </div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  {stage.shortTitle}
+                </div>
+                <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                  +{stage.xp} XP
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+
+        {/* Selected Stage Inspector Card */}
+        <motion.div
+          key={selectedStage.id}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
+          className="rounded-2xl bg-slate-50/90 dark:bg-[#080d22]/85 border border-slate-200 dark:border-white/10 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+        >
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span className="text-cyan-600 dark:text-cyan-400 font-bold">
+                STAGE 0{selectedStage.order}
+              </span>
+              <span className="text-slate-400">·</span>
+              <span className="text-purple-600 dark:text-purple-300">
+                +{selectedStage.xp} XP
+              </span>
+              <span className="text-slate-400">·</span>
+              <span className="text-slate-500 dark:text-slate-400">
+                Deliverable: {selectedStage.deliverable}
+              </span>
+            </div>
+            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              {selectedStage.title} — <span className="font-semibold text-slate-600 dark:text-slate-300">{selectedStage.subtitle}</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              {selectedStage.beginnerSummary}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => toggleStageComplete(selectedStage.id)}
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+                completedStagesSet.has(selectedStage.id)
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
+                  : 'bg-slate-200 dark:bg-white/[0.08] text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-white/15'
+              }`}
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>
+                {completedStagesSet.has(selectedStage.id) ? 'Stage Completed' : 'Complete Stage'}
+              </span>
+            </button>
+
+            {selectedStage.recommendedPathId ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const found = LEARNING_PATHS.find((p) => p.id === selectedStage.recommendedPathId);
+                  if (found) {
+                    setSelectedPath(found);
+                    setSelectedLesson(found.lessons[0]);
+                  }
+                }}
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <span>Open Matching Track</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            ) : onNavigateTab ? (
+              <button
+                type="button"
+                onClick={() => onNavigateTab(selectedStage.recommendedTab)}
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <span>Launch Workspace</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => onOpenAiBuddyWithContext(selectedStage.aiPrompt)}
+              className="px-3.5 py-2.5 rounded-xl bg-purple-500/10 border border-purple-400/30 text-purple-700 dark:text-purple-300 text-xs font-semibold hover:bg-purple-500/20 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Ask AI Buddy</span>
+            </button>
+          </div>
+        </motion.div>
+      </section>
 
       {/* Path Selector Ribbon */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 pb-2 overflow-x-auto">
@@ -166,12 +387,12 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
               }}
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-slate-900 text-white dark:bg-slate-900 border-cyan-500 shadow-md shadow-cyan-500/10'
-                  : 'bg-white dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-gradient-to-br from-purple-600 to-cyan-600 text-white border-cyan-400 shadow-lg shadow-cyan-500/15'
+                  : 'glass-panel text-slate-700 dark:text-slate-300 hover:border-cyan-400/40'
               }`}
             >
               <span className="text-xs font-bold line-clamp-1">{path.title}</span>
-              <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-1">
+              <span className={`text-[10px] font-mono mt-1 ${isSelected ? 'text-cyan-100' : 'text-slate-500 dark:text-slate-400'}`}>
                 {path.lessons.length} Lessons
               </span>
             </button>
@@ -180,7 +401,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext }: Academy
       </div>
 
       {/* Main Path Header Card */}
-      <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-6 shadow-sm">
+      <div className="glass-panel rounded-2xl p-6 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-3">

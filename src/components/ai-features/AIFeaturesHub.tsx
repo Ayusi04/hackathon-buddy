@@ -23,6 +23,7 @@ type AIToolTab = 'readiness' | 'github' | 'evaluator' | 'docs' | 'arena' | 'matc
 export function AIFeaturesHub() {
   const { profile } = useAuth();
   const [activeTool, setActiveTool] = useState<AIToolTab>('readiness');
+  const [hubError, setHubError] = useState<string | null>(null);
 
   // Tool 1: Readiness Score state
   const [readinessLoading, setReadinessLoading] = useState(false);
@@ -86,6 +87,7 @@ export function AIFeaturesHub() {
   const runReadiness = async (e: React.FormEvent) => {
     e.preventDefault();
     setReadinessLoading(true);
+    setHubError(null);
     try {
       const res = await authFetch('/api/ai/readiness-score', {
         method: 'POST',
@@ -94,9 +96,9 @@ export function AIFeaturesHub() {
       });
       const data = await res.json();
       if (res.ok) setReadinessResult(data);
-      else alert(data.error || 'Failed to generate readiness score.');
+      else setHubError(data.error || 'Failed to generate readiness score.');
     } catch {
-      alert('Network error while connecting to AI service.');
+      setHubError('Network error while connecting to AI service.');
     } finally {
       setReadinessLoading(false);
     }
@@ -105,6 +107,7 @@ export function AIFeaturesHub() {
   const runGithub = async (e: React.FormEvent) => {
     e.preventDefault();
     setGithubLoading(true);
+    setHubError(null);
     try {
       const res = await authFetch('/api/ai/github-analyser', {
         method: 'POST',
@@ -113,9 +116,9 @@ export function AIFeaturesHub() {
       });
       const data = await res.json();
       if (res.ok) setGithubResult(data);
-      else alert(data.error || 'Failed to analyze GitHub profile.');
+      else setHubError(data.error || 'Failed to analyze GitHub profile.');
     } catch {
-      alert('Network error while connecting to AI service.');
+      setHubError('Network error while connecting to AI service.');
     } finally {
       setGithubLoading(false);
     }
@@ -124,6 +127,7 @@ export function AIFeaturesHub() {
   const runEvaluator = async (e: React.FormEvent) => {
     e.preventDefault();
     setEvalLoading(true);
+    setHubError(null);
     try {
       const res = await authFetch('/api/ai/project-evaluator', {
         method: 'POST',
@@ -132,9 +136,9 @@ export function AIFeaturesHub() {
       });
       const data = await res.json();
       if (res.ok) setEvalResult(data);
-      else alert(data.error || 'Failed to evaluate project.');
+      else setHubError(data.error || 'Failed to evaluate project.');
     } catch {
-      alert('Network error while connecting to AI service.');
+      setHubError('Network error while connecting to AI service.');
     } finally {
       setEvalLoading(false);
     }
@@ -143,6 +147,7 @@ export function AIFeaturesHub() {
   const runDocGen = async (e: React.FormEvent) => {
     e.preventDefault();
     setDocLoading(true);
+    setHubError(null);
     try {
       const res = await authFetch('/api/ai/doc-generator', {
         method: 'POST',
@@ -151,9 +156,9 @@ export function AIFeaturesHub() {
       });
       const data = await res.json();
       if (res.ok) setDocResult(data.markdownContent);
-      else alert(data.error || 'Failed to generate documentation.');
+      else setHubError(data.error || 'Failed to generate documentation.');
     } catch {
-      alert('Network error while connecting to AI service.');
+      setHubError('Network error while connecting to AI service.');
     } finally {
       setDocLoading(false);
     }
@@ -162,6 +167,7 @@ export function AIFeaturesHub() {
   const runArena = async (e: React.FormEvent) => {
     e.preventDefault();
     setArenaLoading(true);
+    setHubError(null);
     try {
       const res = await authFetch('/api/ai/mock-arena', {
         method: 'POST',
@@ -170,9 +176,9 @@ export function AIFeaturesHub() {
       });
       const data = await res.json();
       if (res.ok) setArenaResult(data);
-      else alert(data.error || 'Failed to evaluate mock hackathon submission.');
+      else setHubError(data.error || 'Failed to evaluate mock hackathon submission.');
     } catch {
-      alert('Network error while connecting to AI service.');
+      setHubError('Network error while connecting to AI service.');
     } finally {
       setArenaLoading(false);
     }
@@ -180,6 +186,7 @@ export function AIFeaturesHub() {
 
   const runMatcher = async () => {
     setMatcherLoading(true);
+    setHubError(null);
     try {
       const res = await authFetch('/api/ai/opportunity-matcher', {
         method: 'POST',
@@ -192,9 +199,9 @@ export function AIFeaturesHub() {
       });
       const data = await res.json();
       if (res.ok) setMatcherResult(data);
-      else alert(data.error || 'Failed to fetch opportunity recommendations.');
+      else setHubError(data.error || 'Failed to fetch opportunity recommendations.');
     } catch {
-      alert('Network error while connecting to AI service.');
+      setHubError('Network error while connecting to AI service.');
     } finally {
       setMatcherLoading(false);
     }
@@ -203,6 +210,7 @@ export function AIFeaturesHub() {
   const runTroubleshooter = async (e: React.FormEvent) => {
     e.preventDefault();
     setTroubleLoading(true);
+    setHubError(null);
     try {
       const res = await authFetch('/api/ai/troubleshooter', {
         method: 'POST',
@@ -211,9 +219,9 @@ export function AIFeaturesHub() {
       });
       const data = await res.json();
       if (res.ok) setTroubleResult(data);
-      else alert(data.error || 'Failed to troubleshoot code.');
+      else setHubError(data.error || 'Failed to troubleshoot code.');
     } catch {
-      alert('Network error while connecting to AI service.');
+      setHubError('Network error while connecting to AI service.');
     } finally {
       setTroubleLoading(false);
     }
@@ -230,20 +238,38 @@ export function AIFeaturesHub() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-8 border border-purple-500/20 shadow-2xl">
-        <div className="relative z-10 max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs text-pink-300 font-semibold">
+      <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div className="relative z-10 max-w-2xl space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Advanced AI Developer Suite</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">AI-Powered Tools &amp; Accelerators</h1>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Evaluate your hackathon readiness, analyze your GitHub portfolio, generate documentation, debug code, and match with ideal opportunities instantly.
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            AI-Powered Tools &amp; Accelerators
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Evaluate your hackathon readiness, analyze your GitHub portfolio, generate documentation, debug code, and match with ideal opportunities.
           </p>
         </div>
       </div>
+
+      {hubError && (
+        <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/35 text-xs text-rose-600 dark:text-rose-300 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{hubError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setHubError(null)}
+            className="text-xs font-semibold hover:underline cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Tool Selector Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">

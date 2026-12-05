@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Terminal } from 'lucide-react';
 import { highlightLine } from '../playground/syntaxHighlight';
 import { FileLanguage } from '../playground/types';
 
@@ -15,7 +15,6 @@ function mapCodeLanguage(lang: string): FileLanguage {
 }
 
 function renderInlineFormatting(text: string): React.ReactNode[] {
-  // Split inline code, bold, italic, and https links safely
   const tokenRegex = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\(https?:\/\/[^)]+\)|https?:\/\/[^\s)]+)/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -31,7 +30,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`ic-${keyIdx++}`}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-200 dark:bg-slate-800 text-pink-600 dark:text-cyan-300 font-mono text-[11px]"
+          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-slate-200/90 dark:bg-white/10 text-purple-700 dark:text-cyan-300 font-mono text-[11px]"
         >
           {token.slice(1, -1)}
         </code>
@@ -90,37 +89,44 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
 function CodeBlock({ language, code }: { language: string; code: string }) {
   const [copied, setCopied] = useState(false);
   const mappedLang = mapCodeLanguage(language);
-  const lines = code.replace(/\n$/, '').split('\n');
+  const cleanCode = code.replace(/\n$/, '');
+  const lines = cleanCode.split('\n');
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(code.replace(/\n$/, ''));
+    navigator.clipboard.writeText(cleanCode);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <div className="my-2 rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 text-slate-100">
-      <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[10px] font-mono text-slate-400">
-        <span className="uppercase text-cyan-300 font-semibold">{language || 'code'}</span>
+    <div className="my-2.5 rounded-2xl overflow-hidden border border-slate-700/70 dark:border-cyan-500/25 bg-[#050816] text-slate-100 shadow-lg">
+      <div className="flex items-center justify-between px-3.5 py-2 bg-[#0a1026] border-b border-white/10 text-[10px] font-mono text-slate-400">
+        <div className="flex items-center gap-2">
+          <Terminal className="w-3 h-3 text-cyan-400" />
+          <span className="uppercase text-cyan-300 font-bold tracking-wider">
+            {language || 'code'}
+          </span>
+          <span className="text-slate-500">· {lines.length} line{lines.length === 1 ? '' : 's'}</span>
+        </div>
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] text-slate-200 transition-colors cursor-pointer"
         >
           {copied ? (
             <>
               <Check className="w-3 h-3 text-emerald-400" />
-              <span className="text-emerald-300">Copied</span>
+              <span className="text-emerald-300 font-semibold">Copied</span>
             </>
           ) : (
             <>
               <Copy className="w-3 h-3" />
-              <span>Copy</span>
+              <span>Copy snippet</span>
             </>
           )}
         </button>
       </div>
-      <div className="p-3 overflow-x-auto font-mono text-[11.5px] leading-5">
+      <div className="p-3.5 overflow-x-auto font-mono text-[11.5px] leading-5">
         {lines.map((line, i) => (
           <div
             key={i}
@@ -134,11 +140,10 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
 }
 
 export function MarkdownMessage({ content }: { content: string }) {
-  // Split fenced code blocks ```lang\n...\n```
   const segments = content.split(/(```[\w+-]*\n[\s\S]*?```)/g);
 
   return (
-    <div className="space-y-2 text-xs leading-relaxed break-words">
+    <div className="space-y-2.5 text-xs leading-relaxed break-words">
       {segments.map((seg, idx) => {
         if (!seg) return null;
         if (seg.startsWith('```') && seg.endsWith('```')) {
@@ -148,10 +153,9 @@ export function MarkdownMessage({ content }: { content: string }) {
           return <CodeBlock key={`cb-${idx}`} language={lang} code={codeBody} />;
         }
 
-        // Render normal markdown lines (headings, lists, paragraphs)
         const lines = seg.split('\n');
         return (
-          <div key={`md-${idx}`} className="space-y-1">
+          <div key={`md-${idx}`} className="space-y-1.5">
             {lines.map((line, lineIdx) => {
               const trimmed = line.trim();
               if (!trimmed) return <div key={lineIdx} className="h-1" />;

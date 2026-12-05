@@ -1,5 +1,24 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import {
-  Home, BookOpen, Code2, Wrench, Trophy, Bot, Users, Rocket, ChevronRight, GraduationCap, Calendar, User, ShieldCheck, LogOut
+  Home,
+  BookOpen,
+  Code2,
+  Wrench,
+  Trophy,
+  Bot,
+  Users,
+  Rocket,
+  GraduationCap,
+  Calendar,
+  User,
+  ShieldCheck,
+  LogOut,
+  Sparkles,
+  Compass,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Award,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -7,101 +26,193 @@ interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   onOpenAiBuddy: () => void;
-  collapsed?: boolean;
+}
+
+interface NavItem {
+  id: string;
+  label: string;
+  icon: typeof Home;
+  action?: () => void;
 }
 
 export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps) {
   const { profile, role, logout } = useAuth();
+  const [collapsed, setCollapsed] = useState(false);
 
-  const navItems = [
-    { id: 'dashboard', label: 'Home', icon: Home },
-    { id: 'academy', label: 'Learn', icon: BookOpen },
-    { id: 'playground', label: 'Build', icon: Code2 },
-    { id: 'tools', label: 'Tools', icon: Wrench },
-    { id: 'radar', label: 'Tech Radar 📡', icon: Trophy },
-    { id: 'calendar', label: 'Event Calendar 📅', icon: Calendar },
-    { id: 'wb-radar', label: 'WB Colleges 🎓', icon: GraduationCap },
-    { id: 'ai-buddy', label: 'AI Buddy', icon: Bot, action: onOpenAiBuddy },
-    { id: 'showcase', label: 'Community', icon: Users },
-    { id: 'profile', label: 'My Profile', icon: User },
-    ...(role === 'ADMIN' ? [{ id: 'admin', label: 'Admin Console', icon: ShieldCheck }] : []),
+  const sections: { title: string; items: NavItem[] }[] = [
+    {
+      title: 'Workspace',
+      items: [
+        { id: 'dashboard', label: 'Mission Control', icon: Home },
+        { id: 'academy', label: 'Learning Roadmap', icon: BookOpen },
+        { id: 'playground', label: 'Project Workspace', icon: Code2 },
+        { id: 'ai-features', label: 'AI Suite', icon: Sparkles },
+        { id: 'ai-buddy', label: 'AI Buddy Chat', icon: Bot, action: onOpenAiBuddy },
+      ],
+    },
+    {
+      title: 'Discover',
+      items: [
+        { id: 'radar', label: 'Hackathon Radar', icon: Trophy },
+        { id: 'calendar', label: 'Event Calendar', icon: Calendar },
+        { id: 'wb-radar', label: 'WB Colleges', icon: GraduationCap },
+        { id: 'tools', label: 'Dev Tools', icon: Wrench },
+      ],
+    },
+    {
+      title: 'Community',
+      items: [
+        { id: 'community', label: 'Team Finder', icon: Users },
+        { id: 'prep', label: 'Prep Guide', icon: Compass },
+        { id: 'showcase', label: 'Project Showcase', icon: Award },
+        { id: 'profile', label: 'My Profile', icon: User },
+        ...(role === 'ADMIN' ? [{ id: 'admin', label: 'Admin Console', icon: ShieldCheck }] : []),
+      ],
+    },
   ];
 
   return (
-    <aside className="w-64 shrink-0 hidden lg:flex flex-col justify-between bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800/80 p-4 sticky top-0 h-screen overflow-y-auto">
-      {/* Brand Lockup */}
-      <div className="space-y-6">
-        <div className="flex items-center gap-3 px-2 py-1">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
-            <Rocket className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Hackathon
-            </h1>
-            <p className="text-xs font-bold text-pink-500 dark:text-pink-400">Buddy</p>
-          </div>
+    <aside
+      className={`${
+        collapsed ? 'w-[78px]' : 'w-64'
+      } shrink-0 hidden lg:flex flex-col justify-between bg-white/90 dark:bg-[#080d22]/85 backdrop-blur-2xl border-r border-slate-200/80 dark:border-white/10 p-3.5 sticky top-0 h-screen overflow-y-auto transition-all duration-200 z-30`}
+    >
+      <div className="space-y-5">
+        {/* Brand Lockup + Collapse Control */}
+        <div className="flex items-center justify-between px-1.5 py-1">
+          <button
+            type="button"
+            onClick={() => setActiveTab('dashboard')}
+            className="flex items-center gap-3 text-left cursor-pointer min-w-0"
+            title="Go to Mission Control"
+          >
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/25 shrink-0">
+              <Rocket className="w-4 h-4" />
+            </div>
+            {!collapsed && (
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight truncate">
+                  HACKATHON
+                </div>
+                <div className="text-[11px] font-bold tracking-wider uppercase text-cyan-600 dark:text-cyan-400">
+                  Buddy AI
+                </div>
+              </div>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCollapsed((c) => !c)}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="w-4 h-4" />
+            ) : (
+              <PanelLeftClose className="w-4 h-4" />
+            )}
+          </button>
         </div>
 
-        {/* Navigation */}
-        <nav className="space-y-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-
-            return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  if (item.action) {
-                    item.action();
-                  } else {
-                    setActiveTab(item.id);
-                  }
-                }}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md shadow-pink-500/20'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`} />
-                  <span>{item.label}</span>
+        {/* Grouped Navigation */}
+        <nav className="space-y-5" aria-label="Primary workspace navigation">
+          {sections.map((section) => (
+            <div key={section.title} className="space-y-1">
+              {!collapsed && (
+                <div className="px-3 pb-1 text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  {section.title}
                 </div>
-                {isActive && <ChevronRight className="w-4 h-4 text-white" />}
-              </button>
-            );
-          })}
+              )}
+
+              {section.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    title={collapsed ? item.label : undefined}
+                    onClick={() => {
+                      if (item.action) {
+                        item.action();
+                      } else {
+                        setActiveTab(item.id);
+                      }
+                    }}
+                    className={`relative w-full flex items-center ${
+                      collapsed ? 'justify-center px-2' : 'justify-between px-3'
+                    } py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer group ${
+                      isActive
+                        ? 'text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/90 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="sidebarActivePill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 shadow-lg shadow-purple-500/25"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-3 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          isActive
+                            ? 'text-white'
+                            : 'text-slate-500 dark:text-slate-400 group-hover:text-cyan-500 dark:group-hover:text-cyan-400'
+                        }`}
+                      />
+                      {!collapsed && <span className="truncate whitespace-nowrap">{item.label}</span>}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
       </div>
 
       {/* Authenticated Student Card */}
-      <div className="mt-6 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-2.5">
-        <div className="flex items-center gap-2.5">
+      <div className="mt-5 bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 rounded-2xl p-3 space-y-2.5">
+        <button
+          type="button"
+          onClick={() => setActiveTab('profile')}
+          className={`w-full flex items-center ${collapsed ? 'justify-center' : 'gap-2.5'} text-left cursor-pointer`}
+          title={profile?.fullName || 'Student Profile'}
+        >
           {profile?.avatarUrl ? (
-            <img src={profile.avatarUrl} alt={profile.fullName} className="w-8 h-8 rounded-full object-cover" />
+            <img
+              src={profile.avatarUrl}
+              alt={profile.fullName}
+              className="w-8 h-8 rounded-lg object-cover shrink-0 border border-white/15"
+            />
           ) : (
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 via-purple-600 to-pink-500 text-white text-xs font-bold flex items-center justify-center shrink-0">
               {(profile?.fullName || 'HB').slice(0, 2).toUpperCase()}
             </div>
           )}
-          <div className="min-w-0">
-            <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-              {profile?.fullName || 'Student'}
+          {!collapsed && (
+            <div className="min-w-0">
+              <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                {profile?.fullName || 'Student'}
+              </div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                {profile?.college || 'Verified Account'}
+              </div>
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-              {profile?.college || 'Verified Account'}
-            </div>
-          </div>
-        </div>
+          )}
+        </button>
         <button
           type="button"
           onClick={() => void logout()}
-          className="w-full py-1.5 px-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 flex items-center justify-center gap-1.5 cursor-pointer"
+          title="Log Out"
+          className="w-full py-1.5 px-2.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-[11px] font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
         >
-          <LogOut className="w-3.5 h-3.5" />
-          <span>Log Out</span>
+          <LogOut className="w-3.5 h-3.5 shrink-0" />
+          {!collapsed && <span>Log Out</span>}
         </button>
       </div>
     </aside>

@@ -1,5 +1,15 @@
 import { useState, useEffect } from 'react';
-import { Search, X, BookOpen, Trophy, Wrench, Code2, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  Search,
+  BookOpen,
+  Trophy,
+  Wrench,
+  Sparkles,
+  Users,
+  Code2,
+  ArrowRight,
+} from 'lucide-react';
 import { LEARNING_PATHS } from '../data/learningPaths';
 import { HACKATHONS } from '../data/hackathons';
 import { DEV_TOOLS } from '../data/devTools';
@@ -10,137 +20,200 @@ interface SearchModalProps {
   onSelectResult: (tab: string, itemPathId?: string) => void;
 }
 
+const QUICK_WORKSPACES = [
+  { tab: 'playground', label: 'Project Workspace & Sandbox', tag: 'Workspace', icon: Code2 },
+  { tab: 'ai-features', label: 'AI Suite (Readiness, GitHub, Evaluator)', tag: 'AI Tools', icon: Sparkles },
+  { tab: 'community', label: 'Team Finder & Project Ideas', tag: 'Community', icon: Users },
+];
+
 export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProps) {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
+      } else if (e.key === 'Escape' && isOpen) {
+        onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  const q = query.trim().toLowerCase();
 
-  const matchedPaths = LEARNING_PATHS.filter(p =>
-    p.title.toLowerCase().includes(query.toLowerCase()) ||
-    p.shortDesc.toLowerCase().includes(query.toLowerCase())
+  const matchedPaths = LEARNING_PATHS.filter(
+    (p) => p.title.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q)
   );
 
-  const matchedHackathons = HACKATHONS.filter(h =>
-    h.title.toLowerCase().includes(query.toLowerCase()) ||
-    h.tags.some(t => t.toLowerCase().includes(query.toLowerCase()))
+  const matchedHackathons = HACKATHONS.filter(
+    (h) =>
+      h.title.toLowerCase().includes(q) ||
+      h.tags.some((t) => t.toLowerCase().includes(q))
   );
 
-  const matchedTools = DEV_TOOLS.filter(t =>
-    t.name.toLowerCase().includes(query.toLowerCase()) ||
-    t.description.toLowerCase().includes(query.toLowerCase())
+  const matchedTools = DEV_TOOLS.filter(
+    (t) =>
+      t.name.toLowerCase().includes(q) ||
+      t.description.toLowerCase().includes(q)
+  );
+
+  const matchedWorkspaces = QUICK_WORKSPACES.filter((w) =>
+    w.label.toLowerCase().includes(q)
   );
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-20 p-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl relative space-y-4 p-4">
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-          <div className="flex items-center gap-2 flex-1">
-            <Search className="w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              autoFocus
-              placeholder="Search learning paths, hackathons, tools..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 focus:outline-none placeholder:text-slate-400"
-            />
-          </div>
-          <button
-            onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-20 p-4"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -8 }}
+            transition={{ duration: 0.18 }}
+            onClick={(e) => e.stopPropagation()}
+            className="glass-panel-elevated rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl space-y-4 p-4"
           >
-            ESC
-          </button>
-        </div>
-
-        <div className="max-h-96 overflow-y-auto space-y-4 text-xs">
-          {/* Learning Paths */}
-          {matchedPaths.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-[11px] font-mono font-semibold text-slate-400 uppercase">Learning Paths</div>
-              <div className="space-y-1">
-                {matchedPaths.slice(0, 3).map((p) => (
-                  <div
-                    key={p.id}
-                    onClick={() => {
-                      onSelectResult('academy', p.id);
-                      onClose();
-                    }}
-                    className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-between text-slate-900 dark:text-white"
-                  >
-                    <div className="flex items-center gap-2">
-                      <BookOpen className="w-3.5 h-3.5 text-cyan-500" />
-                      <span className="font-bold">{p.title}</span>
-                    </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                ))}
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3 gap-3">
+              <div className="flex items-center gap-2.5 flex-1">
+                <Search className="w-4 h-4 text-cyan-500 shrink-0" />
+                <input
+                  type="text"
+                  autoFocus
+                  placeholder="Search roadmaps, hackathons, tools, workspaces..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 focus:outline-none placeholder:text-slate-400"
+                />
               </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white text-[11px] font-mono px-2 py-1 rounded-lg bg-slate-100 dark:bg-white/10 cursor-pointer"
+              >
+                ESC
+              </button>
             </div>
-          )}
 
-          {/* Hackathons */}
-          {matchedHackathons.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-[11px] font-mono font-semibold text-slate-400 uppercase">Hackathons</div>
-              <div className="space-y-1">
-                {matchedHackathons.slice(0, 3).map((h) => (
-                  <div
-                    key={h.id}
-                    onClick={() => {
-                      onSelectResult('radar');
-                      onClose();
-                    }}
-                    className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-between text-slate-900 dark:text-white"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Trophy className="w-3.5 h-3.5 text-amber-500" />
-                      <span className="font-bold">{h.title}</span>
-                    </div>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">{h.prizePool}</span>
+            <div className="max-h-96 overflow-y-auto space-y-4 text-xs pr-1">
+              {matchedWorkspaces.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                    Workspaces
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
+                  {matchedWorkspaces.map((w) => {
+                    const Icon = w.icon;
+                    return (
+                      <button
+                        key={w.tab}
+                        type="button"
+                        onClick={() => {
+                          onSelectResult(w.tab);
+                          onClose();
+                        }}
+                        className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Icon className="w-3.5 h-3.5 text-purple-400" />
+                          <span className="font-semibold">{w.label}</span>
+                        </div>
+                        <span className="text-[10px] font-mono text-cyan-500">{w.tag}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
-          {/* Tools */}
-          {matchedTools.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-[11px] font-mono font-semibold text-slate-400 uppercase">Developer Tools</div>
-              <div className="space-y-1">
-                {matchedTools.slice(0, 3).map((t) => (
-                  <div
-                    key={t.id}
-                    onClick={() => {
-                      onSelectResult('tools');
-                      onClose();
-                    }}
-                    className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-between text-slate-900 dark:text-white"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Wrench className="w-3.5 h-3.5 text-purple-500" />
-                      <span className="font-bold">{t.name}</span>
-                    </div>
-                    <span className="text-slate-500 text-[11px] font-mono">{t.category}</span>
+              {matchedPaths.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                    Learning Paths
                   </div>
-                ))}
-              </div>
+                  {matchedPaths.slice(0, 3).map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        onSelectResult('academy', p.id);
+                        onClose();
+                      }}
+                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <BookOpen className="w-3.5 h-3.5 text-cyan-500" />
+                        <span className="font-semibold">{p.title}</span>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {matchedHackathons.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                    Hackathons
+                  </div>
+                  {matchedHackathons.slice(0, 3).map((h) => (
+                    <button
+                      key={h.id}
+                      type="button"
+                      onClick={() => {
+                        onSelectResult('radar');
+                        onClose();
+                      }}
+                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                        <span className="font-semibold truncate">{h.title}</span>
+                      </div>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px] shrink-0">
+                        {h.prizePool}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {matchedTools.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                    Developer Tools
+                  </div>
+                  {matchedTools.slice(0, 3).map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        onSelectResult('tools');
+                        onClose();
+                      }}
+                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Wrench className="w-3.5 h-3.5 text-pink-400" />
+                        <span className="font-semibold">{t.name}</span>
+                      </div>
+                      <span className="text-slate-500 dark:text-slate-400 text-[11px] font-mono">
+                        {t.category}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

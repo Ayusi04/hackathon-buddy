@@ -19,6 +19,14 @@ import {
   Terminal,
   SplitSquareHorizontal,
   GitCompare,
+  Layers,
+  CheckCircle2,
+  Circle,
+  ChevronDown,
+  ChevronUp,
+  Plus,
+  Rocket,
+  Github,
 } from 'lucide-react';
 import {
   BugReport,
@@ -44,13 +52,40 @@ import {
 } from '../services/userDataService';
 import { authFetch } from '../utils/authFetch';
 
-export function PlaygroundView() {
+interface PlaygroundViewProps {
+  onNavigateTab?: (tab: string) => void;
+}
+
+interface ProjectMissionState {
+  stage: string;
+  techTags: string[];
+  tasks: Array<{ id: string; text: string; done: boolean }>;
+}
+
+const DEV_STAGE_OPTIONS = ['Setup', 'Core UI', 'Logic & APIs', 'Test & Debug', 'GitHub & Deploy'];
+const STACK_BADGE_OPTIONS = ['HTML/CSS/JS', 'React', 'TypeScript', 'Python', 'Node/Express', 'Gemini AI', 'Firebase'];
+
+const DEFAULT_PROJECT_TASKS = [
+  { id: 'pt-1', text: 'Define MVP flow & starter files', done: true },
+  { id: 'pt-2', text: 'Implement core interactive logic', done: false },
+  { id: 'pt-3', text: 'Run & verify zero runtime/console errors', done: false },
+  { id: 'pt-4', text: 'Generate README & check GitHub readiness', done: false },
+];
+
+export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
   const { firebaseUser } = useAuth();
   const uid = firebaseUser?.uid || '';
 
   const [projects, setProjects] = useState<SandboxProject[]>(() => [createProjectFromTemplate(STARTER_TEMPLATES[0])]);
   const [activeProjectId, setActiveProjectId] = useState<string>(() => projects[0]?.id || '');
   const [hydratedUid, setHydratedUid] = useState<string | null>(null);
+  const [plannerOpen, setPlannerOpen] = useState<boolean>(true);
+  const [newTaskText, setNewTaskText] = useState<string>('');
+  const [missionState, setMissionState] = useState<ProjectMissionState>({
+    stage: 'Core UI',
+    techTags: ['HTML/CSS/JS', 'Gemini AI'],
+    tasks: DEFAULT_PROJECT_TASKS,
+  });
 
   const activeProject = useMemo(
     () => projects.find((p) => p.id === activeProjectId) || projects[0],
@@ -146,6 +181,42 @@ export function PlaygroundView() {
     }, 500);
     return () => clearTimeout(timer);
   }, [uid, hydratedUid, activeProject]);
+
+  // Load/save per-project mission checklist & stack tags
+  useEffect(() => {
+    if (!uid || !activeProject?.id) return;
+    try {
+      const raw = localStorage.getItem(`hb_proj_mission_${uid}_${activeProject.id}`);
+      if (raw) {
+        const parsed = JSON.parse(raw) as ProjectMissionState;
+        if (parsed && Array.isArray(parsed.tasks)) {
+          setMissionState(parsed);
+          return;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    setMissionState({
+      stage: 'Core UI',
+      techTags: [activeProject.projectType === 'web' ? 'HTML/CSS/JS' : activeProject.projectType.toUpperCase()],
+      tasks: DEFAULT_PROJECT_TASKS,
+    });
+  }, [uid, activeProject?.id, activeProject?.projectType]);
+
+  const updateMissionState = (updater: (prev: ProjectMissionState) => ProjectMissionState) => {
+    setMissionState((prev) => {
+      const next = updater(prev);
+      if (uid && activeProject?.id) {
+        try {
+          localStorage.setItem(`hb_proj_mission_${uid}_${activeProject.id}`, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+      }
+      return next;
+    });
+  };
 
   // Drag-resize handlers
   useEffect(() => {
@@ -523,34 +594,48 @@ export function PlaygroundView() {
     activeProject.projectType === 'web' &&
     (activeFile.language === 'html' || activeFile.language === 'css' || activeProject.files.some((f) => f.language === 'html'));
 
+  const completedMissionTasks = missionState.tasks.filter((t) => t.done).length;
+  const missionTaskPct =
+    missionState.tasks.length > 0
+      ? Math.round((completedMissionTasks / missionState.tasks.length) * 100)
+      : 0;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pb-16">
       {/* Header Section */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="border-b border-slate-200 dark:border-white/10 pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-600 dark:text-cyan-300">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             <Code2 className="w-3.5 h-3.5" />
-            <span>Interactive Sandbox & Gemini AI Troubleshooter</span>
+            <span>Project Workspace &amp; Live Sandbox</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Code Sandbox & AI Bug Troubleshooter
+            Build, Debug &amp; Ship Your Hackathon MVP
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Write and run multi-file Web (HTML/CSS/JS), Python, JavaScript, TypeScript, C, and C++ in isolated sandboxes, then inspect and auto-fix bugs with AI.
+            Manage your project mission checklist, write multi-file Web, Python, JS, TS, C, or C++ code, preview live, and autofix bugs with Gemini AI.
           </p>
         </div>
 
-        {/* Starter Templates Quick Switcher */}
+        {/* Starter Templates & Planner Toggle */}
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <span className="text-xs text-slate-500 dark:text-slate-400">New from Template:</span>
+          <button
+            type="button"
+            onClick={() => setPlannerOpen((o) => !o)}
+            className="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          >
+            <Layers className="w-3.5 h-3.5 text-purple-400" />
+            <span>Mission Planner ({missionTaskPct}%)</span>
+            {plannerOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
           <select
             value=""
             onChange={(e) => {
               if (e.target.value) handleLoadTemplate(e.target.value);
             }}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-cyan-300 focus:outline-none cursor-pointer"
+            className="bg-white dark:bg-[#0d142d] border border-slate-200 dark:border-white/15 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-cyan-300 focus:outline-none cursor-pointer"
           >
-            <option value="">Choose starter template...</option>
+            <option value="">New from template...</option>
             {STARTER_TEMPLATES.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
@@ -559,6 +644,169 @@ export function PlaygroundView() {
           </select>
         </div>
       </div>
+
+      {/* Collapsible Project Mission Planner */}
+      {plannerOpen && (
+        <section className="glass-panel-elevated rounded-2xl p-4 sm:p-5 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+                Active Project Mission · {activeProject.files.length} file{activeProject.files.length === 1 ? '' : 's'}
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+                  {activeProject.name}
+                </h2>
+                <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                  {completedMissionTasks}/{missionState.tasks.length} tasks done ({missionTaskPct}%)
+                </span>
+              </div>
+            </div>
+
+            {/* Development Stage Selector */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {DEV_STAGE_OPTIONS.map((stage) => {
+                const isCurr = missionState.stage === stage;
+                return (
+                  <button
+                    key={stage}
+                    type="button"
+                    onClick={() => updateMissionState((prev) => ({ ...prev, stage }))}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      isCurr
+                        ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-sm'
+                        : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    {stage}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            {/* Task Checklist */}
+            <div className="lg:col-span-7 space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {missionState.tasks.map((task) => (
+                  <button
+                    key={task.id}
+                    type="button"
+                    onClick={() =>
+                      updateMissionState((prev) => ({
+                        ...prev,
+                        tasks: prev.tasks.map((t) =>
+                          t.id === task.id ? { ...t, done: !t.done } : t
+                        ),
+                      }))
+                    }
+                    className={`p-2.5 rounded-xl border text-left text-xs flex items-center gap-2 transition-colors cursor-pointer ${
+                      task.done
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-slate-600 dark:text-slate-300 line-through'
+                        : 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 text-slate-900 dark:text-white hover:border-cyan-400/40'
+                    }`}
+                  >
+                    {task.done ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    ) : (
+                      <Circle className="w-4 h-4 text-slate-400 shrink-0" />
+                    )}
+                    <span className="truncate">{task.text}</span>
+                  </button>
+                ))}
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!newTaskText.trim()) return;
+                  updateMissionState((prev) => ({
+                    ...prev,
+                    tasks: [
+                      ...prev.tasks,
+                      { id: `pt-${Date.now()}`, text: newTaskText.trim(), done: false },
+                    ],
+                  }));
+                  setNewTaskText('');
+                }}
+                className="flex items-center gap-2"
+              >
+                <input
+                  type="text"
+                  value={newTaskText}
+                  onChange={(e) => setNewTaskText(e.target.value)}
+                  placeholder="Add milestone task (e.g. Connect API endpoint)..."
+                  className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400"
+                />
+                <button
+                  type="submit"
+                  className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-slate-800 dark:hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Task</span>
+                </button>
+              </form>
+            </div>
+
+            {/* Tech Stack & Ship Actions */}
+            <div className="lg:col-span-5 space-y-3">
+              <div className="space-y-1.5">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Selected Tech Stack
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {STACK_BADGE_OPTIONS.map((tag) => {
+                    const active = missionState.techTags.includes(tag);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() =>
+                          updateMissionState((prev) => ({
+                            ...prev,
+                            techTags: active
+                              ? prev.techTags.filter((x) => x !== tag)
+                              : [...prev.techTags, tag],
+                          }))
+                        }
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-purple-500/15 border-purple-400/40 text-purple-700 dark:text-purple-200 font-semibold'
+                            : 'bg-slate-100 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {onNavigateTab && (
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => onNavigateTab('ai-features')}
+                    className="px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-700 dark:text-cyan-300 text-[11px] font-semibold hover:bg-cyan-500/20 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>GitHub &amp; Doc Generator</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigateTab('academy')}
+                    className="px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-400/30 text-purple-700 dark:text-purple-300 text-[11px] font-semibold hover:bg-purple-500/20 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  >
+                    <Rocket className="w-3.5 h-3.5" />
+                    <span>Deployment Guide</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Toast Notification */}
       {toast && (
@@ -569,7 +817,7 @@ export function PlaygroundView() {
       )}
 
       {/* Project Management Toolbar */}
-      <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div className="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {!renamingProject ? (
             <>

@@ -367,13 +367,13 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       )}
 
       {/* Main Header Lockup */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-panel-elevated rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs font-bold text-pink-600 dark:text-pink-300">
             <Radio className="w-3.5 h-3.5 text-pink-500 animate-pulse" />
-            <span>TECH RADAR 📡 — India's Tech Events & Opportunities Hub</span>
+            <span>TECH RADAR — India's Tech Events & Opportunities Hub</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight flex flex-wrap items-center gap-3">
             <span>Tech Radar Hub</span>
             <span className="text-xs font-mono bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-500/30 font-bold">
               Live Kolkata & India
@@ -387,7 +387,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setActiveTab('reminders')}
-            className="px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-pink-500 rounded-xl transition-all flex items-center gap-2 shadow-sm cursor-pointer"
+            className="px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white glass-panel hover:border-pink-500/50 rounded-xl transition-all flex items-center gap-2 cursor-pointer"
           >
             <Bell className="w-4 h-4 text-amber-500" />
             <span>Reminders ({reminders.length})</span>
@@ -406,21 +406,21 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       {/* Main Tab Navigation */}
       <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
         {[
-          { id: 'all', label: '📡 ALL TECH EVENTS', badge: events.length },
-          { id: 'near-me', label: '📍 HAPPENING NEAR ME (Kolkata)', badge: events.filter(h => h.isNearMe).length },
-          { id: 'india-spotlight', label: '🇮🇳 INDIA SPOTLIGHT', badge: events.filter(h => h.isIndiaSpotlight).length },
-          { id: 'calendar', label: '📅 MONTHLY EVENT CALENDAR' },
-          { id: 'reminders', label: '⏰ NEVER MISS A DEADLINE', badge: reminders.length },
-          { id: 'teams', label: '🤝 TEAM MATCHER BOARD', badge: teamPosts.length },
-          { id: 'pitch-generator', label: '✨ AI PITCH GENERATOR' },
+          { id: 'all', label: 'ALL TECH EVENTS', badge: events.length },
+          { id: 'near-me', label: 'HAPPENING NEAR ME (Kolkata)', badge: events.filter(h => h.isNearMe).length },
+          { id: 'india-spotlight', label: 'INDIA SPOTLIGHT', badge: events.filter(h => h.isIndiaSpotlight).length },
+          { id: 'calendar', label: 'MONTHLY EVENT CALENDAR' },
+          { id: 'reminders', label: 'NEVER MISS A DEADLINE', badge: reminders.length },
+          { id: 'teams', label: 'TEAM MATCHER BOARD', badge: teamPosts.length },
+          { id: 'pitch-generator', label: 'AI PITCH GENERATOR' },
         ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
               activeTab === tab.id
-                ? 'bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white shadow-md shadow-purple-500/20'
-                : 'bg-slate-100 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
+                ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-md shadow-purple-500/20'
+                : 'glass-panel text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <span>{tab.label}</span>
@@ -442,10 +442,10 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-2 shrink-0">Filter Event Type:</span>
             {[
               { label: 'All Categories', value: 'All' },
-              { label: '🏆 Hackathons & Competitions', value: 'Hackathons & Competitions' },
-              { label: '🛠️ Technology Workshops', value: 'Technology Workshops' },
-              { label: '🏛️ Conferences & Tech Summits', value: 'Conferences & Tech Summits' },
-              { label: '🎉 College Fest Tech Events', value: 'College Fest Tech Events' },
+              { label: 'Hackathons & Competitions', value: 'Hackathons & Competitions' },
+              { label: 'Technology Workshops', value: 'Technology Workshops' },
+              { label: 'Conferences & Tech Summits', value: 'Conferences & Tech Summits' },
+              { label: 'College Fest Tech Events', value: 'College Fest Tech Events' },
             ].map((cat) => (
               <button
                 key={cat.value}
@@ -453,7 +453,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                   selectedCategoryFilter === cat.value
                     ? 'bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border-cyan-500/40 shadow-sm'
-                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    : 'glass-panel text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -462,7 +462,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
           </div>
 
           {/* Search & Location Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel p-4 rounded-2xl">
             <div className="relative flex-1 max-w-lg">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input

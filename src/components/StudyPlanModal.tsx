@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Sparkles,
   X,
@@ -134,7 +135,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
     };
   }, [roadmaps]);
 
-  if (!isOpen) return null;
+  const activeCategoryObj =
+    ROADMAP_CATEGORIES.find((c) => c.id === category) || ROADMAP_CATEGORIES[0];
 
   const validateForm = (): string | null => {
     if (!subject.trim() || subject.trim().length < 2) {
@@ -329,31 +331,42 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
     }
   };
 
-  const activeCategoryObj =
-    ROADMAP_CATEGORIES.find((c) => c.id === category) || ROADMAP_CATEGORIES[0];
-
   const activeStats = activeRoadmap ? computeRoadmapStats(activeRoadmap) : null;
   const activeWeekObj = activeRoadmap
     ? activeRoadmap.weeks.find((w) => w.weekNumber === selectedWeek) || activeRoadmap.weeks[0]
     : null;
-  const activeWeekTasks = activeRoadmap && activeWeekObj
-    ? activeRoadmap.dailyTasks.filter((t) => t.weekNumber === activeWeekObj.weekNumber)
-    : [];
+  const activeWeekTasks =
+    activeRoadmap && activeWeekObj
+      ? activeRoadmap.dailyTasks.filter((t) => t.weekNumber === activeWeekObj.weekNumber)
+      : [];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-        {/* Top Modal Header */}
-        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="inline-flex items-center gap-1.5 text-[11px] text-purple-600 dark:text-purple-400 font-mono">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>AI Study Roadmap Maker & Tracker</span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-              Personalized Learning Roadmaps
-            </h2>
-          </div>
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 10 }}
+            transition={{ duration: 0.2 }}
+            className="glass-panel-elevated rounded-3xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl"
+          >
+            {/* Top Modal Header */}
+            <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0a1026]/85 flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <div className="inline-flex items-center gap-1.5 text-[11px] text-cyan-600 dark:text-cyan-400 font-mono">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>AI Study Roadmap Maker & Tracker</span>
+                </div>
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                  Personalized Learning Roadmaps
+                </h2>
+              </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -1045,7 +1058,9 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

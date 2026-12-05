@@ -71,7 +71,7 @@ const SAMPLE_IDEAS: TeamProjectIdea[] = [
 ];
 
 interface TeamFinderCommunityViewProps {
-  onOpenAiBuddyWithContext: (ctx: string) => void;
+  onOpenAiBuddyWithContext?: (ctx: string) => void;
 }
 
 export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinderCommunityViewProps) {
@@ -79,12 +79,20 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
   const [activeTab, setActiveTab] = useState<'teammates' | 'ideas' | 'mentors'>('teammates');
   const [searchQuery, setSearchQuery] = useState('');
   const [connectedMap, setConnectedMap] = useState<Record<string, boolean>>({});
+  const [joinedIdeas, setJoinedIdeas] = useState<Record<string, boolean>>({});
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [newIdeaTitle, setNewIdeaTitle] = useState('');
   const [newIdeaDesc, setNewIdeaDesc] = useState('');
   const [ideas, setIdeas] = useState<TeamProjectIdea[]>(SAMPLE_IDEAS);
 
-  const handleConnect = (id: string) => {
-    setConnectedMap((prev) => ({ ...prev, [id]: !prev[id] }));
+  const handleConnect = (id: string, name: string) => {
+    setConnectedMap((prev) => {
+      const nextState = !prev[id];
+      setStatusMessage(
+        nextState ? `Saved connection note for ${name} (sample directory profile).` : null
+      );
+      return { ...prev, [id]: nextState };
+    });
   };
 
   const handlePostIdea = (e: React.FormEvent) => {
@@ -101,23 +109,39 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
     setIdeas([item, ...ideas]);
     setNewIdeaTitle('');
     setNewIdeaDesc('');
+    setStatusMessage('Published your project idea to this session board.');
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-8 border border-purple-500/20 shadow-2xl">
-        <div className="relative z-10 max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs text-pink-300 font-semibold">
+      <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div className="relative z-10 max-w-2xl space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             <Users className="w-3.5 h-3.5" />
-            <span>Hackathon Buddy Community Hub</span>
+            <span>Community &amp; Team Finder · Sample Directory</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Find Teammates &amp; Collaborate</h1>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Connect with skilled student developers across colleges, form dream teams for upcoming hackathons, share project ideas, and get guidance from mentors.
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Find Teammates &amp; Collaborate
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Explore sample student developer roles, share your hackathon project idea, or ask AI Buddy for team collaboration advice.
           </p>
         </div>
       </div>
+
+      {statusMessage && (
+        <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-xs text-cyan-800 dark:text-cyan-200 flex items-center justify-between gap-3">
+          <span>{statusMessage}</span>
+          <button
+            type="button"
+            onClick={() => setStatusMessage(null)}
+            className="font-semibold hover:underline cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Navigation tabs & search */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -213,23 +237,25 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
 
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
                   <button
-                    onClick={() => handleConnect(t.id)}
+                    onClick={() => handleConnect(t.id, t.name)}
                     className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       isConnected
                         ? 'bg-emerald-500 text-white shadow-md'
-                        : 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md hover:opacity-90'
+                        : 'bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-md hover:opacity-90'
                     }`}
                   >
                     <UserPlus className="w-3.5 h-3.5" />
                     <span>{isConnected ? 'Connected ✓' : 'Connect'}</span>
                   </button>
-                  <button
-                    onClick={() => onOpenAiBuddyWithContext(`How can I collaborate effectively with ${t.name} who specializes in ${t.role}?`)}
-                    className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer"
-                    title="Ask AI about collaboration"
-                  >
-                    <MessageSquare className="w-4 h-4" />
-                  </button>
+                  {onOpenAiBuddyWithContext && (
+                    <button
+                      onClick={() => onOpenAiBuddyWithContext(`How can I collaborate effectively with ${t.name} who specializes in ${t.role}?`)}
+                      className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer"
+                      title="Ask AI about collaboration"
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             );
@@ -320,18 +346,29 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  {onOpenAiBuddyWithContext ? (
+                    <button
+                      onClick={() => onOpenAiBuddyWithContext(`Review this hackathon project idea and suggest enhancements: ${idea.title} - ${idea.description}`)}
+                      className="text-xs font-semibold text-purple-600 dark:text-cyan-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Evaluate with AI Buddy</span>
+                    </button>
+                  ) : (
+                    <span className="text-[11px] font-mono text-slate-400">Sample Idea</span>
+                  )}
                   <button
-                    onClick={() => onOpenAiBuddyWithContext(`Review this hackathon project idea and suggest enhancements: ${idea.title} - ${idea.description}`)}
-                    className="text-xs font-semibold text-pink-600 dark:text-cyan-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+                    onClick={() => {
+                      setJoinedIdeas((prev) => ({ ...prev, [idea.id]: true }));
+                      setStatusMessage(`Marked interest in joining "${idea.title}" (${idea.author}).`);
+                    }}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold hover:opacity-90 cursor-pointer ${
+                      joinedIdeas[idea.id]
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-900 dark:bg-slate-800 text-white'
+                    }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Evaluate with AI Buddy</span>
-                  </button>
-                  <button
-                    onClick={() => alert(`Connection request sent to ${idea.author}!`)}
-                    className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold hover:opacity-90 cursor-pointer"
-                  >
-                    Join Team
+                    {joinedIdeas[idea.id] ? 'Interested ✓' : 'Join Team'}
                   </button>
                 </div>
               </div>
@@ -343,48 +380,52 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
       {/* Tab 3: Mentors */}
       {activeTab === 'mentors' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="glass-panel rounded-3xl p-6 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg">
                 DR
               </div>
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">Dr. Rajesh Mukherjee</h3>
-                <p className="text-xs text-cyan-500 font-semibold">Professor &amp; AI Research Lead, Jadavpur Univ.</p>
+                <p className="text-xs text-cyan-500 font-semibold">Sample Mentor · AI Research Lead</p>
               </div>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Specializes in Machine Learning, Computer Vision, and mentoring winning hackathon teams for Google Solutions Challenge and Smart India Hackathon.
             </p>
-            <button
-              onClick={() => onOpenAiBuddyWithContext('Ask Dr. Rajesh Mukherjee mentor advice on AI system architecture for hackathons.')}
-              className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-cyan-500" />
-              <span>Request Mentorship Guidance</span>
-            </button>
+            {onOpenAiBuddyWithContext && (
+              <button
+                onClick={() => onOpenAiBuddyWithContext('Give me senior mentor advice on AI system architecture for hackathons.')}
+                className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-cyan-500" />
+                <span>Simulate Mentor Q&amp;A with AI Buddy</span>
+              </button>
+            )}
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="glass-panel rounded-3xl p-6 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
                 PS
               </div>
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">Priya Sengupta</h3>
-                <p className="text-xs text-pink-500 font-semibold">Senior Cloud Architect &amp; Ex-Google Developer Expert</p>
+                <p className="text-xs text-purple-400 font-semibold">Sample Mentor · Cloud Architecture</p>
               </div>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Expert in scalable cloud deployments, system architecture, rapid MVP development, and pitching to venture judges.
             </p>
-            <button
-              onClick={() => onOpenAiBuddyWithContext('Ask Priya Sengupta how to scale backend architecture and pitch to judges.')}
-              className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-pink-500" />
-              <span>Request Mentorship Guidance</span>
-            </button>
+            {onOpenAiBuddyWithContext && (
+              <button
+                onClick={() => onOpenAiBuddyWithContext('How should a student team scale backend architecture and pitch clearly to judges?')}
+                className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-purple-400" />
+                <span>Simulate Mentor Q&amp;A with AI Buddy</span>
+              </button>
+            )}
           </div>
         </div>
       )}

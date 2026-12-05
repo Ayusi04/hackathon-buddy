@@ -76,7 +76,7 @@ export function AdminDashboardView() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-2">
+      <div className="glass-panel-elevated rounded-3xl p-6 space-y-2">
         <div className="flex items-center gap-2 text-xs font-bold text-purple-500">
           <ShieldCheck className="w-4 h-4" />
           <span>Server-Verified Administrator Console</span>
@@ -91,7 +91,7 @@ export function AdminDashboardView() {
 
       <form
         onSubmit={handlePublish}
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4"
+        className="glass-panel rounded-3xl p-6 space-y-4"
       >
         {error && (
           <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-500">{error}</div>

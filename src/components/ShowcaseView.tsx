@@ -89,7 +89,7 @@ export function ShowcaseView() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-panel-elevated rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-600 dark:text-cyan-300">
             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
@@ -105,7 +105,7 @@ export function ShowcaseView() {
 
         <button
           onClick={() => setShowSubmitModal(true)}
-          className="px-4 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:opacity-90 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shrink-0"
+          className="px-4 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:opacity-90 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Showcase Your Project</span>
@@ -119,7 +119,7 @@ export function ShowcaseView() {
           return (
             <div
               key={project.id}
-              className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-6 transition-all flex flex-col justify-between space-y-4 shadow-sm"
+              className="glass-panel hover:border-purple-500/40 rounded-2xl p-6 transition-all flex flex-col justify-between space-y-4 hover:-translate-y-0.5"
             >
               <div className="space-y-3">
                 {project.hackathonWinner && (

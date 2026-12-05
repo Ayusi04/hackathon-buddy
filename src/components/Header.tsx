@@ -1,5 +1,19 @@
 import { useState } from 'react';
-import { Bot, Sparkles, Menu, X, Search, Bell, Sun, Moon, Rocket, User, LogOut, ShieldCheck } from 'lucide-react';
+import {
+  Bot,
+  Sparkles,
+  Menu,
+  X,
+  Search,
+  Bell,
+  Sun,
+  Moon,
+  Rocket,
+  User,
+  LogOut,
+  ShieldCheck,
+  Home,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface HeaderProps {
@@ -8,6 +22,9 @@ interface HeaderProps {
   onOpenAiBuddy: () => void;
   onOpenStudyPlan: () => void;
   onOpenSearch: () => void;
+  onOpenNotifications: () => void;
+  onOpenWelcome?: () => void;
+  unreadNotificationsCount: number;
   isDark: boolean;
   onToggleTheme: () => void;
 }
@@ -18,148 +35,167 @@ export function Header({
   onOpenAiBuddy,
   onOpenStudyPlan,
   onOpenSearch,
+  onOpenNotifications,
+  onOpenWelcome,
+  unreadNotificationsCount,
   isDark,
-  onToggleTheme
+  onToggleTheme,
 }: HeaderProps) {
   const { profile, firebaseUser, role, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
-  const navLinks = [
+  const primaryQuickLinks = [
     { id: 'dashboard', label: 'Overview' },
-    { id: 'academy', label: 'Academy' },
-    { id: 'radar', label: 'Tech Radar' },
-    { id: 'calendar', label: 'Calendar 📅' },
-    { id: 'wb-radar', label: 'WB Colleges 🎓' },
-    { id: 'tools', label: 'Tools' },
-    { id: 'playground', label: 'Sandbox' },
-    { id: 'showcase', label: 'Showcase' },
+    { id: 'academy', label: 'Roadmap' },
+    { id: 'playground', label: 'Workspace' },
+    { id: 'ai-features', label: 'AI Suite' },
+    { id: 'radar', label: 'Hackathons' },
+  ];
+
+  const allMobileLinks = [
+    { id: 'dashboard', label: 'Mission Control' },
+    { id: 'academy', label: 'Learning Roadmap' },
+    { id: 'playground', label: 'Project Workspace' },
+    { id: 'ai-features', label: 'AI Suite' },
+    { id: 'radar', label: 'Hackathon Radar' },
+    { id: 'calendar', label: 'Event Calendar' },
+    { id: 'wb-radar', label: 'WB Colleges' },
+    { id: 'tools', label: 'Dev Tools' },
+    { id: 'community', label: 'Team Finder' },
+    { id: 'prep', label: 'Prep Guide' },
+    { id: 'showcase', label: 'Project Showcase' },
+    { id: 'profile', label: 'My Profile' },
   ];
 
   const handleNav = (id: string) => {
     setActiveTab(id);
     setMobileMenuOpen(false);
+    setAccountMenuOpen(false);
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800/80 transition-colors">
+    <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#080d22]/80 backdrop-blur-2xl border-b border-slate-200/80 dark:border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-2 sm:gap-6">
-          
-          {/* Zone 1: Brand Wordmark (Mobile & Desktop) */}
+        <div className="flex items-center justify-between h-16 gap-3 sm:gap-5">
+          {/* Brand Wordmark (shown prominently on mobile/tablet; compact shortcut on desktop) */}
           <button
+            type="button"
             onClick={() => handleNav('dashboard')}
-            className="flex items-center gap-2 text-sm sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
+            className="flex lg:hidden items-center gap-2 text-sm font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
               <Rocket className="w-4 h-4" />
             </div>
-            <span className="font-extrabold bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 bg-clip-text text-transparent">
-              HACKATHON BUDDY
+            <span className="font-extrabold">
+              HACKATHON <span className="text-cyan-500 dark:text-cyan-400">BUDDY</span>
             </span>
           </button>
 
-          {/* Center Search Bar Trigger (Matching design screenshot) */}
+          {/* Search Bar Trigger */}
           <button
+            type="button"
             onClick={onOpenSearch}
-            className="hidden md:flex items-center gap-3 px-4 py-1.5 bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 rounded-full text-xs text-slate-500 dark:text-slate-400 transition-all w-64 justify-between cursor-pointer"
+            className="hidden md:flex items-center gap-3 px-3.5 py-2 bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 hover:border-cyan-400/50 rounded-xl text-xs text-slate-500 dark:text-slate-400 transition-all w-56 lg:w-64 justify-between cursor-pointer shrink-0"
           >
-            <span className="flex items-center gap-2">
-              <Search className="w-3.5 h-3.5 text-slate-400" />
-              <span>Search anything...</span>
+            <span className="flex items-center gap-2 truncate">
+              <Search className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
+              <span className="truncate">Search paths, tools, events...</span>
             </span>
-            <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+            <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-white/10 rounded border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 shrink-0">
               ⌘K
             </kbd>
           </button>
 
-          {/* Zone 2: Desktop Links */}
-          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-            {navLinks.map((link) => {
+          {/* Compact Desktop Quick Links */}
+          <nav className="hidden xl:flex items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+            {primaryQuickLinks.map((link) => {
               const isActive = activeTab === link.id;
               return (
                 <button
                   key={link.id}
+                  type="button"
                   onClick={() => handleNav(link.id)}
-                  className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer relative py-1 ${
+                  className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer relative py-1.5 ${
                     isActive
-                      ? 'text-pink-600 dark:text-cyan-400 font-semibold'
-                      : 'hover:text-slate-900 dark:hover:text-slate-200'
+                      ? 'text-purple-600 dark:text-cyan-300'
+                      : 'hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 rounded-full" />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Zone 3: Actions (Theme Toggle, Notifications, AI Mentor) */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Theme Switcher Button */}
+          {/* Actions Cluster */}
+          <div className="flex items-center gap-2 shrink-0 ml-auto lg:ml-0">
             <button
+              type="button"
+              onClick={onOpenSearch}
+              className="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="Search"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
               onClick={onToggleTheme}
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.06] border border-slate-200/70 dark:border-white/10 hover:border-cyan-400/40 transition-colors cursor-pointer"
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label="Toggle theme"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
-            </button>
-
-            {/* Notification bell badge */}
-            <div className="relative">
-              <button
-                onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer relative"
-                aria-label="Notifications"
-              >
-                <Bell className="w-4 h-4" />
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-pink-500 ring-2 ring-white dark:ring-slate-950" />
-              </button>
-
-              {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-3 z-50 text-xs space-y-2">
-                  <div className="font-bold text-slate-900 dark:text-white flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
-                    <span>Hackathon Notifications</span>
-                    <span className="text-[10px] text-pink-500 font-mono">3 New</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300">
-                      🚨 <strong className="text-slate-900 dark:text-white">Google Solutions Challenge 2025</strong> registration is live!
-                    </div>
-                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300">
-                      🤝 Team <strong className="text-slate-900 dark:text-white">NeuralCrafters</strong> invited AI engineers.
-                    </div>
-                  </div>
-                </div>
+              {isDark ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-indigo-600" />
               )}
-            </div>
+            </button>
 
+            {/* Notifications Modal Trigger */}
             <button
-              onClick={onOpenStudyPlan}
-              className="hidden sm:flex px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700/80 rounded-xl hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-white transition-all whitespace-nowrap shrink-0 items-center gap-1.5 cursor-pointer"
+              type="button"
+              onClick={onOpenNotifications}
+              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.06] border border-slate-200/70 dark:border-white/10 hover:border-cyan-400/40 transition-colors cursor-pointer relative"
+              aria-label="Notifications"
+              title="Notifications"
             >
-              <Sparkles className="w-3.5 h-3.5 text-purple-500" />
-              <span>Study Roadmap</span>
+              <Bell className="w-4 h-4" />
+              {unreadNotificationsCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#080d22]">
+                  {unreadNotificationsCount}
+                </span>
+              )}
             </button>
 
             <button
+              type="button"
+              onClick={onOpenStudyPlan}
+              className="hidden sm:flex px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 hover:border-purple-400/40 rounded-xl transition-all whitespace-nowrap shrink-0 items-center gap-1.5 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-purple-500 dark:text-purple-400" />
+              <span>Study Plan</span>
+            </button>
+
+            <button
+              type="button"
               onClick={onOpenAiBuddy}
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:opacity-90 rounded-xl shadow-md shadow-purple-500/20 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 hover:opacity-95 rounded-xl shadow-md shadow-purple-500/25 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
             >
               <Bot className="w-4 h-4" />
-              <span className="hidden sm:inline">AI Mentor</span>
+              <span className="hidden sm:inline">AI Buddy</span>
             </button>
 
-            {/* Student Account Menu */}
+            {/* Student Account Dropdown */}
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setAccountMenuOpen(!accountMenuOpen)}
-                className="flex items-center gap-2 p-1 pr-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-colors cursor-pointer"
+                onClick={() => setAccountMenuOpen((o) => !o)}
+                className="flex items-center gap-2 p-1 pr-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 hover:border-cyan-400/40 transition-colors cursor-pointer"
                 aria-label="Account menu"
               >
                 {profile?.avatarUrl ? (
@@ -169,7 +205,7 @@ export function Header({
                     className="w-7 h-7 rounded-lg object-cover"
                   />
                 ) : (
-                  <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-pink-500 to-purple-600 text-white text-[11px] font-bold flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-purple-600 text-white text-[11px] font-bold flex items-center justify-center">
                     {(profile?.fullName || firebaseUser?.displayName || 'HB').slice(0, 2).toUpperCase()}
                   </div>
                 )}
@@ -179,32 +215,41 @@ export function Header({
               </button>
 
               {accountMenuOpen && (
-                <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-2 z-50 text-xs space-y-1">
-                  <div className="px-3 py-2 border-b border-slate-200 dark:border-slate-800">
+                <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-[#0d142d] border border-slate-200 dark:border-white/15 rounded-2xl shadow-2xl p-2 z-50 text-xs space-y-1 backdrop-blur-2xl">
+                  <div className="px-3 py-2 border-b border-slate-200 dark:border-white/10">
                     <div className="font-bold text-slate-900 dark:text-white truncate">
                       {profile?.fullName || firebaseUser?.displayName}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">{firebaseUser?.email}</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      {firebaseUser?.email}
+                    </div>
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      setAccountMenuOpen(false);
-                      handleNav('profile');
-                    }}
-                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 text-slate-700 dark:text-slate-200 cursor-pointer"
+                    onClick={() => handleNav('profile')}
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] flex items-center gap-2 text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     <User className="w-3.5 h-3.5 text-purple-500" />
-                    <span>Student Profile & Settings</span>
+                    <span>Student Profile &amp; Settings</span>
                   </button>
-                  {role === 'ADMIN' && (
+                  {onOpenWelcome && (
                     <button
                       type="button"
                       onClick={() => {
                         setAccountMenuOpen(false);
-                        handleNav('admin');
+                        onOpenWelcome();
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 text-slate-700 dark:text-slate-200 cursor-pointer"
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] flex items-center gap-2 text-slate-700 dark:text-slate-200 cursor-pointer"
+                    >
+                      <Home className="w-3.5 h-3.5 text-cyan-500" />
+                      <span>Hero Showcase Page</span>
+                    </button>
+                  )}
+                  {role === 'ADMIN' && (
+                    <button
+                      type="button"
+                      onClick={() => handleNav('admin')}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] flex items-center gap-2 text-slate-700 dark:text-slate-200 cursor-pointer"
                     >
                       <ShieldCheck className="w-3.5 h-3.5 text-cyan-500" />
                       <span>Admin Console</span>
@@ -225,63 +270,47 @@ export function Header({
               )}
             </div>
 
-            {/* Mobile menu trigger */}
+            {/* Mobile Menu Trigger */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg"
-              aria-label="Toggle menu"
+              type="button"
+              onClick={() => setMobileMenuOpen((o) => !o)}
+              className="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl bg-slate-100 dark:bg-white/[0.06] cursor-pointer"
+              aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 space-y-3">
-          <div className="grid grid-cols-1 gap-1">
-            {navLinks.map((link) => (
+        <div className="lg:hidden bg-white/95 dark:bg-[#080d22]/95 backdrop-blur-2xl border-b border-slate-200 dark:border-white/10 px-4 pt-3 pb-5 space-y-2">
+          <div className="grid grid-cols-2 gap-1.5">
+            {allMobileLinks.map((link) => (
               <button
                 key={link.id}
+                type="button"
                 onClick={() => handleNav(link.id)}
-                className={`text-left px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                className={`text-left px-3 py-2 text-xs font-semibold rounded-xl transition-colors cursor-pointer ${
                   activeTab === link.id
-                    ? 'bg-pink-500/10 text-pink-600 dark:text-cyan-400 font-semibold'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-gradient-to-r from-purple-600 to-cyan-500 text-white'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]'
                 }`}
               >
                 {link.label}
               </button>
             ))}
-            <button
-              onClick={() => handleNav('profile')}
-              className={`text-left px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                activeTab === 'profile'
-                  ? 'bg-pink-500/10 text-pink-600 dark:text-cyan-400 font-semibold'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              My Profile
-            </button>
-            {role === 'ADMIN' && (
-              <button
-                onClick={() => handleNav('admin')}
-                className="text-left px-3 py-2 text-sm font-medium rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                Admin Console
-              </button>
-            )}
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                void logout();
-              }}
-              className="text-left px-3 py-2 text-sm font-semibold rounded-lg text-red-600 dark:text-red-400 hover:bg-red-500/10"
-            >
-              Log Out
-            </button>
           </div>
+          {role === 'ADMIN' && (
+            <button
+              type="button"
+              onClick={() => handleNav('admin')}
+              className="w-full text-left px-3 py-2 text-xs font-semibold rounded-xl text-cyan-600 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
+            >
+              Admin Console
+            </button>
+          )}
         </div>
       )}
     </header>

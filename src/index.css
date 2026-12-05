@@ -8,27 +8,105 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: var(--font-sans);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    background-color: #f5f7ff;
+    color: #0f172a;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #060919;
+    color: #f1f5f9;
   }
 }
 
-/* Custom glow and subtle animations */
+/* Cosmic Glassmorphism & Surface Tokens */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 12px 36px -14px rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass-panel {
+  background: rgba(13, 20, 45, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 50px -18px rgba(2, 6, 23, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.12);
+}
+
+.dark .glass-panel-elevated {
+  background: rgba(15, 23, 52, 0.85);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  box-shadow: 0 24px 60px -16px rgba(2, 6, 23, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Subtle Grid Overlay */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Ambient Glows */
 .glow-blue {
-  box-shadow: 0 0 25px -5px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 0 28px -6px rgba(59, 130, 246, 0.42);
 }
 
 .glow-purple {
-  box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.45);
 }
 
 .glow-cyan {
-  box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.35);
+  box-shadow: 0 0 28px -6px rgba(34, 211, 238, 0.42);
 }
 
 .glow-pink {
-  box-shadow: 0 0 25px -5px rgba(236, 72, 153, 0.35);
+  box-shadow: 0 0 28px -6px rgba(236, 72, 153, 0.42);
+}
+
+/* Animated Gradient Typography */
+@keyframes gradientTextFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gradient-animated {
+  background: linear-gradient(120deg, #38bdf8, #a855f7, #ec4899, #22d3ee, #818cf8);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientTextFlow 7s ease-in-out infinite;
 }
 
 @keyframes welcomeLogoEntrance {
@@ -74,22 +152,40 @@
 @keyframes welcomeGradientDrift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.72;
+    opacity: 0.68;
   }
   50% {
     transform: translate3d(18px, -16px, 0) scale(1.06);
-    opacity: 0.92;
+    opacity: 0.9;
   }
 }
 
 @keyframes welcomeParticleTwinkle {
   0%, 100% {
-    opacity: 0.2;
+    opacity: 0.18;
     transform: scale(0.85);
   }
   50% {
     opacity: 0.85;
-    transform: scale(1.2);
+    transform: scale(1.25);
+  }
+}
+
+@keyframes orbSlowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -129,7 +225,15 @@
   animation: welcomeParticleTwinkle 4.2s ease-in-out infinite;
 }
 
+.animate-orb-spin {
+  animation: orbSlowSpin 10s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-gradient-animated,
   .animate-welcome-logo,
   .animate-welcome-fade-1,
   .animate-welcome-fade-2,
@@ -138,7 +242,8 @@
   .animate-welcome-float,
   .animate-welcome-float-slow,
   .animate-welcome-drift,
-  .animate-welcome-particle {
+  .animate-welcome-particle,
+  .animate-orb-spin {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -151,14 +256,14 @@
   height: 8px;
 }
 .dark ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #060919;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #273257;
   border-radius: 4px;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #3b4b80;
 }
 
 html:not(.dark) ::-webkit-scrollbar-track {

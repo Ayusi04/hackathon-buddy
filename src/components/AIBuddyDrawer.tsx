@@ -1,9 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
-  Bot,
   Send,
   X,
-  Sparkles,
   User,
   Plus,
   History,
@@ -14,8 +13,11 @@ import {
   AlertTriangle,
   RefreshCw,
   FileCode2,
+  Sparkles,
+  ArrowUpRight,
 } from 'lucide-react';
 import { MarkdownMessage } from './ai-buddy/MarkdownMessage';
+import { GlowingOrb } from './ui/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
   deleteUserConversationDoc,
@@ -61,19 +63,16 @@ interface Conversation {
   updatedAt: number;
 }
 
-const CONVERSATIONS_STORAGE_KEY = 'hb_ai_buddy_conversations_v1';
-const ACTIVE_CONV_STORAGE_KEY = 'hb_ai_buddy_active_conv_v1';
-
 const MODE_OPTIONS: Array<{ id: MentorMode; label: string; subtitle: string; prompts: string[] }> = [
   {
     id: 'mentor',
     label: 'Mentor',
-    subtitle: 'Hackathon prep, rules, teams & strategy',
+    subtitle: 'Hackathon prep, judging strategy & MVP focus',
     prompts: [
       'What is a hackathon and how should beginners prepare?',
-      'How can I prepare a winning project presentation?',
+      'How do I deliver a 2-minute winning hackathon pitch?',
       'Suggest 5 innovative AI-based hackathon projects',
-      'What upcoming West Bengal hackathons are open right now?',
+      'What makes a beginner MVP stand out to judges?',
     ],
   },
   {
@@ -82,7 +81,7 @@ const MODE_OPTIONS: Array<{ id: MentorMode; label: string; subtitle: string; pro
     subtitle: 'Debugging, HTML/CSS/JS, Python, C & C++',
     prompts: [
       'Help me build a website using HTML, CSS and JavaScript',
-      'Explain how API integration works with an example',
+      'Explain how REST API integration works with an example',
       'Debug this C program: #include<stdio.h> int main(){ int a=5 printf("%d",a); }',
       'Give me a step-by-step guide to building an AI chatbot',
     ],
@@ -90,11 +89,11 @@ const MODE_OPTIONS: Array<{ id: MentorMode; label: string; subtitle: string; pro
   {
     id: 'project',
     label: 'Project Ideas',
-    subtitle: 'Tech stacks, architecture & MVP workflow',
+    subtitle: 'Tech stacks, architecture & build timelines',
     prompts: [
-      'Suggest a technology stack for a college management application',
-      'Design an MVP architecture for a smart campus attendance app',
-      'Help me break down a 36-hour hackathon build timeline',
+      'Suggest a beginner-friendly tech stack for a campus app',
+      'Design an MVP architecture for a smart study companion',
+      'Break down a 36-hour hackathon build schedule',
       'How do I write an impressive hackathon README.md?',
     ],
   },
@@ -103,7 +102,7 @@ const MODE_OPTIONS: Array<{ id: MentorMode; label: string; subtitle: string; pro
     label: 'Learn',
     subtitle: 'Simple, beginner-friendly explanations',
     prompts: [
-      'Explain machine learning in simple language',
+      'Explain machine learning in simple everyday language',
       'Explain REST APIs, JSON, and HTTP status codes simply',
       'How do SQL and NoSQL databases differ?',
       'Explain React state vs props with a tiny example',
@@ -115,7 +114,7 @@ function createWelcomeMessage(): ChatMessage {
   return {
     id: 'welcome-' + Date.now(),
     role: 'assistant',
-    text: 'Hey! I am **AI Buddy**, your Hackathon Mentor. Ask me about hackathon prep, project ideas, debugging HTML/CSS/JS/Python/C/C++, API integration, or upload a code file for inspection.',
+    text: 'Hey! I am **AI Buddy**, your interactive developer companion. Ask me about hackathon ideas, beginner explanations, debugging HTML/CSS/JS/Python/C/C++, or upload a file for live inspection.',
   };
 }
 
@@ -191,7 +190,6 @@ export function AIBuddyDrawer({
   const [attachment, setAttachment] = useState<AttachmentFile | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
-  // Explicit state machine: IDLE -> SENDING -> GENERATING -> RESPONSE RECEIVED -> IDLE (or ERROR -> IDLE)
   const [chatPhase, setChatPhase] = useState<ChatPhase>('idle');
   const [streamingMsgId, setStreamingMsgId] = useState<string | null>(null);
   const loading = chatPhase === 'sending' || chatPhase === 'generating';
@@ -246,7 +244,7 @@ export function AIBuddyDrawer({
     };
   }, [uid]);
 
-  // Persist active conversation to Firestore only when locally modified (skip hydration and untouched welcome state)
+  // Persist active conversation to Firestore only when locally modified
   useEffect(() => {
     if (!uid || hydratedUid !== uid || !activeConversation || streamingMsgId) return;
     if (activeConversation.messages.length <= 1) return;
@@ -268,12 +266,10 @@ export function AIBuddyDrawer({
     return () => clearTimeout(timer);
   }, [uid, hydratedUid, activeConversation, streamingMsgId]);
 
-  // Auto-scroll when messages stream or change
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [activeConversation.messages, chatPhase, isOpen]);
 
-  // Handle contextual opens from Academy / Tech Radar / WB Colleges / Tools
   useEffect(() => {
     if (isOpen && contextMessage && contextSeq > 0 && contextSeq !== lastHandledContextSeqRef.current) {
       lastHandledContextSeqRef.current = contextSeq;
@@ -393,7 +389,6 @@ export function AIBuddyDrawer({
     const query = rawQuery.trim();
     if (!query && !attachedFile) return;
 
-    // Cancel any leftover previous request before starting a fresh one
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
@@ -404,7 +399,6 @@ export function AIBuddyDrawer({
     const effectiveQuery = query || `Please review and explain this uploaded file (${attachedFile?.name}).`;
     const aiMsgId = `ai-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
-    // Build clean non-error conversation history BEFORE appending the new turn
     const cleanHistory = priorMessages
       .filter((m) => !m.isError && m.id !== replacingErrorMsgId && !m.id.startsWith('welcome-') && m.text.trim())
       .map((m) => ({
@@ -446,7 +440,6 @@ export function AIBuddyDrawer({
     setChatPhase('sending');
     setStreamingMsgId(aiMsgId);
 
-    // Watchdog timers so UI can NEVER hang indefinitely in "AI Buddy is thinking..."
     let firstChunkReceived = false;
     const timeoutState = { reason: '' };
     const totalTimeout = setTimeout(() => {
@@ -497,7 +490,6 @@ export function AIBuddyDrawer({
       let accumulated = '';
       let streamError: { message: string; code?: string } | null = null;
 
-      // Guard against stalled first-byte / mid-stream hangs when behind buffering proxies
       const firstByteWatchdog = setTimeout(() => {
         if (!firstChunkReceived && !userCancelledRef.current) {
           timeoutState.reason = 'FIRST_BYTE_STALL';
@@ -548,7 +540,7 @@ export function AIBuddyDrawer({
                 }));
               }
             } catch {
-              // ignore partial SSE JSON line
+              // ignore partial SSE JSON
             }
           }
         }
@@ -556,7 +548,6 @@ export function AIBuddyDrawer({
         clearTimeout(firstByteWatchdog);
       }
 
-      // If SSE stalled on proxy or returned 0 chunks without user cancel, transparently fallback to standard JSON chat
       if (!accumulated.trim() && !userCancelledRef.current && (timeoutState.reason === 'FIRST_BYTE_STALL' || !streamError)) {
         const reply = await fallbackNonStreamingChat(requestPayload, controller.signal);
         updateConversation(targetConvId, (c) => ({
@@ -616,7 +607,6 @@ export function AIBuddyDrawer({
       clearTimeout(totalTimeout);
       setStreamingMsgId(null);
       abortControllerRef.current = null;
-      // Normalize phase out of sending/generating cleanly so spinner never sticks
       setChatPhase((prev) => (prev === 'sending' || prev === 'generating' ? 'idle' : prev));
     }
   };
@@ -654,346 +644,423 @@ export function AIBuddyDrawer({
     );
   };
 
-  if (!isOpen) return null;
+  const handleRegenerateLastResponse = async () => {
+    if (loading) return;
+    const msgs = activeConversation.messages;
+    const lastIdx = msgs.length - 1;
+    if (lastIdx < 1) return;
+    const lastMsg = msgs[lastIdx];
+    if (lastMsg.role !== 'assistant' || lastMsg.id.startsWith('welcome-')) return;
+
+    // Find preceding user message
+    let userText = '';
+    for (let i = lastIdx - 1; i >= 0; i--) {
+      if (msgs[i].role === 'user') {
+        userText = msgs[i].text;
+        break;
+      }
+    }
+    if (!userText.trim()) return;
+
+    await sendMessageToConversation(
+      activeConversation.id,
+      activeConversation.mode,
+      msgs.slice(0, lastIdx),
+      userText,
+      null,
+      lastMsg.id
+    );
+  };
 
   const activeModeConfig =
     MODE_OPTIONS.find((m) => m.id === activeConversation.mode) || MODE_OPTIONS[0];
   const isFreshConversation = activeConversation.messages.length <= 1;
+  const lastMessage = activeConversation.messages[activeConversation.messages.length - 1];
+  const canRegenerate =
+    !loading &&
+    lastMessage &&
+    lastMessage.role === 'assistant' &&
+    !lastMessage.isError &&
+    !lastMessage.id.startsWith('welcome-') &&
+    activeConversation.messages.length > 1;
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[500px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col justify-between transition-colors">
-      {/* Header */}
-      <div className="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white shrink-0">
-              <Bot className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <span className="truncate">AI Buddy Mentor</span>
-                <span className="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-300 px-1.5 py-0.5 rounded border border-purple-500/30 shrink-0">
-                  Gemini 4
-                </span>
-              </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                {activeModeConfig.subtitle}
-              </p>
-            </div>
-          </div>
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs sm:block hidden"
+          />
 
-          <div className="flex items-center gap-1 shrink-0">
-            <button
-              type="button"
-              onClick={handleStartNewConversation}
-              title="New conversation"
-              className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setHistoryOpen((v) => !v)}
-              title="Conversation history"
-              className={`p-1.5 rounded-lg cursor-pointer ${
-                historyOpen
-                  ? 'bg-purple-600 text-white'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
-              }`}
-            >
-              <History className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleClearCurrentConversation}
-              title="Clear current conversation"
-              className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close AI Buddy"
-              className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-lg cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Smart Feature Mode Selector */}
-        <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
-          {MODE_OPTIONS.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() =>
-                updateConversation(activeConversation.id, (c) => ({ ...c, mode: m.id }))
-              }
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
-                activeConversation.mode === m.id
-                  ? 'bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white shadow-sm'
-                  : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Collapsible Saved Conversations Panel OR Active Chat Messages */}
-      {historyOpen ? (
-        <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-              Saved Conversations ({conversations.length})
-            </span>
-            <button
-              type="button"
-              onClick={handleStartNewConversation}
-              className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>New Chat</span>
-            </button>
-          </div>
-
-          {conversations.map((conv) => {
-            const isSelected = conv.id === activeConversation.id;
-            return (
-              <div
-                key={conv.id}
-                onClick={() => {
-                  handleStopGeneration();
-                  setActiveConvId(conv.id);
-                  setHistoryOpen(false);
-                }}
-                className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between gap-2 transition-colors ${
-                  isSelected
-                    ? 'bg-purple-500/10 border-purple-500/40'
-                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
-                }`}
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
-                    {conv.title}
-                  </div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                    {conv.mode.toUpperCase()} · {conv.messages.length} msgs ·{' '}
-                    {new Date(typeof conv.updatedAt === 'number' ? conv.updatedAt : Date.now()).toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
+          <motion.aside
+            initial={{ x: '100%', opacity: 0.85 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: '100%', opacity: 0.85 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+            className="fixed inset-y-0 right-0 z-50 w-full sm:w-[520px] bg-white/95 dark:bg-[#080d22]/95 backdrop-blur-2xl border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col justify-between"
+          >
+            {/* Header with Animated Glowing Orb */}
+            <div className="p-4 border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0b112c]/90 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-3 min-w-0">
+                  <GlowingOrb size="sm" active={loading} />
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                      <span className="truncate">AI Buddy Mentor</span>
+                      <span className="text-[10px] font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-500/30 shrink-0">
+                        {loading ? 'Streaming' : 'Gemini AI'}
+                      </span>
+                    </h3>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      {activeModeConfig.subtitle}
+                    </p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={(e) => handleDeleteConversation(conv.id, e)}
-                  title="Delete conversation"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {activeConversation.messages.map((m) => (
-            <div
-              key={m.id}
-              className={`flex items-start gap-2.5 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}
-            >
-              <div
-                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
-                  m.role === 'user'
-                    ? 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
-                    : m.isError
-                      ? 'bg-rose-500/15 text-rose-500 border border-rose-500/40'
-                      : 'bg-purple-500/10 text-purple-600 dark:text-cyan-400 border border-purple-500/30'
-                }`}
-              >
-                {m.role === 'user' ? (
-                  <User className="w-3.5 h-3.5" />
-                ) : m.isError ? (
-                  <AlertTriangle className="w-3.5 h-3.5" />
-                ) : (
-                  <Bot className="w-3.5 h-3.5" />
-                )}
-              </div>
 
-              <div
-                className={`p-3 rounded-xl max-w-[86%] ${
-                  m.role === 'user'
-                    ? 'bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white shadow-sm text-xs leading-relaxed whitespace-pre-wrap'
-                    : m.isError
-                      ? 'bg-rose-500/10 border border-rose-500/40 text-rose-700 dark:text-rose-200 text-xs space-y-2'
-                      : 'bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
-                }`}
-              >
-                {m.attachmentName && (
-                  <div className="mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/20 text-[10px] font-mono">
-                    <FileCode2 className="w-3 h-3" />
-                    <span>{m.attachmentName}</span>
-                  </div>
-                )}
-
-                {m.role === 'user' ? (
-                  m.text
-                ) : m.isError ? (
-                  <div className="space-y-2">
-                    <p className="font-medium">{m.text}</p>
-                    {m.retryPayload && (
-                      <button
-                        type="button"
-                        onClick={() => handleRetryMessage(m)}
-                        disabled={loading}
-                        className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <RefreshCw className="w-3 h-3" />
-                        <span>Retry Request</span>
-                      </button>
-                    )}
-                  </div>
-                ) : m.text ? (
-                  <MarkdownMessage content={m.text} />
-                ) : streamingMsgId === m.id && loading ? (
-                  <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
-                    <Sparkles className="w-3.5 h-3.5 text-purple-500 animate-spin" />
-                    <span>
-                      {chatPhase === 'sending' ? 'Sending message...' : 'AI Buddy is thinking...'}
-                    </span>
-                  </div>
-                ) : (
-                  <p className="text-xs text-slate-400 italic">No response received.</p>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {/* Suggested Questions when starting a conversation */}
-          {isFreshConversation && !loading && (
-            <div className="pt-2 space-y-2">
-              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                Suggested Questions ({activeModeConfig.label})
-              </div>
-              <div className="grid grid-cols-1 gap-1.5">
-                {activeModeConfig.prompts.map((qp) => (
+                <div className="flex items-center gap-1 shrink-0">
                   <button
-                    key={qp}
                     type="button"
-                    onClick={() => handleSendMessage(qp)}
-                    className="text-left px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                    onClick={handleStartNewConversation}
+                    title="New conversation"
+                    className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 cursor-pointer"
                   >
-                    {qp}
+                    <Plus className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHistoryOpen((v) => !v)}
+                    title="Conversation history"
+                    className={`p-2 rounded-xl cursor-pointer transition-colors ${
+                      historyOpen
+                        ? 'bg-purple-600 text-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    <History className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClearCurrentConversation}
+                    title="Reset conversation"
+                    className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 cursor-pointer"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close AI Buddy"
+                    className="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-xl cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Mode Selector */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                {MODE_OPTIONS.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() =>
+                      updateConversation(activeConversation.id, (c) => ({ ...c, mode: m.id }))
+                    }
+                    className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-all ${
+                      activeConversation.mode === m.id
+                        ? 'bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-md shadow-purple-500/20'
+                        : 'bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    {m.label}
                   </button>
                 ))}
               </div>
             </div>
-          )}
 
-          <div ref={chatEndRef} />
-        </div>
-      )}
+            {/* History Panel OR Active Chat Feed */}
+            {historyOpen ? (
+              <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-white/10">
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                    Saved Conversations ({conversations.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleStartNewConversation}
+                    className="px-2.5 py-1 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>New Chat</span>
+                  </button>
+                </div>
 
-      {/* Composer Footer */}
-      <div className="p-3.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/90 space-y-2">
-        {uploadError && (
-          <div className="px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-[11px] text-rose-400 flex items-center justify-between">
-            <span>{uploadError}</span>
-            <button type="button" onClick={() => setUploadError(null)} className="cursor-pointer">
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
+                {conversations.map((conv) => {
+                  const isSelected = conv.id === activeConversation.id;
+                  return (
+                    <div
+                      key={conv.id}
+                      onClick={() => {
+                        handleStopGeneration();
+                        setActiveConvId(conv.id);
+                        setHistoryOpen(false);
+                      }}
+                      className={`p-3 rounded-2xl border cursor-pointer flex items-center justify-between gap-2 transition-colors ${
+                        isSelected
+                          ? 'bg-purple-500/15 border-purple-500/40'
+                          : 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 hover:border-cyan-400/40'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                          {conv.title}
+                        </div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                          {conv.mode.toUpperCase()} · {conv.messages.length} msgs ·{' '}
+                          {new Date(typeof conv.updatedAt === 'number' ? conv.updatedAt : Date.now()).toLocaleTimeString([], {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => handleDeleteConversation(conv.id, e)}
+                        title="Delete conversation"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                {activeConversation.messages.map((m) => (
+                  <motion.div
+                    key={m.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className={`flex items-start gap-2.5 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}
+                  >
+                    {m.role === 'user' ? (
+                      <div className="w-7 h-7 rounded-xl bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+                        <User className="w-3.5 h-3.5" />
+                      </div>
+                    ) : m.isError ? (
+                      <div className="w-7 h-7 rounded-xl bg-rose-500/15 text-rose-500 border border-rose-500/40 flex items-center justify-center shrink-0">
+                        <AlertTriangle className="w-3.5 h-3.5" />
+                      </div>
+                    ) : (
+                      <GlowingOrb size="xs" active={streamingMsgId === m.id && loading} />
+                    )}
 
-        {attachment && (
-          <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-[11px] text-cyan-700 dark:text-cyan-300 font-mono">
-            <span className="flex items-center gap-1.5 truncate">
-              <FileCode2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{attachment.name}</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setAttachment(null)}
-              className="text-slate-400 hover:text-rose-400 cursor-pointer ml-2"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
+                    <div
+                      className={`p-3.5 rounded-2xl max-w-[85%] ${
+                        m.role === 'user'
+                          ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-md text-xs leading-relaxed whitespace-pre-wrap'
+                          : m.isError
+                            ? 'bg-rose-500/10 border border-rose-500/40 text-rose-700 dark:text-rose-200 text-xs space-y-2'
+                            : 'glass-panel text-slate-800 dark:text-slate-200'
+                      }`}
+                    >
+                      {m.attachmentName && (
+                        <div className="mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/20 text-[10px] font-mono">
+                          <FileCode2 className="w-3 h-3" />
+                          <span>{m.attachmentName}</span>
+                        </div>
+                      )}
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleSendMessage();
-          }}
-          className="flex items-end gap-2"
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".js,.jsx,.ts,.tsx,.py,.c,.cpp,.h,.html,.css,.json,.md,.txt"
-            onChange={handleFileUpload}
-            className="hidden"
-          />
+                      {m.role === 'user' ? (
+                        m.text
+                      ) : m.isError ? (
+                        <div className="space-y-2">
+                          <p className="font-medium">{m.text}</p>
+                          {m.retryPayload && (
+                            <button
+                              type="button"
+                              onClick={() => handleRetryMessage(m)}
+                              disabled={loading}
+                              className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <RefreshCw className="w-3 h-3" />
+                              <span>Retry Request</span>
+                            </button>
+                          )}
+                        </div>
+                      ) : m.text ? (
+                        <MarkdownMessage content={m.text} />
+                      ) : streamingMsgId === m.id && loading ? (
+                        <div className="flex items-center gap-2.5 text-xs text-cyan-600 dark:text-cyan-300 font-mono py-0.5">
+                          <span className="flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" />
+                            <span
+                              className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-bounce"
+                              style={{ animationDelay: '0.15s' }}
+                            />
+                            <span
+                              className="w-1.5 h-1.5 rounded-full bg-pink-400 animate-bounce"
+                              style={{ animationDelay: '0.3s' }}
+                            />
+                          </span>
+                          <span>
+                            {chatPhase === 'sending' ? 'Connecting to AI Mentor...' : 'Drafting explanation...'}
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-xs text-slate-400 italic">No response received.</p>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
 
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={loading}
-            title="Attach code or text file"
-            className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-cyan-500 disabled:opacity-50 cursor-pointer shrink-0"
-          >
-            <Paperclip className="w-4 h-4" />
-          </button>
+                {/* Regenerate Action on Latest Assistant Turn */}
+                {canRegenerate && (
+                  <div className="flex justify-start pl-10">
+                    <button
+                      type="button"
+                      onClick={() => void handleRegenerateLastResponse()}
+                      className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] font-semibold text-slate-600 dark:text-slate-300 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <RefreshCw className="w-3 h-3 text-cyan-400" />
+                      <span>Regenerate response</span>
+                    </button>
+                  </div>
+                )}
 
-          <textarea
-            ref={textareaRef}
-            rows={1}
-            placeholder="Ask AI Buddy... (Enter to send, Shift+Enter for newline)"
-            value={input}
-            onChange={(e) => {
-              setInput(e.target.value);
-              e.target.style.height = 'auto';
-              e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`;
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                if (!loading && (input.trim() || attachment)) {
+                {/* Interactive Suggestion Cards */}
+                {isFreshConversation && !loading && (
+                  <div className="pt-2 space-y-2.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 dark:text-cyan-400 uppercase tracking-widest">
+                      <Sparkles className="w-3 h-3" />
+                      <span>Suggested Prompts · {activeModeConfig.label}</span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2">
+                      {activeModeConfig.prompts.map((qp) => (
+                        <motion.button
+                          key={qp}
+                          type="button"
+                          whileHover={{ x: 3 }}
+                          onClick={() => handleSendMessage(qp)}
+                          className="text-left px-3.5 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-slate-200/80 dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/10 hover:border-cyan-400/40 text-xs text-slate-700 dark:text-slate-200 transition-colors cursor-pointer flex items-center justify-between gap-2 group"
+                        >
+                          <span>{qp}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 shrink-0" />
+                        </motion.button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div ref={chatEndRef} />
+              </div>
+            )}
+
+            {/* Composer Footer */}
+            <div className="p-3.5 border-t border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#060919]/90 space-y-2">
+              {uploadError && (
+                <div className="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-[11px] text-rose-400 flex items-center justify-between">
+                  <span>{uploadError}</span>
+                  <button type="button" onClick={() => setUploadError(null)} className="cursor-pointer">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+
+              {attachment && (
+                <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-[11px] text-cyan-700 dark:text-cyan-300 font-mono">
+                  <span className="flex items-center gap-1.5 truncate">
+                    <FileCode2 className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{attachment.name}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setAttachment(null)}
+                    className="text-slate-400 hover:text-rose-400 cursor-pointer ml-2"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
                   handleSendMessage();
-                }
-              }
-            }}
-            className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-200 focus:outline-none focus:border-purple-500 resize-none max-h-[120px] leading-relaxed"
-          />
+                }}
+                className="flex items-end gap-2"
+              >
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".js,.jsx,.ts,.tsx,.py,.c,.cpp,.h,.html,.css,.json,.md,.txt"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
 
-          {loading ? (
-            <button
-              type="button"
-              onClick={handleStopGeneration}
-              title="Stop generation"
-              className="p-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl cursor-pointer shadow-md shrink-0"
-              aria-label="Stop generation"
-            >
-              <Square className="w-4 h-4" />
-            </button>
-          ) : (
-            <button
-              type="submit"
-              disabled={!input.trim() && !attachment}
-              aria-label="Send message"
-              className="p-2.5 bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:opacity-90 text-white rounded-xl disabled:opacity-50 cursor-pointer shadow-md shrink-0"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          )}
-        </form>
-      </div>
-    </div>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={loading}
+                  title="Attach code or text file"
+                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-cyan-500 disabled:opacity-50 cursor-pointer shrink-0"
+                >
+                  <Paperclip className="w-4 h-4" />
+                </button>
+
+                <textarea
+                  ref={textareaRef}
+                  rows={1}
+                  placeholder="Ask AI Buddy... (Enter to send, Shift+Enter for newline)"
+                  value={input}
+                  onChange={(e) => {
+                    setInput(e.target.value);
+                    e.target.style.height = 'auto';
+                    e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`;
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      if (!loading && (input.trim() || attachment)) {
+                        handleSendMessage();
+                      }
+                    }
+                  }}
+                  className="flex-1 bg-slate-50 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-400 resize-none max-h-[120px] leading-relaxed"
+                />
+
+                {loading ? (
+                  <button
+                    type="button"
+                    onClick={handleStopGeneration}
+                    title="Stop generation"
+                    className="p-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl cursor-pointer shadow-md shrink-0"
+                    aria-label="Stop generation"
+                  >
+                    <Square className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void handleSendMessage()}
+                    disabled={!input.trim() && !attachment}
+                    aria-label="Send message"
+                    className="p-2.5 bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 hover:opacity-95 text-white rounded-xl disabled:opacity-50 cursor-pointer shadow-md shrink-0"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                )}
+              </form>
+            </div>
+          </motion.aside>
+        </>
+      )}
+    </AnimatePresence>
   );
 }

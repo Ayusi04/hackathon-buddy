@@ -276,7 +276,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Header Summary */}
-      <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           {avatarUrl ? (
             <img
@@ -285,7 +285,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
               className="w-16 h-16 rounded-2xl object-cover border border-slate-200 dark:border-slate-700"
             />
           ) : (
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 text-white flex items-center justify-center text-xl font-extrabold">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 text-white flex items-center justify-center text-xl font-extrabold shadow-lg shadow-purple-500/20">
               {(profile?.fullName || 'HB').slice(0, 2).toUpperCase()}
             </div>
           )}
@@ -343,7 +343,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
           return (
             <div
               key={item.label}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-1"
+              className="glass-panel rounded-2xl p-4 space-y-1"
             >
               <div className="flex items-center justify-between text-slate-400">
                 <span className="text-[11px] font-medium">{item.label}</span>
@@ -359,7 +359,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
 
       {/* Profile Editor & Security Settings */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-5">
+        <section className="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-5">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">Edit Academic Profile & Preferences</h2>
 
           {profileError && (

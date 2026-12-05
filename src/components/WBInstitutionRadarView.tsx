@@ -185,13 +185,13 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Top Lockup Header */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-panel-elevated rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs font-bold text-purple-600 dark:text-purple-300">
             <GraduationCap className="w-4 h-4 text-purple-500" />
-            <span>WB INSTITUTION RADAR 🎓 — West Bengal's Complete College Discovery System</span>
+            <span>WB INSTITUTION RADAR — West Bengal's Complete College Discovery System</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight flex flex-wrap items-center gap-3">
             <span>West Bengal Colleges & Universities Hub</span>
             <span className="text-xs font-mono bg-purple-500/20 text-purple-700 dark:text-purple-300 px-2.5 py-1 rounded-full border border-purple-500/30 font-bold">
               60+ Institutions Tracked
@@ -203,7 +203,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
         </div>
 
         {/* Follow Home Institution Quick Picker */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl shadow-sm space-y-1.5 shrink-0 max-w-xs">
+        <div className="glass-panel p-3.5 rounded-2xl space-y-1.5 shrink-0 max-w-xs">
           <div className="flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
             <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
             <span>Follow Your Home Institution</span>
@@ -228,18 +228,18 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
       {/* Main Tab Bar */}
       <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
         {[
-          { id: 'directory', label: '🏛️ INSTITUTIONS DIRECTORY', badge: filteredInstitutions.length },
-          { id: 'open-events', label: '🌐 OPEN TO ALL STUDENTS EVENTS', badge: events.filter(e => e.eligibilityScope !== 'Restricted to Home Campus').length },
-          { id: 'followed-feed', label: `⭐ MY CAMPUS FEED (${followedInstObj.shortName})`, badge: events.filter(e => e.institutionId === followedInstId).length },
-          { id: 'ai-crawler', label: '⚡ LIVE AI DISCOVERY CRAWLER' }
+          { id: 'directory', label: 'INSTITUTIONS DIRECTORY', badge: filteredInstitutions.length },
+          { id: 'open-events', label: 'OPEN TO ALL STUDENTS EVENTS', badge: events.filter(e => e.eligibilityScope !== 'Restricted to Home Campus').length },
+          { id: 'followed-feed', label: `MY CAMPUS FEED (${followedInstObj.shortName})`, badge: events.filter(e => e.institutionId === followedInstId).length },
+          { id: 'ai-crawler', label: 'LIVE AI DISCOVERY CRAWLER' }
         ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
               activeTab === tab.id
-                ? 'bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 text-white shadow-md shadow-purple-500/20'
-                : 'bg-slate-100 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
+                ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-md shadow-purple-500/20'
+                : 'glass-panel text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <span>{tab.label}</span>
@@ -255,7 +255,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+      <div className="glass-panel p-4 rounded-2xl space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Search Bar */}
           <div className="relative flex-1 max-w-md">
