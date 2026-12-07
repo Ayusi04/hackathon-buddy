@@ -8,25 +8,23 @@ import {
   Globe,
   Cpu,
   ArrowRight,
-  Users,
   ChevronRight,
-  Heart,
   Layout,
   Smartphone,
   Palette,
   BookOpen,
-  Calendar,
   CheckCircle2,
   Award,
   Flame,
   Play,
   FolderGit2,
   Lightbulb,
-  Wrench,
+  Layers,
+  GitBranch,
+  Presentation,
+  Clock,
 } from 'lucide-react';
 import { HACKATHONS } from '../data/hackathons';
-import { DEV_TOOLS } from '../data/devTools';
-import { SHOWCASE_PROJECTS } from '../data/showcaseProjects';
 import { formatDateString } from '../utils/dateUtils';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -45,11 +43,11 @@ import {
   loadManualStageIds,
 } from '../data/hackathonJourney';
 import {
-  GlowingOrb,
   StaggerContainer,
   StaggerItem,
   TiltCard,
 } from './ui/MotionPrimitives';
+import { BuddyMascot } from './ui/BuddyMascot';
 
 interface HeroSectionProps {
   onStartLearning: () => void;
@@ -75,6 +73,12 @@ interface SavedSandboxSummary {
   updatedAt?: number;
 }
 
+interface RecentConversationSummary {
+  id: string;
+  title?: string;
+  updatedAt?: number;
+}
+
 export function HeroSection({
   onStartLearning,
   onExploreHackathons,
@@ -90,7 +94,7 @@ export function HeroSection({
   const [roadmaps, setRoadmaps] = useState<SavedRoadmapSummary[]>([]);
   const [sandboxProjects, setSandboxProjects] = useState<SavedSandboxSummary[]>([]);
   const [projectIdeas, setProjectIdeas] = useState<ProjectIdeaRecord[]>([]);
-  const [conversationsCount, setConversationsCount] = useState(0);
+  const [conversations, setConversations] = useState<RecentConversationSummary[]>([]);
   const [manualStageIds, setManualStageIds] = useState<string[]>([]);
   const [dailyDone, setDailyDone] = useState(false);
   const [showChallengeHint, setShowChallengeHint] = useState(false);
@@ -117,14 +121,14 @@ export function HeroSection({
           loadUserRoadmaps<SavedRoadmapSummary>(uid),
           loadUserSandboxProjects<SavedSandboxSummary>(uid),
           loadUserProjectIdeas(uid),
-          loadUserConversations<{ id: string }>(uid),
+          loadUserConversations<RecentConversationSummary>(uid),
         ]);
         if (!active) return;
         setWorkspace(ws);
         setRoadmaps(rm);
         setSandboxProjects(sb);
         setProjectIdeas(ideas);
-        setConversationsCount(convs.length);
+        setConversations(convs);
       } catch (err) {
         console.error('Failed to hydrate dashboard metrics:', err);
       }
@@ -153,11 +157,11 @@ export function HeroSection({
       roadmapsCount: roadmaps.length,
       sandboxCount: sandboxProjects.length,
       projectIdeasCount: projectIdeas.length,
-      conversationsCount,
+      conversationsCount: conversations.length,
       savedEventsCount: workspace?.savedEventIds.length || 0,
     });
     return new Set([...auto, ...manualStageIds]);
-  }, [workspace, roadmaps.length, sandboxProjects.length, projectIdeas.length, conversationsCount, manualStageIds]);
+  }, [workspace, roadmaps.length, sandboxProjects.length, projectIdeas.length, conversations.length, manualStageIds]);
 
   const stageProgressPercent = Math.round(
     (completedStagesSet.size / HACKATHON_STAGES.length) * 100
@@ -166,15 +170,33 @@ export function HeroSection({
   const nextRecommendedStage =
     HACKATHON_STAGES.find((st) => !completedStagesSet.has(st.id)) || HACKATHON_STAGES[0];
 
-  // Dynamic Continue Card target from real workspace
+  const firstName = useMemo(() => {
+    const raw = profile?.fullName || firebaseUser?.displayName || '';
+    const first = raw.trim().split(/\s+/)[0];
+    return first || 'Builder';
+  }, [profile?.fullName, firebaseUser?.displayName]);
+
+  // Dynamic Continue Building target from real Firestore workspace
   const continueTarget = useMemo(() => {
     if (sandboxProjects.length > 0) {
       const latest = sandboxProjects[0];
       return {
         eyebrow: 'ACTIVE SANDBOX PROJECT',
         title: latest.name,
-        subtitle: `Continue editing your ${latest.projectType.toUpperCase()} workspace with live preview & AI debugger.`,
-        cta: 'Open Project Workspace',
+        subtitle: `Resume building your ${latest.projectType.toUpperCase()} project inside My Projects with live preview and AI debugging.`,
+        cta: 'Continue Building',
+        onClick: () => onNavigateTab('playground'),
+      };
+    }
+    if (projectIdeas.length > 0) {
+      const idea = projectIdeas[0];
+      return {
+        eyebrow: 'SAVED IDEA FROM IDEA LAB',
+        title: idea.title,
+        subtitle: idea.techStack
+          ? `Recommended stack: ${idea.techStack} · Open your workspace to bring this idea to life.`
+          : 'Turn your saved hackathon idea into a working interactive prototype.',
+        cta: 'Continue Building',
         onClick: () => onNavigateTab('playground'),
       };
     }
@@ -183,31 +205,61 @@ export function HeroSection({
       return {
         eyebrow: 'ACTIVE STUDY ROADMAP',
         title: activePlan.subject,
-        subtitle: `${activePlan.level} · Pick up your weekly milestones and exercises.`,
-        cta: 'Resume Study Plan',
+        subtitle: `${activePlan.level} · Continue your personalized milestones and exercises.`,
+        cta: 'Continue Building',
         onClick: onOpenStudyPlan,
       };
     }
-    if (projectIdeas.length > 0) {
-      const idea = projectIdeas[0];
-      return {
-        eyebrow: 'SAVED PROJECT IDEA',
-        title: idea.title,
-        subtitle: idea.techStack
-          ? `Stack: ${idea.techStack} · Turn this idea into a live code prototype.`
-          : 'Turn your saved hackathon idea into a live code prototype.',
-        cta: 'Build in Workspace',
-        onClick: () => onNavigateTab('playground'),
-      };
-    }
     return {
-      eyebrow: 'NEXT MISSION STAGE',
-      title: `Stage ${nextRecommendedStage.order}: ${nextRecommendedStage.title}`,
+      eyebrow: `NEXT MISSION · 0${nextRecommendedStage.order}`,
+      title: `${nextRecommendedStage.title}`,
       subtitle: nextRecommendedStage.beginnerSummary,
-      cta: 'Open Learning Roadmap',
-      onClick: onStartLearning,
+      cta: 'Continue Building',
+      onClick: () => onNavigateTab(nextRecommendedStage.recommendedTab),
     };
-  }, [sandboxProjects, roadmaps, projectIdeas, nextRecommendedStage, onNavigateTab, onOpenStudyPlan, onStartLearning]);
+  }, [sandboxProjects, roadmaps, projectIdeas, nextRecommendedStage, onNavigateTab, onOpenStudyPlan]);
+
+  // Real Recent Activities synthesized from persisted Firestore records
+  const recentActivities = useMemo(() => {
+    const items: Array<{ id: string; label: string; meta: string; tab: string; icon: typeof Code2 }> = [];
+    sandboxProjects.slice(0, 2).forEach((sb) => {
+      items.push({
+        id: `act-sb-${sb.id}`,
+        label: `Edited project "${sb.name}"`,
+        meta: `${sb.projectType.toUpperCase()} · My Projects`,
+        tab: 'playground',
+        icon: Code2,
+      });
+    });
+    projectIdeas.slice(0, 2).forEach((idea) => {
+      items.push({
+        id: `act-idea-${idea.id}`,
+        label: `Saved idea "${idea.title}"`,
+        meta: idea.techStack || 'Idea Lab',
+        tab: 'idea-lab',
+        icon: Lightbulb,
+      });
+    });
+    conversations.slice(0, 2).forEach((conv) => {
+      items.push({
+        id: `act-conv-${conv.id}`,
+        label: conv.title ? `Chatted with Buddy: "${conv.title}"` : 'Consulted AI Buddy Mentor',
+        meta: 'AI Buddy',
+        tab: 'ai-buddy',
+        icon: Sparkles,
+      });
+    });
+    if ((workspace?.completedLessons.length || 0) > 0) {
+      items.push({
+        id: 'act-lessons',
+        label: `Completed ${workspace!.completedLessons.length} interactive lesson${workspace!.completedLessons.length === 1 ? '' : 's'}`,
+        meta: 'Learning Roadmap',
+        tab: 'academy',
+        icon: BookOpen,
+      });
+    }
+    return items.slice(0, 4);
+  }, [sandboxProjects, projectIdeas, conversations, workspace]);
 
   const milestones = useMemo(
     () => [
@@ -221,7 +273,7 @@ export function HeroSection({
       {
         id: 'm-sandbox',
         title: 'Code Builder',
-        detail: `${sandboxProjects.length} sandbox project${sandboxProjects.length === 1 ? '' : 's'}`,
+        detail: `${sandboxProjects.length} active project${sandboxProjects.length === 1 ? '' : 's'}`,
         unlocked: sandboxProjects.length >= 1,
         icon: Code2,
       },
@@ -234,17 +286,27 @@ export function HeroSection({
       },
       {
         id: 'm-ai',
-        title: 'AI Collaborator',
-        detail: `${conversationsCount} AI chat${conversationsCount === 1 ? '' : 's'}`,
-        unlocked: conversationsCount >= 1,
+        title: 'Buddy Collaborator',
+        detail: `${conversations.length} AI chat${conversations.length === 1 ? '' : 's'}`,
+        unlocked: conversations.length >= 1,
         icon: Sparkles,
       },
     ],
-    [workspace, sandboxProjects.length, projectIdeas.length, conversationsCount]
+    [workspace, sandboxProjects.length, projectIdeas.length, conversations.length]
   );
 
+  const quickUniverseModules = [
+    { id: 'idea-lab', label: 'Idea Lab', desc: 'Generate & refine MVPs', icon: Lightbulb, color: 'text-violet-400 bg-violet-500/10' },
+    { id: 'tech-explorer', label: 'Tech Stack Explorer', desc: 'Visual stack & diagrams', icon: Layers, color: 'text-cyan-400 bg-cyan-500/10' },
+    { id: 'uiux-studio', label: 'UI/UX Studio', desc: 'Layouts, colors & flows', icon: Palette, color: 'text-blue-400 bg-blue-500/10' },
+    { id: 'code-companion', label: 'Code Companion', desc: 'Explain, code & debug', icon: Terminal, color: 'text-emerald-400 bg-emerald-500/10' },
+    { id: 'api-playground', label: 'API Playground', desc: 'Live GET/POST tester', icon: Globe, color: 'text-cyan-300 bg-cyan-500/10' },
+    { id: 'github-guide', label: 'GitHub Guide', desc: 'Commits, branches & PRs', icon: GitBranch, color: 'text-indigo-400 bg-indigo-500/10' },
+    { id: 'pitch-builder', label: 'Pitch Builder', desc: '8-slide judge deck', icon: Presentation, color: 'text-purple-400 bg-purple-500/10' },
+    { id: 'playground', label: 'My Projects', desc: 'Multi-file code sandbox', icon: Code2, color: 'text-emerald-300 bg-emerald-500/10' },
+  ];
+
   const featuredHackathon = HACKATHONS[0];
-  const heroToolsGrid = DEV_TOOLS.slice(0, 6);
 
   const heroCategoryGrid = [
     { id: 'web-dev', title: 'Web Dev', icon: Globe, color: 'text-cyan-400 bg-cyan-500/10' },
@@ -261,42 +323,31 @@ export function HeroSection({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
-      {/* 1. Personalized Mission Control Header */}
+      {/* 1. Personalized Welcome Header */}
       <section className="glass-panel-elevated rounded-3xl p-5 sm:p-7 relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-gradient-to-br from-cyan-500/15 via-purple-600/20 to-transparent blur-3xl pointer-events-none"
+          className="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-gradient-to-br from-cyan-500/15 via-violet-600/20 to-transparent blur-3xl pointer-events-none"
         />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4 min-w-0">
-            {profile?.avatarUrl ? (
-              <img
-                src={profile.avatarUrl}
-                alt={profile.fullName}
-                className="w-14 h-14 rounded-2xl object-cover shrink-0 border border-white/20 shadow-lg"
-              />
-            ) : (
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/25">
-                {(profile?.fullName || firebaseUser?.displayName || 'HB').slice(0, 2).toUpperCase()}
-              </div>
-            )}
+            <BuddyMascot size="md" mood="friendly" />
 
             <div className="min-w-0 space-y-1">
               <div className="text-[11px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
-                Mission Control · {profile?.academicYear || 'Student Developer'}
+                Your Personal Hackathon Universe · {firstName}
               </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-                Welcome back, {profile?.fullName || firebaseUser?.displayName || 'Developer'}
+              <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Hey, Builder! Ready to create something amazing?
               </h1>
               <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
-                {profile?.college || 'Set your college'} · {profile?.course || 'Computer Science'}
-                {(profile?.skills?.length || 0) > 0 && ` · ${profile!.skills.slice(0, 3).join(', ')}`}
+                {profile?.college || 'Set your college in Profile'} · {sandboxProjects.length} active project{sandboxProjects.length === 1 ? '' : 's'} · {completedStagesSet.size}/{HACKATHON_STAGES.length} missions completed
               </p>
             </div>
           </div>
 
-          {/* Real Progress Ring & Quick Controls */}
+          {/* Progress Ring & Primary Continue Building Button */}
           <div className="flex flex-wrap items-center gap-4 shrink-0">
             <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10">
               <svg className="w-14 h-14 -rotate-90" viewBox="0 0 64 64">
@@ -323,7 +374,7 @@ export function HeroSection({
                 <defs>
                   <linearGradient id="missionProgressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#22d3ee" />
-                    <stop offset="100%" stopColor="#a855f7" />
+                    <stop offset="100%" stopColor="#10b981" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -332,31 +383,31 @@ export function HeroSection({
                   {stageProgressPercent}%
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {completedStagesSet.size}/{HACKATHON_STAGES.length} Stages Done
+                  {completedStagesSet.size}/{HACKATHON_STAGES.length} Missions
                 </div>
               </div>
             </div>
 
             <button
               type="button"
-              onClick={() => onNavigateTab('playground')}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white text-xs font-bold shadow-lg shadow-purple-500/20 hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap flex items-center gap-2"
+              onClick={continueTarget.onClick}
+              className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 text-slate-950 text-xs font-extrabold shadow-lg shadow-cyan-500/20 hover:brightness-110 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2"
             >
-              <Terminal className="w-3.5 h-3.5" />
-              <span>Open Workspace</span>
+              <Play className="w-3.5 h-3.5" />
+              <span>Continue Building</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* 2. Continue Where You Left Off + Daily Micro-Challenge */}
+      {/* 2. Continue Building Card + Daily Micro-Challenge */}
       <StaggerContainer className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <StaggerItem className="lg:col-span-7">
           <TiltCard maxTilt={4} className="h-full">
             <div className="h-full glass-panel rounded-3xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-br from-purple-600/10 via-transparent to-cyan-500/10 pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-br from-violet-600/10 via-transparent to-cyan-500/10 pointer-events-none"
               />
               <div className="relative space-y-3">
                 <div className="flex items-center justify-between gap-3">
@@ -364,7 +415,7 @@ export function HeroSection({
                     {continueTarget.eyebrow}
                   </span>
                   <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                    Continue where you left off
+                    Current Progress: {stageProgressPercent}%
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -387,10 +438,17 @@ export function HeroSection({
                 </button>
                 <button
                   type="button"
-                  onClick={onOpenStudyPlan}
-                  className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 hover:border-purple-400/50 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap"
+                  onClick={() => onNavigateTab('idea-lab')}
+                  className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 hover:border-cyan-400/50 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap"
                 >
-                  Generate AI Study Plan
+                  Open Idea Lab
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenStudyPlan}
+                  className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 hover:border-violet-400/50 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap"
+                >
+                  AI Study Plan
                 </button>
               </div>
             </div>
@@ -429,7 +487,7 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={() => onNavigateTab(dailyChallenge.actionTab)}
-                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold hover:opacity-95 cursor-pointer whitespace-nowrap"
+                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold hover:opacity-95 cursor-pointer whitespace-nowrap"
                 >
                   Try Now
                 </button>
@@ -459,15 +517,15 @@ export function HeroSection({
         </StaggerItem>
       </StaggerContainer>
 
-      {/* 3. 9-Stage Hackathon Learning Roadmap Summary */}
+      {/* 3. Your Hackathon Journey (9 Visual Missions Showcase) */}
       <section className="glass-panel rounded-3xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-purple-600 dark:text-purple-400">
-              9-Stage Hackathon Blueprint
+            <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+              9-Mission Guided Path
             </div>
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Learning Roadmap Summary
+              Your Hackathon Journey
             </h2>
           </div>
           <button
@@ -475,7 +533,7 @@ export function HeroSection({
             onClick={onStartLearning}
             className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer self-start sm:self-auto"
           >
-            <span>Open Interactive Roadmap</span>
+            <span>Open Full Mission Map</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -491,10 +549,10 @@ export function HeroSection({
                 onClick={onStartLearning}
                 className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                   done
-                    ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-700 dark:text-emerald-300'
+                    ? 'bg-emerald-500/12 border-emerald-500/35 text-emerald-700 dark:text-emerald-300'
                     : isNext
-                    ? 'bg-purple-500/10 border-cyan-400/50 text-slate-900 dark:text-white ring-1 ring-cyan-400/30'
-                    : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-purple-400/40'
+                    ? 'bg-cyan-500/10 border-cyan-400/50 text-slate-900 dark:text-white ring-1 ring-cyan-400/30'
+                    : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-cyan-400/40'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -510,7 +568,48 @@ export function HeroSection({
         </div>
       </section>
 
-      {/* 4. Active Projects, Achievements & AI Buddy Row */}
+      {/* 4. Interactive Playground Modules Grid */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-extrabold uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400">
+            Interactive Builder Workspaces
+          </h2>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('ai-features')}
+            className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+          >
+            Open AI Suite →
+          </button>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {quickUniverseModules.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <button
+                key={mod.id}
+                type="button"
+                onClick={() => onNavigateTab(mod.id)}
+                className="p-4 rounded-2xl glass-panel hover:border-cyan-400/45 text-left transition-all cursor-pointer flex items-start gap-3 group"
+              >
+                <div className={`p-2.5 rounded-xl shrink-0 ${mod.color} group-hover:scale-105 transition-transform`}>
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-cyan-400 transition-colors">
+                    {mod.label}
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    {mod.desc}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. Active Projects, Recent Activities & AI Buddy Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Active Projects & Ideas */}
         <div className="lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
@@ -525,19 +624,19 @@ export function HeroSection({
                 onClick={() => onNavigateTab('playground')}
                 className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
               >
-                Workspace
+                My Projects
               </button>
             </div>
 
             {sandboxProjects.length === 0 && projectIdeas.length === 0 ? (
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-dashed border-slate-300 dark:border-white/15 text-xs text-slate-500 dark:text-slate-400 space-y-2">
-                <p>No saved sandbox projects or hackathon ideas yet.</p>
+                <p>No saved sandbox projects or ideas yet.</p>
                 <button
                   type="button"
-                  onClick={() => onNavigateTab('playground')}
+                  onClick={() => onNavigateTab('idea-lab')}
                   className="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline cursor-pointer"
                 >
-                  Start your first project in Sandbox →
+                  Generate your first idea in Idea Lab →
                 </button>
               </div>
             ) : (
@@ -564,15 +663,15 @@ export function HeroSection({
                   <button
                     key={idea.id}
                     type="button"
-                    onClick={() => onNavigateTab('profile')}
-                    className="w-full text-left p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-purple-400/40 flex items-center justify-between gap-2 cursor-pointer"
+                    onClick={() => onNavigateTab('idea-lab')}
+                    className="w-full text-left p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-violet-400/40 flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {idea.title}
                       </div>
                       <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                        {idea.techStack || 'Saved Hackathon Idea'}
+                        {idea.techStack || 'Saved Idea'}
                       </div>
                     </div>
                     <Lightbulb className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -584,73 +683,107 @@ export function HeroSection({
 
           <button
             type="button"
-            onClick={() => onNavigateTab('ai-features')}
+            onClick={() => onNavigateTab('pitch-builder')}
             className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            <span>Open AI Project Evaluator</span>
+            <Presentation className="w-3.5 h-3.5 text-violet-400" />
+            <span>Open Pitch Builder</span>
           </button>
         </div>
 
-        {/* Achievements & Milestones */}
+        {/* Recent Activities & Milestones */}
         <div className="lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-              <Award className="w-4 h-4 text-amber-400" />
-              <span>Achievements &amp; Milestones</span>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+                <Clock className="w-4 h-4 text-cyan-400" />
+                <span>Recent Activity</span>
+              </div>
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                {milestones.filter((m) => m.unlocked).length}/{milestones.length} badges
+              </span>
             </div>
-            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-              {milestones.filter((m) => m.unlocked).length}/{milestones.length}
-            </span>
+
+            {recentActivities.length > 0 ? (
+              <div className="space-y-2">
+                {recentActivities.map((act) => {
+                  const Icon = act.icon;
+                  return (
+                    <button
+                      key={act.id}
+                      type="button"
+                      onClick={() => (act.tab === 'ai-buddy' ? onOpenAiBuddy() : onNavigateTab(act.tab))}
+                      className="w-full text-left p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-cyan-400/40 flex items-center gap-2.5 cursor-pointer"
+                    >
+                      <Icon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                          {act.label}
+                        </div>
+                        <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                          {act.meta}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                {milestones.map((m) => {
+                  const Icon = m.icon;
+                  return (
+                    <div
+                      key={m.id}
+                      className={`p-3 rounded-2xl border ${
+                        m.unlocked
+                          ? 'bg-gradient-to-br from-violet-500/10 to-cyan-500/10 border-cyan-400/35'
+                          : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/10 opacity-70'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <Icon className={`w-4 h-4 ${m.unlocked ? 'text-cyan-400' : 'text-slate-400'}`} />
+                        {m.unlocked && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
+                      </div>
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">{m.title}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400">{m.detail}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
-            {milestones.map((m) => {
-              const Icon = m.icon;
-              return (
-                <div
-                  key={m.id}
-                  className={`p-3 rounded-2xl border transition-colors ${
-                    m.unlocked
-                      ? 'bg-gradient-to-br from-purple-500/10 to-cyan-500/10 border-cyan-400/35'
-                      : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/10 opacity-65'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <Icon
-                      className={`w-4 h-4 ${
-                        m.unlocked ? 'text-cyan-400' : 'text-slate-400'
-                      }`}
-                    />
-                    {m.unlocked && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
-                  </div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">
-                    {m.title}
-                  </div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {m.detail}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-1">
+            <span className="flex items-center gap-1">
+              <Award className="w-3.5 h-3.5 text-emerald-400" />
+              {milestones.filter((m) => m.unlocked).length} Builder Milestones
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('profile')}
+              className="text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+            >
+              View Profile
+            </button>
           </div>
         </div>
 
-        {/* AI Buddy Quick Card */}
+        {/* AI Buddy Quick Card with Friendly 3D Mascot */}
         <TiltCard maxTilt={5} className="lg:col-span-4">
-          <div className="h-full rounded-3xl p-6 bg-gradient-to-br from-[#161242] via-[#1c113a] to-[#0b1533] border border-purple-400/30 text-white flex flex-col justify-between gap-4 shadow-xl relative overflow-hidden">
+          <div className="h-full rounded-3xl p-6 bg-gradient-to-br from-[#12163c] via-[#17123d] to-[#0a1632] border border-cyan-400/30 text-white flex flex-col justify-between gap-4 shadow-xl relative overflow-hidden">
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <GlowingOrb size="sm" active={false} />
+              <div className="flex items-center gap-3.5">
+                <BuddyMascot size="md" mood="friendly" />
                 <div>
                   <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-300">
-                    AI Developer Companion
+                    Your AI Hackathon Mentor
                   </div>
-                  <h3 className="text-base font-extrabold">Ask AI Buddy Anything</h3>
+                  <h3 className="text-base font-extrabold">Ask Buddy Anything</h3>
                 </div>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Generate project architectures, debug tricky errors, or practice your hackathon demo pitch interactively.
+                Stuck on a concept, weird console error, or pitch slide? Chat with Buddy for friendly step-by-step explanations.
               </p>
             </div>
 
@@ -660,100 +793,86 @@ export function HeroSection({
                 onClick={onOpenAiBuddy}
                 className="py-2.5 px-3 text-xs font-bold text-slate-950 bg-white hover:bg-slate-100 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
-                <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-                <span>Chat Now</span>
+                <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+                <span>Chat With Buddy</span>
               </button>
               <button
                 type="button"
-                onClick={() => onNavigateTab('ai-features')}
+                onClick={() => onNavigateTab('code-companion')}
                 className="py-2.5 px-3 text-xs font-bold text-white bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
-                <Rocket className="w-3.5 h-3.5 text-cyan-300" />
-                <span>AI Suite</span>
+                <Terminal className="w-3.5 h-3.5 text-cyan-300" />
+                <span>Code Companion</span>
               </button>
             </div>
           </div>
         </TiltCard>
       </div>
 
-      {/* 5. Quick-Access Tracks, Hackathons & Tools */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
-        {/* Upcoming Hackathons */}
-        <div className="lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-                <Trophy className="w-4 h-4 text-amber-400" />
-                <span>Featured Hackathon</span>
-              </div>
+      {/* 6. Featured Hackathon & Learning Skill Tracks */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+              <Trophy className="w-4 h-4 text-amber-400" />
+              <span>Featured Hackathon</span>
+            </div>
+            <button
+              type="button"
+              onClick={onExploreHackathons}
+              className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+            >
+              <span>Hackathon Radar</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 space-y-2.5">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+              {featuredHackathon.title}
+            </h4>
+            <div className="text-[11px] font-mono text-cyan-600 dark:text-cyan-300">
+              {featuredHackathon.mode} · {featuredHackathon.prizePool}
+            </div>
+            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              {formatDateString(featuredHackathon.startDate)} – {formatDateString(featuredHackathon.endDate)} · Reg closes {formatDateString(featuredHackathon.registrationDeadline)}
+            </div>
+            <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={onExploreHackathons}
-                className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-cyan-500 rounded-xl cursor-pointer"
               >
-                <span>View All</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                Explore Events
               </button>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 space-y-3">
-              <div>
-                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {featuredHackathon.title}
-                </h4>
-                <span className="text-[10px] font-mono text-purple-600 dark:text-cyan-300 mt-1 inline-block">
-                  {featuredHackathon.mode} · {featuredHackathon.prizePool}
-                </span>
-              </div>
-
-              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 space-y-1">
-                <div>
-                  Starts: {formatDateString(featuredHackathon.startDate)} – {formatDateString(featuredHackathon.endDate)}
-                </div>
-                <div className="text-rose-500 dark:text-rose-400 font-semibold">
-                  Reg Closes: {formatDateString(featuredHackathon.registrationDeadline)}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={onExploreHackathons}
-                  className="py-2 text-xs font-bold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-95 rounded-xl cursor-pointer whitespace-nowrap"
-                >
-                  Open Radar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab('calendar')}
-                  className="py-2 text-xs font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 rounded-xl cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap"
-                >
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Calendar</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => onNavigateTab('community')}
+                className="px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-200/70 dark:bg-white/[0.06] rounded-xl cursor-pointer"
+              >
+                Find Teammates
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Learning Tracks Quick Access */}
-        <div className="lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-              <BookOpen className="w-4 h-4 text-cyan-500" />
-              <span>Skill Tracks</span>
+              <Rocket className="w-4 h-4 text-cyan-500" />
+              <span>Skill Learning Tracks</span>
             </div>
             <button
               type="button"
               onClick={onStartLearning}
               className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
             >
-              <span>All Tracks</span>
+              <span>All 9 Tracks</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
             {heroCategoryGrid.map((cat) => {
               const Icon = cat.icon;
               return (
@@ -761,9 +880,9 @@ export function HeroSection({
                   key={cat.id}
                   type="button"
                   onClick={() => onOpenPath(cat.id)}
-                  className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-cyan-400/50 flex flex-col items-center justify-center text-center gap-1.5 transition-all cursor-pointer group"
+                  className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-cyan-400/50 flex flex-col items-center justify-center text-center gap-2 transition-all cursor-pointer group"
                 >
-                  <div className={`p-2 rounded-xl ${cat.color} group-hover:scale-110 transition-transform`}>
+                  <div className={`p-2.5 rounded-xl ${cat.color} group-hover:scale-110 transition-transform`}>
                     <Icon className="w-4 h-4" />
                   </div>
                   <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate w-full">
@@ -772,61 +891,6 @@ export function HeroSection({
                 </button>
               );
             })}
-          </div>
-        </div>
-
-        {/* Dev Tools + Team Finder + Showcase Quick Links */}
-        <div className="lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-              <Wrench className="w-4 h-4 text-purple-400" />
-              <span>Quick Access Tools</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('tools')}
-              className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
-            >
-              <span>Explorer</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2">
-            {heroToolsGrid.map((tool) => (
-              <button
-                key={tool.id}
-                type="button"
-                onClick={() => onNavigateTab('tools')}
-                className="p-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-purple-400/50 text-center flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors"
-              >
-                <div className="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-500 dark:text-purple-300 flex items-center justify-center font-bold text-xs">
-                  {tool.name[0]}
-                </div>
-                <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 truncate w-full">
-                  {tool.name.split(' ')[0]}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('community')}
-              className="py-2 px-3 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Users className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Team Finder</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('showcase')}
-              className="py-2 px-3 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Heart className="w-3.5 h-3.5 text-pink-400" />
-              <span>{SHOWCASE_PROJECTS.length}+ Showcases</span>
-            </button>
           </div>
         </div>
       </div>

@@ -1240,6 +1240,173 @@ Return strict JSON:
   }
 });
 
+// 7h. Idea Lab Generator & Idea Refiner
+app.post('/api/gemini/idea-lab', requireVerifiedAuth, async (req, res) => {
+  try {
+    const {
+      mode = 'generate',
+      domain = 'Student Productivity',
+      skillLevel = 'Absolute Beginner',
+      problemFocus = '',
+      existingIdea = '',
+    } = req.body || {};
+
+    const ai = getGenAIClient();
+    if (!ai) {
+      return res.status(503).json({
+        error: 'Gemini API key is not configured on the server.',
+      });
+    }
+
+    if (mode === 'refine') {
+      const cleanIdea = String(existingIdea || '').trim();
+      if (cleanIdea.length < 5) {
+        return res.status(400).json({ error: 'Please describe your idea so Buddy can refine it.' });
+      }
+      const prompt = `Refine and structure this student hackathon idea for a ${skillLevel} builder:
+Idea: "${cleanIdea}"
+Domain focus: ${domain}
+
+Return strict JSON:
+{
+  "title": "Short project title",
+  "problemStatement": "Clear 2-sentence problem statement",
+  "targetAudience": "Who benefits first and why",
+  "mvpScope": ["Core feature 1", "Core feature 2", "Core feature 3"],
+  "realWorldImpact": "Concrete real-world benefit",
+  "aiApplications": "How AI/ML or Gemini can enhance this without overcomplicating",
+  "recommendedStack": "Beginner-friendly stack",
+  "judgeHook": "1-sentence hook for hackathon judges"
+}`;
+
+      const response = await runWithTimeoutAndRetry((model) =>
+        ai.models.generateContent({
+          model,
+          contents: prompt,
+          config: {
+            systemInstruction:
+              'You are a friendly Hackathon Mentor helping beginners turn vague thoughts into clear, buildable 24-hour MVPs. Return strict JSON.',
+            responseMimeType: 'application/json',
+          },
+        })
+      );
+      const refined = JSON.parse((response.text || '{}').trim());
+      return res.json({ mode: 'refine', refined });
+    }
+
+    const prompt = `Generate 3 beginner-friendly, practical 24-hour hackathon project ideas.
+Domain / Theme: ${domain}
+Builder Skill Level: ${skillLevel}
+${problemFocus ? `Problem Focus: ${problemFocus}` : ''}
+
+Return strict JSON array of 3 objects:
+[
+  {
+    "title": "Catchy clear name",
+    "problemStatement": "2-sentence real problem beginners can solve",
+    "solution": "2-sentence working MVP solution",
+    "targetAudience": "Primary users",
+    "realWorldImpact": "Measurable impact",
+    "aiApplications": "Practical AI/ML feature",
+    "recommendedStack": "Beginner-friendly tech stack",
+    "difficulty": "Beginner | Intermediate"
+  }
+]`;
+
+    const response = await runWithTimeoutAndRetry((model) =>
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          systemInstruction:
+            'You are a patient Hackathon Mentor. Design realistic, exciting beginner MVPs with zero fluff. Return strict JSON array.',
+          responseMimeType: 'application/json',
+        },
+      })
+    );
+    const parsed = JSON.parse((response.text || '[]').trim());
+    return res.json({ mode: 'generate', ideas: Array.isArray(parsed) ? parsed : [] });
+  } catch (error) {
+    const parsed = parseGeminiError(error);
+    return res.status(parsed.status).json({ error: parsed.message, code: parsed.code });
+  }
+});
+
+// 7i. Interactive API Playground Live REST Sandbox (per-user in-memory practice collection)
+const apiDemoStore = new Map<string, Array<{ id: number; title: string; stack: string; status: string; createdAt: string }>>();
+
+function getDemoBucket(uid: string) {
+  if (!apiDemoStore.has(uid)) {
+    apiDemoStore.set(uid, [
+      { id: 1, title: 'Campus Study Match', stack: 'React + Express', status: 'in-progress', createdAt: new Date().toISOString() },
+      { id: 2, title: 'EcoScan Waste Sorter', stack: 'Python + Gemini API', status: 'demo-ready', createdAt: new Date().toISOString() },
+    ]);
+  }
+  return apiDemoStore.get(uid)!;
+}
+
+app.all('/api/sandbox/api-demo/:itemId?', requireVerifiedAuth, (req: AuthenticatedRequest, res) => {
+  const uid = req.authUser!.uid;
+  const bucket = getDemoBucket(uid);
+  const method = req.method.toUpperCase();
+  const rawId = req.params?.itemId;
+  const itemId = rawId ? Number(rawId) : null;
+
+  if (method === 'GET') {
+    if (itemId !== null && Number.isFinite(itemId)) {
+      const found = bucket.find((item) => item.id === itemId);
+      if (!found) return res.status(404).json({ ok: false, status: 404, error: `Project #${itemId} not found.` });
+      return res.json({ ok: true, method: 'GET', data: found });
+    }
+    return res.json({ ok: true, method: 'GET', count: bucket.length, data: bucket });
+  }
+
+  if (method === 'POST') {
+    const { title = '', stack = 'React + Node.js', status = 'idea' } = req.body || {};
+    const cleanTitle = String(title).trim();
+    if (!cleanTitle) {
+      return res.status(400).json({ ok: false, status: 400, error: 'Missing required JSON field: "title".' });
+    }
+    const nextId = bucket.reduce((m, it) => Math.max(m, it.id), 0) + 1;
+    const created = {
+      id: nextId,
+      title: cleanTitle.slice(0, 80),
+      stack: String(stack).slice(0, 60),
+      status: String(status).slice(0, 30),
+      createdAt: new Date().toISOString(),
+    };
+    bucket.push(created);
+    return res.status(201).json({ ok: true, method: 'POST', message: 'Resource created.', data: created });
+  }
+
+  if (method === 'PUT') {
+    const targetId = itemId ?? Number(req.body?.id);
+    const idx = bucket.findIndex((item) => item.id === targetId);
+    if (idx === -1) {
+      return res.status(404).json({ ok: false, status: 404, error: `Provide a valid project id (e.g. /api/sandbox/api-demo/1) to update.` });
+    }
+    bucket[idx] = {
+      ...bucket[idx],
+      ...(req.body?.title ? { title: String(req.body.title).slice(0, 80) } : {}),
+      ...(req.body?.stack ? { stack: String(req.body.stack).slice(0, 60) } : {}),
+      ...(req.body?.status ? { status: String(req.body.status).slice(0, 30) } : {}),
+    };
+    return res.json({ ok: true, method: 'PUT', message: `Project #${targetId} updated.`, data: bucket[idx] });
+  }
+
+  if (method === 'DELETE') {
+    const targetId = itemId ?? Number(req.body?.id);
+    const idx = bucket.findIndex((item) => item.id === targetId);
+    if (idx === -1) {
+      return res.status(404).json({ ok: false, status: 404, error: `Provide a valid project id (e.g. /api/sandbox/api-demo/1) to delete.` });
+    }
+    const [removed] = bucket.splice(idx, 1);
+    return res.json({ ok: true, method: 'DELETE', message: `Project #${targetId} deleted.`, deleted: removed });
+  }
+
+  return res.status(405).json({ ok: false, error: `Method ${method} not allowed.` });
+});
+
 // Setup Vite middleware in dev mode
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
@@ -1259,12 +1426,12 @@ async function startServer() {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hackathon Buddy — Learn. Build. Compete. Grow.</title>
+    <title>Hackathon Buddy — Your Personal Hackathon Universe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <body class="bg-[#060919] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

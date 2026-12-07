@@ -1,9 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   CheckCircle, Play, Code2, AlertTriangle, BookOpen, Download, 
   Terminal, ExternalLink, ChevronRight, CheckCircle2, RotateCcw, Sparkles,
-  Zap, Copy, Check, ShieldAlert, Lightbulb, FileText, Video, Search, X, Lock, Unlock, Award, ArrowRight
+  Zap, Copy, Check, ShieldAlert, Lightbulb, FileText, Video, Search, X, Lock, Unlock, Award, ArrowRight, Wrench, CheckSquare, Square
 } from 'lucide-react';
 import { LEARNING_PATHS } from '../data/learningPaths';
 import { LearningPath, Lesson, Level, ShortNote, VideoLecture } from '../types';
@@ -12,7 +12,9 @@ import { loadWorkspaceState, saveWorkspaceStatePatch } from '../services/userDat
 import {
   getAutoCompletedStageIds,
   HACKATHON_STAGES,
+  loadCompletedMissionTasks,
   loadManualStageIds,
+  saveCompletedMissionTasks,
   saveManualStageIds,
 } from '../data/hackathonJourney';
 
@@ -33,6 +35,8 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
   const [levelFilter, setLevelFilter] = useState<Level | 'All'>('All');
   const [selectedStageId, setSelectedStageId] = useState<string>(HACKATHON_STAGES[0].id);
   const [manualStageIds, setManualStageIds] = useState<string[]>([]);
+  const [completedTaskIds, setCompletedTaskIds] = useState<string[]>([]);
+  const [justCompletedStageId, setJustCompletedStageId] = useState<string | null>(null);
   const [savedEventsCount, setSavedEventsCount] = useState(0);
   
   // YouTube Video State
@@ -68,10 +72,12 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
       setWatchedVideos([]);
       setCompletedLessons([]);
       setManualStageIds([]);
+      setCompletedTaskIds([]);
       setSavedEventsCount(0);
       return;
     }
     setManualStageIds(loadManualStageIds(uid));
+    setCompletedTaskIds(loadCompletedMissionTasks(uid));
     loadWorkspaceState(uid)
       .then((ws) => {
         setWatchedVideos(ws.watchedVideos || []);
@@ -167,6 +173,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
 
   const toggleStageComplete = (stageId: string) => {
     if (!uid) return;
+    const isAlreadyDone = completedStagesSet.has(stageId);
     setManualStageIds((prev) => {
       const next = prev.includes(stageId)
         ? prev.filter((id) => id !== stageId)
@@ -174,10 +181,34 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
       saveManualStageIds(uid, next);
       return next;
     });
+    if (!isAlreadyDone) {
+      setJustCompletedStageId(stageId);
+      window.setTimeout(() => {
+        setJustCompletedStageId((curr) => (curr === stageId ? null : curr));
+      }, 2400);
+    }
+  };
+
+  const toggleTaskComplete = (taskId: string) => {
+    if (!uid) return;
+    setCompletedTaskIds((prev) => {
+      const next = prev.includes(taskId)
+        ? prev.filter((id) => id !== taskId)
+        : [...prev, taskId];
+      saveCompletedMissionTasks(uid, next);
+      return next;
+    });
   };
 
   const selectedStage =
     HACKATHON_STAGES.find((s) => s.id === selectedStageId) || HACKATHON_STAGES[0];
+  const selectedStageIdx = HACKATHON_STAGES.findIndex((s) => s.id === selectedStage.id);
+  const selectedStageDone = completedStagesSet.has(selectedStage.id);
+  const selectedStageUnlocked =
+    selectedStageDone ||
+    selectedStageIdx <= 2 ||
+    completedStagesSet.has(HACKATHON_STAGES[selectedStageIdx - 1]?.id);
+
   const totalXp = HACKATHON_STAGES.filter((s) => completedStagesSet.has(s.id)).reduce(
     (sum, s) => sum + s.xp,
     0
@@ -199,51 +230,51 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Gamified Learning Roadmap</span>
+            <span>Gamified Build Journey &amp; Learning Roadmap</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            From Idea to Live Hackathon Launch
+            From Confusion to Live Hackathon Launch
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Complete the 9-stage hackathon blueprint and dive into hands-on technology tracks with interactive exercises, short notes, and video courses.
+            Complete the 9 step-by-step Missions below to earn XP and build your hackathon project, then dive into dedicated technology tracks.
           </p>
         </div>
 
         <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-panel shrink-0">
-          <Award className="w-5 h-5 text-amber-400" />
+          <Award className="w-5 h-5 text-emerald-400" />
           <div>
             <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">
               {totalXp} XP · {journeyPercent}%
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              {completedStagesSet.size}/{HACKATHON_STAGES.length} Stages Completed
+              {completedStagesSet.size}/{HACKATHON_STAGES.length} Missions Completed
             </div>
           </div>
         </div>
       </div>
 
-      {/* Gamified 9-Stage Hackathon Blueprint Map */}
+      {/* Gamified 9-Mission Hackathon Build Map */}
       <section className="glass-panel-elevated rounded-3xl p-5 sm:p-7 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              9-Stage Hackathon Mastery Map
+              9-Mission Hackathon Build Journey
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Click any stage to inspect beginner guidance, deliverable checklist, and matching workspace tools.
+              Select any mission node to inspect its beginner guide, recommended tools, practical checklist, and matching workspace.
             </p>
           </div>
-          <div className="w-full sm:w-52 bg-slate-200 dark:bg-white/10 h-2 rounded-full overflow-hidden">
+          <div className="w-full sm:w-56 bg-slate-200 dark:bg-white/10 h-2.5 rounded-full overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${journeyPercent}%` }}
               transition={{ duration: 0.45 }}
-              className="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 rounded-full"
+              className="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 rounded-full"
             />
           </div>
         </div>
 
-        {/* Connected 9-Stage Node Rail */}
+        {/* Connected 9-Mission Node Rail */}
         <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 relative">
           {HACKATHON_STAGES.map((stage, idx) => {
             const isDone = completedStagesSet.has(stage.id);
@@ -259,12 +290,12 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                 onClick={() => setSelectedStageId(stage.id)}
                 className={`relative p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                   isSelected
-                    ? 'bg-gradient-to-br from-purple-600/20 to-cyan-500/20 border-cyan-400 shadow-lg shadow-cyan-500/15 ring-1 ring-cyan-400/40'
+                    ? 'bg-gradient-to-br from-violet-600/20 to-cyan-500/20 border-cyan-400 shadow-lg shadow-cyan-500/15 ring-1 ring-cyan-400/40'
                     : isDone
-                    ? 'bg-emerald-500/10 border-emerald-500/35'
+                    ? 'bg-emerald-500/12 border-emerald-500/40'
                     : isUnlocked
-                    ? 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 hover:border-purple-400/40'
-                    : 'bg-slate-50/70 dark:bg-white/[0.02] border-slate-200/70 dark:border-white/5 opacity-75'
+                    ? 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 hover:border-cyan-400/40'
+                    : 'bg-slate-100/80 dark:bg-white/[0.02] border-slate-200/70 dark:border-white/5 opacity-60'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -274,7 +305,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                   {isDone ? (
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   ) : isUnlocked ? (
-                    <Unlock className="w-3 h-3 text-purple-400" />
+                    <Unlock className="w-3 h-3 text-violet-400" />
                   ) : (
                     <Lock className="w-3 h-3 text-slate-400" />
                   )}
@@ -283,93 +314,222 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                   {stage.shortTitle}
                 </div>
                 <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                  +{stage.xp} XP
+                  {isDone ? 'Completed' : isUnlocked ? `+${stage.xp} XP` : 'Locked'}
                 </div>
               </motion.button>
             );
           })}
         </div>
 
-        {/* Selected Stage Inspector Card */}
+        {/* Rich Mission Inspector Card */}
         <motion.div
           key={selectedStage.id}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="rounded-2xl bg-slate-50/90 dark:bg-[#080d22]/85 border border-slate-200 dark:border-white/10 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+          className="rounded-2xl bg-slate-50/90 dark:bg-[#080d22]/90 border border-slate-200 dark:border-white/10 p-6 space-y-6 relative overflow-hidden"
         >
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span className="text-cyan-600 dark:text-cyan-400 font-bold">
-                STAGE 0{selectedStage.order}
-              </span>
-              <span className="text-slate-400">·</span>
-              <span className="text-purple-600 dark:text-purple-300">
-                +{selectedStage.xp} XP
-              </span>
-              <span className="text-slate-400">·</span>
-              <span className="text-slate-500 dark:text-slate-400">
-                Deliverable: {selectedStage.deliverable}
-              </span>
+          <AnimatePresence>
+            {justCompletedStageId === selectedStage.id && (
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-cyan-500/15 to-violet-500/20 border border-emerald-400/40 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-200">
+                  <Sparkles className="w-4 h-4 text-emerald-400" />
+                  <span>
+                    Mission 0{selectedStage.order} completed! +{selectedStage.xp} XP unlocked.
+                  </span>
+                </div>
+                {selectedStageIdx < HACKATHON_STAGES.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStageId(HACKATHON_STAGES[selectedStageIdx + 1].id)}
+                    className="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-[11px] font-bold cursor-pointer whitespace-nowrap"
+                  >
+                    Next Mission →
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+            <div className="space-y-3 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+                <span className="text-cyan-600 dark:text-cyan-400 font-bold">
+                  MISSION 0{selectedStage.order}
+                </span>
+                <span className="text-slate-400">·</span>
+                <span className="text-violet-600 dark:text-violet-300">
+                  +{selectedStage.xp} XP
+                </span>
+                <span className="text-slate-400">·</span>
+                <span className={selectedStageDone ? 'text-emerald-500 font-semibold' : selectedStageUnlocked ? 'text-cyan-500 font-semibold' : 'text-slate-400'}>
+                  {selectedStageDone ? 'Completed' : selectedStageUnlocked ? 'Active / Unlocked' : 'Upcoming (Complete earlier mission to unlock)'}
+                </span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                {selectedStage.order.toString().padStart(2, '0')}. {selectedStage.title}{' '}
+                <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                  — {selectedStage.subtitle}
+                </span>
+              </h3>
+
+              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                {selectedStage.intro}
+              </p>
+
+              <div className="p-4 rounded-2xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 space-y-1">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                  Beginner Explanation
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {selectedStage.beginnerExplanation}
+                </p>
+              </div>
             </div>
-            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              {selectedStage.title} — <span className="font-semibold text-slate-600 dark:text-slate-300">{selectedStage.subtitle}</span>
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              {selectedStage.beginnerSummary}
-            </p>
+
+            <div className="flex flex-wrap lg:flex-col items-stretch gap-2.5 shrink-0 lg:w-56">
+              <button
+                type="button"
+                onClick={() => toggleStageComplete(selectedStage.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+                  selectedStageDone
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
+                    : 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:brightness-110'
+                }`}
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>{selectedStageDone ? 'Mission Completed' : 'Mark as Complete'}</span>
+              </button>
+
+              {onNavigateTab && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab(selectedStage.recommendedTab)}
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap hover:brightness-110"
+                >
+                  <span>Open Workspace</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => onOpenAiBuddyWithContext(selectedStage.aiPrompt)}
+                className="px-4 py-2.5 rounded-xl bg-violet-500/10 border border-violet-400/30 text-violet-700 dark:text-violet-300 text-xs font-semibold hover:bg-violet-500/20 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Ask AI Buddy</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => toggleStageComplete(selectedStage.id)}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
-                completedStagesSet.has(selectedStage.id)
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
-                  : 'bg-slate-200 dark:bg-white/[0.08] text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-white/15'
-              }`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>
-                {completedStagesSet.has(selectedStage.id) ? 'Stage Completed' : 'Complete Stage'}
-              </span>
-            </button>
+          {/* Step-by-step instructions, Interactive Tasks, Tools & Resources */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2 border-t border-slate-200 dark:border-white/10">
+            {/* Step-by-Step Instructions */}
+            <div className="lg:col-span-5 space-y-2.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Step-by-Step Instructions
+              </div>
+              <ol className="space-y-2">
+                {selectedStage.steps.map((stepText, idx) => (
+                  <li
+                    key={stepText}
+                    className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
+                  >
+                    <span className="w-5 h-5 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 font-mono font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <span>{stepText}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-            {selectedStage.recommendedPathId ? (
-              <button
-                type="button"
-                onClick={() => {
-                  const found = LEARNING_PATHS.find((p) => p.id === selectedStage.recommendedPathId);
-                  if (found) {
-                    setSelectedPath(found);
-                    setSelectedLesson(found.lessons[0]);
-                  }
-                }}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-              >
-                <span>Open Matching Track</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            ) : onNavigateTab ? (
-              <button
-                type="button"
-                onClick={() => onNavigateTab(selectedStage.recommendedTab)}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-              >
-                <span>Launch Workspace</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            ) : null}
+            {/* Interactive Practical Tasks */}
+            <div className="lg:col-span-4 space-y-2.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Practical Tasks Checklist
+              </div>
+              <div className="space-y-2">
+                {selectedStage.tasks.map((task) => {
+                  const checked = completedTaskIds.includes(task.id);
+                  return (
+                    <button
+                      key={task.id}
+                      type="button"
+                      onClick={() => toggleTaskComplete(task.id)}
+                      className={`w-full text-left p-3 rounded-xl border text-xs flex items-start gap-2.5 cursor-pointer transition-colors ${
+                        checked
+                          ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-800 dark:text-emerald-200'
+                          : 'bg-white dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-cyan-400/40'
+                      }`}
+                    >
+                      {checked ? (
+                        <CheckSquare className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      ) : (
+                        <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                      )}
+                      <span className={checked ? 'line-through opacity-85' : ''}>{task.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => onOpenAiBuddyWithContext(selectedStage.aiPrompt)}
-              className="px-3.5 py-2.5 rounded-xl bg-purple-500/10 border border-purple-400/30 text-purple-700 dark:text-purple-300 text-xs font-semibold hover:bg-purple-500/20 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Ask AI Buddy</span>
-            </button>
+            {/* Recommended Tools & Learning Resources */}
+            <div className="lg:col-span-3 space-y-3">
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                  Recommended Tools
+                </div>
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                  {selectedStage.recommendedTools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-white/[0.06] border border-slate-300/60 dark:border-white/10"
+                    >
+                      <Wrench className="w-3 h-3 text-cyan-400" />
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                  Learning Resources
+                </div>
+                <div className="space-y-1.5">
+                  {selectedStage.learningResources.map((res) => (
+                    <button
+                      key={res.label}
+                      type="button"
+                      onClick={() => {
+                        if (res.pathId) {
+                          const found = LEARNING_PATHS.find((p) => p.id === res.pathId);
+                          if (found) {
+                            setSelectedPath(found);
+                            setSelectedLesson(found.lessons[0]);
+                          }
+                        } else if (res.tab && onNavigateTab) {
+                          onNavigateTab(res.tab);
+                        }
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/10 text-xs font-semibold text-cyan-700 dark:text-cyan-300 flex items-center justify-between gap-2 cursor-pointer"
+                    >
+                      <span className="truncate">{res.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </section>

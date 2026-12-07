@@ -9,6 +9,13 @@ import {
   Users,
   Code2,
   ArrowRight,
+  Lightbulb,
+  Layers,
+  Palette,
+  Terminal,
+  Globe,
+  GitBranch,
+  Presentation,
 } from 'lucide-react';
 import { LEARNING_PATHS } from '../data/learningPaths';
 import { HACKATHONS } from '../data/hackathons';
@@ -21,7 +28,14 @@ interface SearchModalProps {
 }
 
 const QUICK_WORKSPACES = [
-  { tab: 'playground', label: 'Project Workspace & Sandbox', tag: 'Workspace', icon: Code2 },
+  { tab: 'idea-lab', label: 'Idea Lab (Brainstorm, Refine & Save Ideas)', tag: 'Build', icon: Lightbulb },
+  { tab: 'tech-explorer', label: 'Tech Stack Explorer & Architecture Flow', tag: 'Learn', icon: Layers },
+  { tab: 'uiux-studio', label: 'UI/UX Studio (Wireframes, Colors & Layouts)', tag: 'Design', icon: Palette },
+  { tab: 'code-companion', label: 'Code Companion (Explain, Generate & Debug)', tag: 'AI Code', icon: Terminal },
+  { tab: 'api-playground', label: 'API Playground (Live GET/POST/JSON Tester)', tag: 'API Lab', icon: Globe },
+  { tab: 'github-guide', label: 'GitHub Guide (Commits, Branches & PRs)', tag: 'Git', icon: GitBranch },
+  { tab: 'pitch-builder', label: 'Pitch Builder (8-Slide Hackathon Deck)', tag: 'Pitch', icon: Presentation },
+  { tab: 'playground', label: 'My Projects & Live Code Sandbox', tag: 'Workspace', icon: Code2 },
   { tab: 'ai-features', label: 'AI Suite (Readiness, GitHub, Evaluator)', tag: 'AI Tools', icon: Sparkles },
   { tab: 'community', label: 'Team Finder & Project Ideas', tag: 'Community', icon: Users },
 ];

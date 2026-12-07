@@ -3,7 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -22,51 +23,56 @@
 
   .dark body {
     background-color: #060919;
-    color: #f1f5f9;
+    color: #eef2ff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
 
-/* Cosmic Glassmorphism & Surface Tokens */
+/* Hackathon Universe Surfaces */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(148, 163, 184, 0.24);
-  box-shadow: 0 12px 36px -14px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.08);
 }
 
 .dark .glass-panel {
-  background: rgba(13, 20, 45, 0.74);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 20px 50px -18px rgba(2, 6, 23, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  background: rgba(13, 19, 40, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 18px 42px -18px rgba(2, 6, 23, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
 .glass-panel-elevated {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(148, 163, 184, 0.28);
-  box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 16px 40px -16px rgba(15, 23, 42, 0.12);
 }
 
 .dark .glass-panel-elevated {
-  background: rgba(15, 23, 52, 0.85);
-  border: 1px solid rgba(139, 92, 246, 0.22);
-  box-shadow: 0 24px 60px -16px rgba(2, 6, 23, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  background: rgba(16, 23, 48, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 22px 54px -16px rgba(2, 6, 23, 0.84), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
 }
 
 /* Subtle Grid Overlay */
 .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .dark .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -76,15 +82,15 @@
 }
 
 .glow-purple {
-  box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.45);
+  box-shadow: 0 0 28px -6px rgba(124, 58, 237, 0.36);
 }
 
 .glow-cyan {
-  box-shadow: 0 0 28px -6px rgba(34, 211, 238, 0.42);
+  box-shadow: 0 0 28px -6px rgba(34, 211, 238, 0.38);
 }
 
-.glow-pink {
-  box-shadow: 0 0 28px -6px rgba(236, 72, 153, 0.42);
+.glow-mint {
+  box-shadow: 0 0 28px -6px rgba(52, 211, 153, 0.35);
 }
 
 /* Animated Gradient Typography */
@@ -101,12 +107,12 @@
 }
 
 .text-gradient-animated {
-  background: linear-gradient(120deg, #38bdf8, #a855f7, #ec4899, #22d3ee, #818cf8);
+  background: linear-gradient(120deg, #38bdf8, #818cf8, #34d399, #22d3ee, #60a5fa);
   background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradientTextFlow 7s ease-in-out infinite;
+  animation: gradientTextFlow 8s ease-in-out infinite;
 }
 
 @keyframes welcomeLogoEntrance {

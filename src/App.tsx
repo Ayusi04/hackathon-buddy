@@ -31,6 +31,14 @@ import { ProfileDashboardView } from './components/profile/ProfileDashboardView'
 import { AdminDashboardView } from './components/admin/AdminDashboardView';
 import { WelcomeView } from './components/WelcomeView';
 import { CosmicBackdrop, GlowingOrb, PageTransition } from './components/ui/MotionPrimitives';
+import { BuddyMascot } from './components/ui/BuddyMascot';
+import { IdeaLabView } from './components/universe/IdeaLabView';
+import { TechStackExplorerView } from './components/universe/TechStackExplorerView';
+import { UiUxStudioView } from './components/universe/UiUxStudioView';
+import { CodeCompanionView } from './components/universe/CodeCompanionView';
+import { ApiPlaygroundView } from './components/universe/ApiPlaygroundView';
+import { GitHubGuideView } from './components/universe/GitHubGuideView';
+import { PitchBuilderView } from './components/universe/PitchBuilderView';
 import { useAuth } from './context/AuthContext';
 
 export default function App() {
@@ -341,6 +349,46 @@ export default function App() {
                     />
                   )}
 
+                  {activeTab === 'idea-lab' && (
+                    <IdeaLabView
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                      onNavigateTab={navigateTab}
+                    />
+                  )}
+
+                  {activeTab === 'tech-explorer' && (
+                    <TechStackExplorerView
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                      onNavigateTab={navigateTab}
+                    />
+                  )}
+
+                  {activeTab === 'uiux-studio' && (
+                    <UiUxStudioView
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                      onNavigateTab={navigateTab}
+                    />
+                  )}
+
+                  {activeTab === 'code-companion' && (
+                    <CodeCompanionView
+                      onOpenAiBuddyWithContext={handleOpenAiWithContext}
+                      onNavigateTab={navigateTab}
+                    />
+                  )}
+
+                  {activeTab === 'api-playground' && (
+                    <ApiPlaygroundView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
+                  )}
+
+                  {activeTab === 'github-guide' && (
+                    <GitHubGuideView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
+                  )}
+
+                  {activeTab === 'pitch-builder' && (
+                    <PitchBuilderView onOpenAiBuddyWithContext={handleOpenAiWithContext} />
+                  )}
+
                   {activeTab === 'academy' && (
                     <AcademyView
                       initialPathId={selectedAcademyPathId}
@@ -403,11 +451,11 @@ export default function App() {
           <button
             type="button"
             onClick={() => setAiBuddyOpen(true)}
-            className="fixed bottom-6 right-6 z-40 pl-2 pr-4 py-2 glass-panel-elevated hover:border-cyan-400/50 text-slate-900 dark:text-white font-bold text-xs rounded-full shadow-2xl hover:scale-105 transition-all flex items-center gap-2.5 cursor-pointer glow-purple"
-            title="Open AI Developer Companion"
+            className="fixed bottom-6 right-6 z-40 pl-1.5 pr-4 py-1.5 glass-panel-elevated hover:border-cyan-400/50 text-slate-900 dark:text-white font-bold text-xs rounded-full shadow-2xl hover:scale-105 transition-all flex items-center gap-2.5 cursor-pointer glow-cyan"
+            title="Open Buddy AI Mentor"
           >
-            <GlowingOrb size="xs" active={false} />
-            <span>Ask AI Buddy</span>
+            <BuddyMascot size="xs" mood="friendly" />
+            <span>Ask Buddy</span>
           </button>
 
           {/* Modals & Drawers */}

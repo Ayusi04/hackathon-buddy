@@ -3,114 +3,152 @@ import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Bot,
-  BookOpen,
   Braces,
   ChevronDown,
   Code2,
+  Compass,
   Cpu,
   Database,
   GitBranch,
   Layers,
+  Lightbulb,
+  Palette,
+  Presentation,
   Rocket,
   Sparkles,
   Terminal,
   Trophy,
-  Wrench,
 } from 'lucide-react';
-import heroIllustration from '../assets/images/hackathon_buddy_welcome_hero_1795493347126.jpg';
-import { CosmicBackdrop, GlowingOrb, TiltCard } from './ui/MotionPrimitives';
+import heroLaptopUniverse from '../assets/images/hero_laptop_universe_1796654448950.jpg';
+import { CosmicBackdrop, ScrollReveal, TiltCard } from './ui/MotionPrimitives';
+import { BuddyMascot } from './ui/BuddyMascot';
 
 interface WelcomeViewProps {
   isAuthenticated: boolean;
   onExplore: (preferredTab?: string) => void;
 }
 
-interface FeatureCard {
-  id: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  targetTab: string;
-  accentGradient: string;
-  iconColor: string;
-  icon: typeof BookOpen;
-}
-
-const FEATURE_CARDS: FeatureCard[] = [
+const TOOLKIT_CARDS = [
   {
-    id: 'learn-build',
-    eyebrow: '01 · GAMIFIED ROADMAP',
-    title: '9-Stage Hackathon Mastery',
+    id: 'idea-lab',
+    num: '01',
+    title: 'Idea Lab',
     description:
-      'Step seamlessly from understanding problem statements to UI/UX, full-stack coding, API integration, and live deployment.',
-    targetTab: 'academy',
-    accentGradient: 'from-purple-500/20 via-indigo-500/10 to-transparent',
-    iconColor: 'text-purple-400',
-    icon: BookOpen,
+      'Turn fuzzy interests into clear problem statements, target audiences, and feasible 24-hour MVP concepts powered by AI.',
+    targetTab: 'idea-lab',
+    icon: Lightbulb,
+    accent: 'from-violet-500/20 via-indigo-500/5 to-transparent',
+    iconColor: 'text-violet-300',
   },
   {
-    id: 'ai-buddy',
-    eyebrow: '02 · AI COMPANION',
-    title: 'AI Mentor & Debug Suite',
+    id: 'tech-explorer',
+    num: '02',
+    title: 'Tech Stack Explorer',
     description:
-      'Brainstorm winning ideas, get beginner-friendly code explanations, autofix runtime bugs, and score your hackathon readiness.',
-    targetTab: 'ai-features',
-    accentGradient: 'from-cyan-500/20 via-blue-500/10 to-transparent',
-    iconColor: 'text-cyan-400',
-    icon: Bot,
+      'Learn what React, Node.js, Python, Firebase, MongoDB, and Gemini API do — and see visually how they connect together.',
+    targetTab: 'tech-explorer',
+    icon: Layers,
+    accent: 'from-cyan-500/20 via-blue-500/5 to-transparent',
+    iconColor: 'text-cyan-300',
   },
   {
-    id: 'project-workspace',
-    eyebrow: '03 · LIVE WORKSPACE',
-    title: 'Multi-File Code Sandbox',
+    id: 'uiux-studio',
+    num: '03',
+    title: 'UI/UX Studio',
     description:
-      'Write HTML, CSS, JavaScript, Python, or C++ in-browser with live web preview, execution diff comparison, and milestone tracking.',
-    targetTab: 'playground',
-    accentGradient: 'from-pink-500/20 via-purple-500/10 to-transparent',
-    iconColor: 'text-pink-400',
+      'Experiment interactively with wireframes, responsive layouts, typography pairings, color palettes, and user journeys.',
+    targetTab: 'uiux-studio',
+    icon: Palette,
+    accent: 'from-blue-500/20 via-violet-500/5 to-transparent',
+    iconColor: 'text-blue-300',
+  },
+  {
+    id: 'code-companion',
+    num: '04',
+    title: 'Code Companion & Sandbox',
+    description:
+      'Generate beginner code, debug errors in plain English, and run HTML, CSS, JavaScript, Python, or C++ live in-browser.',
+    targetTab: 'code-companion',
     icon: Code2,
+    accent: 'from-emerald-500/20 via-cyan-500/5 to-transparent',
+    iconColor: 'text-emerald-300',
   },
   {
-    id: 'discover-hackathons',
-    eyebrow: '04 · LIVE RADAR',
-    title: 'Hackathons & Dev Tools',
+    id: 'api-github',
+    num: '05',
+    title: 'API Playground & GitHub Guide',
     description:
-      'Track national & regional student hackathons, college tech events, curated developer tools, and team-finding opportunities.',
-    targetTab: 'radar',
-    accentGradient: 'from-blue-500/20 via-cyan-500/10 to-transparent',
-    iconColor: 'text-blue-400',
-    icon: Trophy,
+      'Send real GET/POST requests, inspect JSON responses, and practice Git commits, branches, and pull requests visually.',
+    targetTab: 'api-playground',
+    icon: GitBranch,
+    accent: 'from-indigo-500/20 via-cyan-500/5 to-transparent',
+    iconColor: 'text-cyan-300',
+  },
+  {
+    id: 'pitch-builder',
+    num: '06',
+    title: 'Pitch Builder & Judge Prep',
+    description:
+      'Assemble an 8-section hackathon presentation deck, polish your 2-minute demo script, and rehearse with AI Buddy.',
+    targetTab: 'pitch-builder',
+    icon: Presentation,
+    accent: 'from-purple-500/20 via-emerald-500/5 to-transparent',
+    iconColor: 'text-purple-300',
   },
 ];
 
-const JOURNEY_PREVIEW_STAGES = [
-  { num: '01', name: 'Problem', detail: 'Decode judging rubrics & pain points' },
-  { num: '02', name: 'Ideation', detail: 'Shape a sharp, feasible MVP concept' },
-  { num: '03', name: 'UI/UX', detail: 'Wireframe crisp, demo-ready screens' },
-  { num: '04', name: 'Frontend', detail: 'Build interactive React & Tailwind UI' },
-  { num: '05', name: 'Backend', detail: 'Create Express/FastAPI endpoints' },
-  { num: '06', name: 'Database', detail: 'Persist state securely with cloud rules' },
-  { num: '07', name: 'AI / APIs', detail: 'Integrate Gemini & third-party APIs' },
-  { num: '08', name: 'GitHub', detail: 'Ship clean commits & documentation' },
-  { num: '09', name: 'Deploy', detail: 'Launch live URL & deliver your pitch' },
+const JOURNEY_MISSIONS = [
+  { num: '01', name: 'Find Your Idea', tab: 'idea-lab' },
+  { num: '02', name: 'Research Problem', tab: 'idea-lab' },
+  { num: '03', name: 'Choose Stack', tab: 'tech-explorer' },
+  { num: '04', name: 'Design UI/UX', tab: 'uiux-studio' },
+  { num: '05', name: 'Build Frontend', tab: 'playground' },
+  { num: '06', name: 'Connect Backend', tab: 'code-companion' },
+  { num: '07', name: 'Integrate APIs', tab: 'api-playground' },
+  { num: '08', name: 'Deploy Project', tab: 'github-guide' },
+  { num: '09', name: 'Prepare Pitch', tab: 'pitch-builder' },
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: '01',
+    title: 'Pick a Spark in Idea Lab',
+    detail:
+      'Tell Buddy your interests or college challenge. Get 3 scoped, beginner-ready hackathon concepts with target audiences and tech stacks.',
+    icon: Compass,
+  },
+  {
+    step: '02',
+    title: 'Build Guided Missions Step by Step',
+    detail:
+      'Unlock 9 visual missions — from wireframing screens and writing frontend code to testing live APIs and pushing clean Git commits.',
+    icon: Terminal,
+  },
+  {
+    step: '03',
+    title: 'Ship Live & Pitch With Confidence',
+    detail:
+      'Assemble your 8-slide hackathon pitch deck, evaluate your readiness score, and walk onto demo day knowing every piece works.',
+    icon: Trophy,
+  },
 ];
 
 export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
   const prefersReduced = useReducedMotion();
   const [isEntering, setIsEntering] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
-  const [selectedStageIdx, setSelectedStageIdx] = useState(1);
+  const [heroImageFailed, setHeroImageFailed] = useState(false);
+  const [selectedMissionIdx, setSelectedMissionIdx] = useState(0);
 
   const handleEnter = (preferredTab?: string) => {
     if (isEntering) return;
     setIsEntering(true);
     window.setTimeout(() => {
       onExplore(preferredTab);
-    }, 200);
+    }, 180);
   };
 
-  const scrollToFeatures = () => {
-    const el = document.getElementById('features-showcase');
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
     }
@@ -124,47 +162,54 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
     >
       <CosmicBackdrop intense />
 
-      {/* Top Navigation Bar */}
-      <header className="relative z-20 w-full border-b border-white/10 bg-[#060919]/70 backdrop-blur-xl">
+      {/* Minimal Sticky Top Navigation */}
+      <header className="relative z-20 w-full border-b border-white/10 bg-[#060919]/75 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/30">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-violet-600/30">
               <Rocket className="w-4 h-4" />
             </div>
-            <span className="text-base sm:text-lg font-extrabold tracking-tight text-white">
-              HACKATHON <span className="text-cyan-400">BUDDY</span>
-            </span>
+            <div>
+              <span className="text-base font-extrabold tracking-tight text-white">
+                HACKATHON <span className="text-cyan-400">BUDDY</span>
+              </span>
+              <span className="hidden sm:inline-block ml-2.5 text-[11px] font-mono text-slate-400">
+                Your Personal Hackathon Universe
+              </span>
+            </div>
           </div>
 
           <nav
-            aria-label="Landing highlights"
+            aria-label="Landing navigation"
             className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
           >
-            <a
-              href="#features-showcase"
-              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0"
-            >
-              Features
-            </a>
-            <a
-              href="#journey-map"
-              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0"
-            >
-              9-Stage Journey
-            </a>
             <button
               type="button"
-              onClick={() => handleEnter('academy')}
-              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => scrollToSection('confusion-to-creation')}
+              className="hover:text-cyan-300 transition-colors cursor-pointer"
             >
-              Roadmap
+              Why Buddy
             </button>
             <button
               type="button"
-              onClick={() => handleEnter('radar')}
-              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => scrollToSection('toolkit-showcase')}
+              className="hover:text-cyan-300 transition-colors cursor-pointer"
             >
-              Hackathons
+              Toolkit
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('learn-while-building')}
+              className="hover:text-cyan-300 transition-colors cursor-pointer"
+            >
+              9 Missions
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('how-it-works')}
+              className="hover:text-cyan-300 transition-colors cursor-pointer"
+            >
+              How It Works
             </button>
           </nav>
 
@@ -172,148 +217,139 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
             <button
               type="button"
               onClick={() => handleEnter()}
-              className="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 hover:border-cyan-400/50 text-xs font-semibold text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 hover:border-cyan-400/50 text-xs font-semibold text-white transition-all cursor-pointer whitespace-nowrap"
             >
-              {isAuthenticated ? 'Open Workspace' : 'Sign In'}
+              {isAuthenticated ? 'Enter Dashboard' : 'Sign In'}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Above-the-Fold Hero Section */}
       <main className="relative z-10 flex-1">
+        {/* 1. Above-the-Fold Futuristic Playground Hero */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy & Two Primary CTAs */}
+            {/* Hero Headline, Subtitle & Primary CTAs */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-6"
             >
-              {/* Brand Eyebrow Lockup */}
-              <div className="inline-flex items-center gap-3 pr-4 pl-2 py-1.5 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/12 shadow-lg shadow-purple-950/40">
-                <GlowingOrb size="xs" active={false} />
+              <div className="inline-flex items-center gap-3 pr-4 pl-2 py-1.5 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/12 shadow-lg shadow-indigo-950/50">
+                <BuddyMascot size="xs" mood="friendly" />
                 <span className="text-xs font-mono uppercase tracking-widest text-cyan-300">
-                  AI-Powered Student Launchpad
+                  Your Personal Hackathon Universe
                 </span>
               </div>
 
-              {/* Exact Required Headline with Animated Gradient Typography */}
               <h1
-                className="font-extrabold tracking-tight leading-[1.06] text-white text-balance"
-                style={{ fontSize: 'clamp(2.2rem, 4.3vw, 3.85rem)' }}
+                className="font-extrabold tracking-tight leading-[1.05] text-white text-balance"
+                style={{ fontSize: 'clamp(2.35rem, 4.5vw, 3.95rem)' }}
               >
-                From Zero Ideas to{' '}
-                <span className="text-gradient-animated">
-                  Your First Hackathon Win.
-                </span>
+                Got a hackathon idea?{' '}
+                <span className="text-gradient-animated">Let&apos;s build it.</span>
               </h1>
 
-              {/* Exact Required Supporting Text */}
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                Your personal AI companion to understand, build, and launch your first hackathon project.
+                From confusing ideas to working projects. Your AI-powered companion makes every step easier.
               </p>
 
-              {/* Two Prominent CTA Buttons */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <motion.button
                   type="button"
                   onClick={() => handleEnter()}
                   whileHover={prefersReduced ? undefined : { scale: 1.02, y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white font-bold text-sm sm:text-base shadow-2xl shadow-purple-600/35 hover:shadow-cyan-500/30 transition-shadow cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                  className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-2xl shadow-cyan-500/25 hover:brightness-110 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                 >
                   <Rocket className="w-4 h-4" />
-                  <span>{isAuthenticated ? 'Enter Dashboard' : 'Start Your Journey'}</span>
+                  <span>Start My Journey</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </motion.button>
 
                 <motion.button
                   type="button"
-                  onClick={scrollToFeatures}
+                  onClick={() => scrollToSection('toolkit-showcase')}
                   whileHover={prefersReduced ? undefined : { scale: 1.02, y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 hover:border-cyan-400/45 text-white font-semibold text-sm sm:text-base backdrop-blur-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 hover:border-cyan-400/45 text-white font-semibold text-sm sm:text-base backdrop-blur-xl transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Sparkles className="w-4 h-4 text-cyan-300" />
                   <span>Explore Features</span>
                 </motion.button>
               </div>
 
-              {/* Quiet monospace capability markers */}
               <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-400">
+                <span className="flex items-center gap-1.5">
+                  <Lightbulb className="w-3.5 h-3.5 text-violet-400" />
+                  Idea Lab
+                </span>
+                <span className="text-slate-600">·</span>
                 <span className="flex items-center gap-1.5">
                   <Terminal className="w-3.5 h-3.5 text-cyan-400" />
                   Live Code Sandbox
                 </span>
                 <span className="text-slate-600">·</span>
                 <span className="flex items-center gap-1.5">
-                  <Bot className="w-3.5 h-3.5 text-purple-400" />
-                  Gemini AI Mentor
-                </span>
-                <span className="text-slate-600">·</span>
-                <span className="flex items-center gap-1.5">
-                  <Trophy className="w-3.5 h-3.5 text-pink-400" />
-                  Hackathon Radar
+                  <Bot className="w-3.5 h-3.5 text-emerald-400" />
+                  Buddy AI Mentor
                 </span>
               </div>
             </motion.div>
 
-            {/* Right Interactive 3D-Inspired Holographic Showcase */}
+            {/* Right Interactive 3D Laptop + Buddy AI Mascot Stage */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 relative flex items-center justify-center"
             >
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-3xl bg-gradient-to-tr from-cyan-500/25 via-purple-600/30 to-pink-500/20 blur-3xl pointer-events-none"
+                className="absolute inset-4 rounded-3xl bg-gradient-to-tr from-cyan-500/20 via-violet-600/25 to-emerald-400/15 blur-3xl pointer-events-none"
               />
 
               <div className="relative w-full max-w-xl">
                 <TiltCard
-                  maxTilt={7}
-                  className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0c1229]/85 backdrop-blur-2xl shadow-2xl shadow-purple-950/70"
+                  maxTilt={6}
+                  className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0b1124]/90 backdrop-blur-2xl shadow-2xl shadow-indigo-950/70"
                 >
-                  <div className="relative aspect-[16/11] overflow-hidden">
-                    {!imageFailed ? (
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    {!heroImageFailed ? (
                       <img
-                        src={heroIllustration}
-                        alt="Student developer workspace with holographic code and AI assistant"
+                        src={heroLaptopUniverse}
+                        alt="3D developer laptop workspace surrounded by glowing code and UI components"
                         referrerPolicy="no-referrer"
-                        onError={() => setImageFailed(true)}
+                        onError={() => setHeroImageFailed(true)}
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#0f1636] via-[#1c1347] to-[#0b1026] flex flex-col items-center justify-center p-8 text-center gap-4">
-                        <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-xl">
-                          <Code2 className="w-10 h-10" />
-                        </div>
+                      <div className="w-full h-full bg-gradient-to-br from-[#0f1738] via-[#1b1445] to-[#081026] flex flex-col items-center justify-center p-8 text-center gap-3">
+                        <Code2 className="w-12 h-12 text-cyan-400" />
                         <p className="text-sm font-semibold text-slate-200">
-                          Interactive AI Developer Launchpad
+                          Interactive Hackathon Builder Universe
                         </p>
                       </div>
                     )}
 
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#060919] via-[#060919]/30 to-transparent pointer-events-none"
+                      className="absolute inset-0 bg-gradient-to-t from-[#060919] via-[#060919]/35 to-transparent pointer-events-none"
                     />
 
-                    {/* Interactive Mini Mission Preview Strip */}
-                    <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#070b1e]/85 backdrop-blur-xl border border-white/15 p-3.5 space-y-2.5">
+                    {/* Interactive Buddy + Mission Rail Overlay */}
+                    <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#070b1e]/90 backdrop-blur-xl border border-white/15 p-3.5 space-y-2.5">
                       <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <GlowingOrb size="sm" active={true} />
+                        <div className="flex items-center gap-3 min-w-0">
+                          <BuddyMascot size="sm" mood="friendly" />
                           <div className="min-w-0">
                             <div className="text-xs font-bold text-white truncate">
-                              Stage {JOURNEY_PREVIEW_STAGES[selectedStageIdx].num}:{' '}
-                              {JOURNEY_PREVIEW_STAGES[selectedStageIdx].name}
+                              Mission {JOURNEY_MISSIONS[selectedMissionIdx].num}:{' '}
+                              {JOURNEY_MISSIONS[selectedMissionIdx].name}
                             </div>
-                            <div className="text-[11px] text-cyan-200/80 truncate">
-                              {JOURNEY_PREVIEW_STAGES[selectedStageIdx].detail}
+                            <div className="text-[11px] text-cyan-200/85 truncate">
+                              Buddy guides you step by step — click any mission dot
                             </div>
                           </div>
                         </div>
@@ -321,29 +357,29 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleEnter('academy');
+                            handleEnter(JOURNEY_MISSIONS[selectedMissionIdx].tab);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-[11px] font-semibold text-cyan-300 whitespace-nowrap shrink-0 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-[11px] font-bold text-cyan-200 whitespace-nowrap shrink-0 cursor-pointer"
                         >
-                          Open Path
+                          Open Step
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-9 gap-1">
-                        {JOURNEY_PREVIEW_STAGES.map((st, idx) => (
+                      <div className="grid grid-cols-9 gap-1.5">
+                        {JOURNEY_MISSIONS.map((m, idx) => (
                           <button
-                            key={st.num}
+                            key={m.num}
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              setSelectedStageIdx(idx);
+                              setSelectedMissionIdx(idx);
                             }}
-                            title={`Stage ${st.num}: ${st.name}`}
+                            title={`Mission ${m.num}: ${m.name}`}
                             className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                              idx === selectedStageIdx
-                                ? 'bg-gradient-to-r from-cyan-400 to-purple-500 scale-y-125'
-                                : idx < selectedStageIdx
-                                ? 'bg-cyan-400/50'
+                              idx === selectedMissionIdx
+                                ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 scale-y-125'
+                                : idx < selectedMissionIdx
+                                ? 'bg-cyan-400/55'
                                 : 'bg-white/15 hover:bg-white/30'
                             }`}
                           />
@@ -353,30 +389,30 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
                   </div>
                 </TiltCard>
 
-                {/* Floating Tech Symbol Pills (Pure Decorative Ambient Nodes) */}
+                {/* Ambient Floating Coding Doodles (Pure Decorative Motion) */}
                 <div
                   aria-hidden="true"
                   className="animate-welcome-float hidden sm:flex absolute -top-4 -left-4 px-3.5 py-2 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-cyan-400/30 shadow-xl items-center gap-2"
                 >
                   <Braces className="w-4 h-4 text-cyan-400" />
-                  <span className="font-mono text-xs font-semibold text-cyan-200">{'{ ship: true }'}</span>
+                  <span className="font-mono text-xs font-semibold text-cyan-200">{'{ build: "MVP" }'}</span>
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="animate-welcome-float-slow hidden sm:flex absolute -top-5 right-6 px-3.5 py-2 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-purple-400/35 shadow-xl items-center gap-2"
-                  style={{ animationDelay: '-1.5s' }}
+                  className="animate-welcome-float-slow hidden sm:flex absolute -top-5 right-6 px-3.5 py-2 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-violet-400/35 shadow-xl items-center gap-2"
+                  style={{ animationDelay: '-1.4s' }}
                 >
-                  <Cpu className="w-4 h-4 text-purple-300" />
-                  <span className="font-mono text-xs font-semibold text-purple-200">&lt;GeminiAI /&gt;</span>
+                  <Cpu className="w-4 h-4 text-violet-300" />
+                  <span className="font-mono text-xs font-semibold text-violet-200">&lt;AI_Buddy /&gt;</span>
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="animate-welcome-float hidden sm:flex absolute top-1/3 -right-5 p-3 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-pink-400/30 shadow-xl"
-                  style={{ animationDelay: '-2.6s' }}
+                  className="animate-welcome-float hidden sm:flex absolute top-1/3 -right-5 p-3 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-emerald-400/30 shadow-xl"
+                  style={{ animationDelay: '-2.5s' }}
                 >
-                  <GitBranch className="w-5 h-5 text-pink-300" />
+                  <GitBranch className="w-5 h-5 text-emerald-300" />
                 </div>
 
                 <div
@@ -390,12 +426,12 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
             </motion.div>
           </div>
 
-          {/* Animated Scroll Indicator */}
+          {/* Scroll Prompt */}
           <div className="mt-10 flex justify-center">
             <button
               type="button"
-              onClick={scrollToFeatures}
-              aria-label="Scroll to explore features"
+              onClick={() => scrollToSection('confusion-to-creation')}
+              aria-label="Scroll to explore how Hackathon Buddy works"
               className="flex flex-col items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
             >
               <span>Scroll to Explore</span>
@@ -409,129 +445,242 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
           </div>
         </section>
 
-        {/* Feature Showcase Grid */}
+        {/* 2. Section: From Confusion to Creation. */}
         <section
-          id="features-showcase"
-          aria-label="Platform capabilities"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 space-y-12"
+          id="confusion-to-creation"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-white/10 pt-10">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">
-                Platform Architecture
+          <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <p className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+                Why Beginners Stall
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Everything you need to build and win.
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                From Confusion to Creation.
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Most first-time participants freeze at hour zero because nobody translates big hackathon buzzwords into clear, bite-sized actions. Hackathon Buddy turns overwhelm into momentum.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-2xl p-6 bg-[#0b1124]/80 border border-white/10 space-y-3">
+                <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                  Without Guidance
+                </div>
+                <ul className="space-y-2.5 text-sm text-slate-300">
+                  <li>· Staring at a blank screen unsure what to build</li>
+                  <li>· Picking overly complex tools you cannot finish in time</li>
+                  <li>· Getting stuck for hours on unfamiliar API &amp; Git errors</li>
+                  <li>· Rushing slides five minutes before judging starts</li>
+                </ul>
+              </div>
+
+              <div className="rounded-2xl p-6 bg-gradient-to-br from-cyan-500/10 via-violet-600/10 to-emerald-500/10 border border-cyan-400/30 space-y-3">
+                <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">
+                  With Hackathon Buddy
+                </div>
+                <ul className="space-y-2.5 text-sm text-white">
+                  <li>· AI Idea Lab scopes a crisp 24-hour MVP in seconds</li>
+                  <li>· Visual Tech Stack &amp; UI/UX Studio pick the right setup</li>
+                  <li>· Code Companion &amp; API Playground solve bugs fast</li>
+                  <li>· Pitch Builder turns your demo into an 8-slide winner</li>
+                </ul>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 3. Section: Your Complete Hackathon Toolkit. */}
+        <section
+          id="toolkit-showcase"
+          aria-label="Your Complete Hackathon Toolkit"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10 space-y-10"
+        >
+          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-xs font-mono uppercase tracking-widest text-violet-300">
+                Interactive Workspaces
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Your Complete Hackathon Toolkit.
               </h2>
             </div>
             <button
               type="button"
               onClick={() => handleEnter()}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 hover:text-cyan-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-cyan-300 hover:text-cyan-200 cursor-pointer whitespace-nowrap"
             >
-              <span>Launch Full Platform</span>
+              <span>Launch Workspace</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {FEATURE_CARDS.map((card) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {TOOLKIT_CARDS.map((card, idx) => {
               const Icon = card.icon;
               return (
-                <TiltCard key={card.id} maxTilt={5}>
-                  <button
-                    type="button"
-                    onClick={() => handleEnter(card.targetTab)}
-                    className="w-full h-full text-left p-6 rounded-2xl bg-[#0d142d]/75 hover:bg-[#111b3d]/85 backdrop-blur-xl border border-white/10 hover:border-cyan-400/35 transition-colors cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden group"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className={`absolute inset-0 bg-gradient-to-br ${card.accentGradient} opacity-70 pointer-events-none`}
-                    />
-
-                    <div className="relative space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                          {card.eyebrow}
-                        </span>
-                        <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
-                          <Icon className={`w-5 h-5 ${card.iconColor}`} />
+                <ScrollReveal key={card.id} delay={idx * 0.05}>
+                  <TiltCard maxTilt={5} className="h-full">
+                    <button
+                      type="button"
+                      onClick={() => handleEnter(card.targetTab)}
+                      className="w-full h-full text-left p-6 rounded-2xl bg-[#0b1124]/85 hover:bg-[#101833]/95 border border-white/10 hover:border-cyan-400/40 transition-colors cursor-pointer flex flex-col justify-between gap-6 relative overflow-hidden group"
+                    >
+                      <div
+                        aria-hidden="true"
+                        className={`absolute inset-0 bg-gradient-to-br ${card.accent} pointer-events-none`}
+                      />
+                      <div className="relative space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-mono font-bold text-slate-400">
+                            {card.num}
+                          </span>
+                          <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                            <Icon className={`w-5 h-5 ${card.iconColor}`} />
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <h3 className="text-lg font-bold text-white group-hover:text-cyan-200 transition-colors">
+                            {card.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            {card.description}
+                          </p>
                         </div>
                       </div>
-
-                      <div className="space-y-2">
-                        <h3 className="text-base font-bold text-white group-hover:text-cyan-200 transition-colors">
-                          {card.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-                          {card.description}
-                        </p>
+                      <div className="relative flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+                        <span>Explore Module</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                       </div>
-                    </div>
-
-                    <div className="relative flex items-center gap-1.5 text-xs font-semibold text-cyan-300 group-hover:text-cyan-200">
-                      <span>Open Workspace</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </div>
-                  </button>
-                </TiltCard>
+                    </button>
+                  </TiltCard>
+                </ScrollReveal>
               );
             })}
           </div>
+        </section>
 
-          {/* 9-Stage Journey Strip */}
-          <div
-            id="journey-map"
-            className="rounded-3xl border border-white/10 bg-[#0b1129]/80 backdrop-blur-xl p-6 sm:p-8 space-y-6"
-          >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-300">
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>9-Stage Hackathon Blueprint</span>
-                </div>
-                <h3 className="text-xl font-extrabold text-white">
-                  Follow a guided path from blank canvas to live deployment
-                </h3>
+        {/* 4. Section: Learn While Building. (9 Interactive Missions) */}
+        <section
+          id="learn-while-building"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10 space-y-8"
+        >
+          <ScrollReveal className="rounded-3xl border border-white/10 bg-[#0b1124]/85 backdrop-blur-xl p-6 sm:p-9 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <p className="text-xs font-mono uppercase tracking-widest text-emerald-300">
+                  Gamified Build Journey
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  Learn While Building.
+                </h2>
+                <p className="text-sm text-slate-300 max-w-2xl">
+                  No endless theory walls. Follow 9 hands-on missions where every step unlocks the exact tool and practical checklist you need right now.
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => handleEnter('academy')}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold shadow-lg shadow-purple-500/20 hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 self-start md:self-auto"
+                className="px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold shadow-lg shadow-violet-600/25 hover:brightness-110 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap self-start md:self-auto"
               >
-                <Wrench className="w-3.5 h-3.5" />
-                <span>Explore Interactive Roadmap</span>
+                <Sparkles className="w-4 h-4" />
+                <span>Open 9-Mission Roadmap</span>
               </button>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
-              {JOURNEY_PREVIEW_STAGES.map((stage) => (
+              {JOURNEY_MISSIONS.map((m) => (
                 <button
-                  key={stage.num}
+                  key={m.num}
                   type="button"
                   onClick={() => handleEnter('academy')}
-                  className="text-left p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-purple-400/40 transition-all cursor-pointer group"
+                  className="text-left p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-cyan-400/45 transition-all cursor-pointer group"
                 >
-                  <div className="text-[10px] font-mono text-cyan-400">{stage.num}</div>
-                  <div className="text-xs font-bold text-white mt-0.5 group-hover:text-cyan-200 truncate">
-                    {stage.name}
+                  <div className="text-[11px] font-mono font-bold text-cyan-400">{m.num}</div>
+                  <div className="text-xs font-bold text-white mt-1 group-hover:text-cyan-200">
+                    {m.name}
                   </div>
                 </button>
               ))}
             </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 5. Section: How Hackathon Buddy Works. */}
+        <section
+          id="how-it-works"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10 space-y-10"
+        >
+          <ScrollReveal className="space-y-2 max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+              Simple 3-Step Flow
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              How Hackathon Buddy Works.
+            </h2>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {HOW_IT_WORKS_STEPS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <ScrollReveal key={item.step} delay={idx * 0.08}>
+                  <div className="h-full rounded-2xl p-6 bg-[#0b1124]/80 border border-white/10 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl font-extrabold font-mono text-cyan-400">
+                        {item.step}
+                      </span>
+                      <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-violet-300" />
+                      </div>
+                    </div>
+                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
           </div>
+
+          {/* Closing Conversion Banner */}
+          <ScrollReveal>
+            <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-[#12163b] via-[#151c48] to-[#0b1936] border border-cyan-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <BuddyMascot size="md" mood="celebrating" />
+                <div className="space-y-1">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                    Ready to launch your first hackathon build?
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300">
+                    Step inside your workspace with Buddy and turn that spark into a live demo.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleEnter()}
+                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 text-slate-950 font-extrabold text-sm shadow-xl shadow-cyan-500/25 hover:brightness-110 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
+              >
+                <span>Start My Journey</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </ScrollReveal>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-[#060919]/80 backdrop-blur-md py-5 px-4 sm:px-6 lg:px-8">
+      <footer className="relative z-10 border-t border-white/10 bg-[#060919]/85 backdrop-blur-md py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-200">HACKATHON BUDDY</span>
             <span aria-hidden="true">·</span>
-            <span>Learn. Build. Compete. Launch.</span>
+            <span>Your Personal Hackathon Universe</span>
           </div>
-          <span>AI-Powered Platform for Student Developers</span>
+          <span>AI-Powered Platform for Student Builders</span>
         </div>
       </footer>
     </div>

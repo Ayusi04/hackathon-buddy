@@ -17,7 +17,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { MarkdownMessage } from './ai-buddy/MarkdownMessage';
-import { GlowingOrb } from './ui/MotionPrimitives';
+import { BuddyMascot } from './ui/BuddyMascot';
 import { useAuth } from '../context/AuthContext';
 import {
   deleteUserConversationDoc,
@@ -114,7 +114,7 @@ function createWelcomeMessage(): ChatMessage {
   return {
     id: 'welcome-' + Date.now(),
     role: 'assistant',
-    text: 'Hey! I am **AI Buddy**, your interactive developer companion. Ask me about hackathon ideas, beginner explanations, debugging HTML/CSS/JS/Python/C/C++, or upload a file for live inspection.',
+    text: 'Hey Builder! I am **Buddy**, your friendly Hackathon Universe mentor. Ask me to explain tricky code, scope a 24-hour MVP idea, debug HTML/CSS/JS/Python/C/C++, or upload a file for instant review.',
   };
 }
 
@@ -707,12 +707,12 @@ export function AIBuddyDrawer({
             <div className="p-4 border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0b112c]/90 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
-                  <GlowingOrb size="sm" active={loading} />
+                  <BuddyMascot size="sm" mood={loading ? 'thinking' : 'friendly'} />
                   <div className="min-w-0">
                     <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                      <span className="truncate">AI Buddy Mentor</span>
+                      <span className="truncate">Buddy · AI Mentor</span>
                       <span className="text-[10px] font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-500/30 shrink-0">
-                        {loading ? 'Streaming' : 'Gemini AI'}
+                        {loading ? 'Thinking' : 'Ready'}
                       </span>
                     </h3>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
@@ -858,7 +858,7 @@ export function AIBuddyDrawer({
                         <AlertTriangle className="w-3.5 h-3.5" />
                       </div>
                     ) : (
-                      <GlowingOrb size="xs" active={streamingMsgId === m.id && loading} />
+                      <BuddyMascot size="xs" mood={streamingMsgId === m.id && loading ? 'thinking' : 'friendly'} />
                     )}
 
                     <div

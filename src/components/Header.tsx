@@ -46,17 +46,25 @@ export function Header({
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
   const primaryQuickLinks = [
-    { id: 'dashboard', label: 'Overview' },
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'idea-lab', label: 'Idea Lab' },
+    { id: 'tech-explorer', label: 'Tech Stack' },
+    { id: 'code-companion', label: 'Code Companion' },
+    { id: 'pitch-builder', label: 'Pitch Builder' },
     { id: 'academy', label: 'Roadmap' },
-    { id: 'playground', label: 'Workspace' },
-    { id: 'ai-features', label: 'AI Suite' },
-    { id: 'radar', label: 'Hackathons' },
   ];
 
   const allMobileLinks = [
-    { id: 'dashboard', label: 'Mission Control' },
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'playground', label: 'My Projects' },
+    { id: 'idea-lab', label: 'Idea Lab' },
+    { id: 'tech-explorer', label: 'Tech Stack Explorer' },
+    { id: 'uiux-studio', label: 'UI/UX Studio' },
+    { id: 'code-companion', label: 'Code Companion' },
+    { id: 'api-playground', label: 'API Playground' },
+    { id: 'github-guide', label: 'GitHub Guide' },
+    { id: 'pitch-builder', label: 'Pitch Builder' },
     { id: 'academy', label: 'Learning Roadmap' },
-    { id: 'playground', label: 'Project Workspace' },
     { id: 'ai-features', label: 'AI Suite' },
     { id: 'radar', label: 'Hackathon Radar' },
     { id: 'calendar', label: 'Event Calendar' },
