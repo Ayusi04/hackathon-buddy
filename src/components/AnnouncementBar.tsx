@@ -13,11 +13,11 @@ export function AnnouncementBar({ onNavigateToHackathons }: AnnouncementBarProps
   ];
 
   return (
-    <div className="relative z-20 bg-[#30253A] dark:bg-[#30253A]/85 backdrop-blur-md border-b border-[#B9A1E8]/20 py-2 px-4 overflow-hidden text-xs text-[#F8F5F0]">
+    <div className="relative z-20 bg-gradient-to-r from-[#DCD2FF]/75 via-[#B8DFFF]/70 to-[#F6C5E8]/75 dark:from-[#44315F]/95 dark:via-[#2D1E45]/95 dark:to-[#44315F]/95 backdrop-blur-md border-b border-[#DCD2FF] dark:border-[#DCD2FF]/20 py-2 px-4 overflow-hidden text-xs text-[#44315F] dark:text-[#FCFAFF]">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 shrink-0 font-semibold text-[#D5FF72]">
-          <Zap className="w-3.5 h-3.5 text-[#D5FF72]" />
-          <span className="tracking-wider uppercase text-[10px] font-mono font-bold bg-[#D5FF72]/15 border border-[#D5FF72]/40 px-2 py-0.5 rounded-md text-[#D5FF72] whitespace-nowrap">
+        <div className="flex items-center gap-2 shrink-0 font-semibold text-[#44315F] dark:text-[#FFF0A8]">
+          <Zap className="w-3.5 h-3.5 text-[#44315F] dark:text-[#FFF0A8]" />
+          <span className="tracking-wider uppercase text-[10px] font-rounded font-bold bg-[#FCFAFF]/80 dark:bg-[#291B3E]/75 border border-[#DDE0EB] dark:border-[#B8DFFF]/40 px-2 py-0.5 rounded-md text-[#44315F] dark:text-[#B8DFFF] whitespace-nowrap">
             RADAR FEED
           </span>
         </div>
@@ -26,8 +26,8 @@ export function AnnouncementBar({ onNavigateToHackathons }: AnnouncementBarProps
           <div className="flex items-center gap-8 whitespace-nowrap w-max animate-[marquee_28s_linear_infinite] hover:[animation-play-state:paused]">
             {announcements.concat(announcements).map((text, index) => (
               <span key={index} className="inline-flex items-center gap-3">
-                <span className="text-[#F8F5F0]/90 font-mono text-[11px]">{text}</span>
-                <span className="text-[#D5FF72]/70" aria-hidden="true">
+                <span className="text-[#44315F] dark:text-[#FCFAFF]/95 font-medium text-[11px]">{text}</span>
+                <span className="text-[#44315F]/60 dark:text-[#FFF0A8]" aria-hidden="true">
                   ✦
                 </span>
               </span>
@@ -38,7 +38,7 @@ export function AnnouncementBar({ onNavigateToHackathons }: AnnouncementBarProps
         <button
           type="button"
           onClick={onNavigateToHackathons}
-          className="hidden md:flex items-center gap-1 shrink-0 text-[#D5FF72] hover:text-[#F8F5F0] font-semibold transition-colors cursor-pointer group whitespace-nowrap"
+          className="hidden md:flex items-center gap-1 shrink-0 text-[#44315F] dark:text-[#FFF0A8] hover:opacity-80 font-bold transition-all cursor-pointer group whitespace-nowrap"
         >
           <span>Explore Radar</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

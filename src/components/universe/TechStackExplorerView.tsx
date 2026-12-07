@@ -65,7 +65,7 @@ const TECH_ITEMS: TechItem[] = [
     whyUsed: 'Turns bare bones HTML into a polished startup-grade interface rapidly.',
     whenToUse: 'Every web project — Tailwind utility classes speed up hackathon UI styling dramatically.',
     howItConnects: 'Attaches directly to HTML/React elements via class names.',
-    exampleCode: `<div class="rounded-2xl p-6 bg-[#30253A] text-[#F8F5F0] border border-[#B9A1E8]/30">\n  Polished Card\n</div>`,
+    exampleCode: `<div class="rounded-2xl p-6 bg-[#44315F] text-[#FCFAFF] border border-[#DCD2FF]/40">\n  Polished Card\n</div>`,
   },
   {
     id: 'javascript',
@@ -244,7 +244,7 @@ const ARCHITECTURE_LAYERS = [
     title: '1. Frontend UI',
     subtitle: 'React + HTML + Tailwind CSS',
     icon: Monitor,
-    color: 'from-[#D5FF72]/20 to-[#B9A1E8]/10 border-[#D5FF72]/45',
+    color: 'from-[#DCD2FF]/45 to-[#B8DFFF]/30 border-[#B8DFFF]',
     payload: 'User clicks "Save Idea" -> React validates form & sends HTTPS POST /api/ideas',
     role: 'Everything the user sees and clicks in their browser. Never holds secret API keys.',
   },
@@ -253,7 +253,7 @@ const ARCHITECTURE_LAYERS = [
     title: '2. Backend Server',
     subtitle: 'Node.js + Express / Python',
     icon: Server,
-    color: 'from-[#B9A1E8]/25 to-[#8E7AAE]/10 border-[#B9A1E8]/45',
+    color: 'from-[#B8DFFF]/40 to-[#F6C5E8]/25 border-[#F6C5E8]',
     payload: 'Express checks Firebase auth token, sanitizes input, and routes request safely',
     role: 'Security gatekeeper and business logic layer running safely on the server.',
   },
@@ -262,7 +262,7 @@ const ARCHITECTURE_LAYERS = [
     title: '3. Database Memory',
     subtitle: 'Firebase / MongoDB / PostgreSQL',
     icon: Database,
-    color: 'from-[#D5FF72]/18 to-[#8E7AAE]/15 border-[#D5FF72]/40',
+    color: 'from-[#F6C5E8]/35 to-[#FFF0A8]/30 border-[#FFF0A8]',
     payload: 'Firestore writes { title, ownerId, createdAt } into users/{uid}/projectIdeas',
     role: 'Stores accounts, saved ideas, and project files so nothing disappears on refresh.',
   },
@@ -271,7 +271,7 @@ const ARCHITECTURE_LAYERS = [
     title: '4. AI & External APIs',
     subtitle: 'Gemini API + REST Services',
     icon: Cpu,
-    color: 'from-[#B9A1E8]/20 to-[#D5FF72]/15 border-[#B9A1E8]/45',
+    color: 'from-[#FFF0A8]/35 to-[#DCD2FF]/35 border-[#DCD2FF]',
     payload: 'Server calls Gemini with system prompt -> returns structured JSON ideas to UI',
     role: 'Supercharges your app with intelligence, live weather/maps, or payment integrations.',
   },
@@ -296,16 +296,16 @@ export function TechStackExplorerView({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Header */}
-      <div className="border-b border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-[#DCD2FF] dark:border-[#DCD2FF]/20 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
+          <div className="inline-flex items-center gap-2 text-xs font-rounded uppercase tracking-widest text-[#44315F] dark:text-[#FFF0A8]">
             <Layers className="w-3.5 h-3.5" />
             <span>Mission 03 · Tech Stack Explorer</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] tracking-tight">
             Understand Every Layer Before You Code
           </h1>
-          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8]/85 max-w-2xl">
+          <p className="text-sm text-[#6A528C] dark:text-[#DCD2FF]/85 max-w-2xl">
             Click any technology to learn what it is, why developers use it, when to pick it, and how Frontend, Backend, Database, and AI fit together.
           </p>
         </div>
@@ -313,9 +313,9 @@ export function TechStackExplorerView({
         <button
           type="button"
           onClick={() => onNavigateTab('tools')}
-          className="px-4 py-2.5 rounded-xl glass-panel hover:border-[#D5FF72]/50 text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-2 cursor-pointer shrink-0"
+          className="px-4 py-2.5 rounded-xl y2k-chrome-surface text-xs font-bold text-[#44315F] flex items-center gap-2 cursor-pointer shrink-0"
         >
-          <Wrench className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
+          <Wrench className="w-3.5 h-3.5 text-[#44315F]" />
           <span>Full Tools Directory</span>
         </button>
       </div>
@@ -324,12 +324,12 @@ export function TechStackExplorerView({
       <section className="glass-panel-elevated rounded-3xl p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Network className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
-            <h2 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+            <Network className="w-4 h-4 text-[#44315F] dark:text-[#B8DFFF]" />
+            <h2 className="text-base font-extrabold text-[#44315F] dark:text-[#FCFAFF]">
               Visual Architecture: How Full-Stack Apps Communicate
             </h2>
           </div>
-          <span className="text-[11px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">
+          <span className="text-[11px] font-rounded text-[#6A528C] dark:text-[#DCD2FF]/75">
             Click any layer to inspect live data flow
           </span>
         </div>
@@ -345,20 +345,20 @@ export function TechStackExplorerView({
                 onClick={() => setActiveLayerId(layer.id)}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer relative ${
                   isSelected
-                    ? `bg-gradient-to-br ${layer.color} ring-1 ring-[#D5FF72]/45 shadow-lg`
-                    : 'bg-[#F8F5F0] dark:bg-[#211A29]/60 border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15 hover:border-[#D5FF72]/45'
+                    ? `bg-gradient-to-br ${layer.color} ring-1 ring-[#B8DFFF] shadow-lg`
+                    : 'bg-[#FCFAFF] dark:bg-[#291B3E]/70 border-[#DCD2FF] dark:border-[#DCD2FF]/20 hover:border-[#B8DFFF]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Icon className={`w-5 h-5 ${isSelected ? 'text-[#6D4DA8] dark:text-[#D5FF72]' : 'text-[#8E7AAE]'}`} />
+                  <Icon className={`w-5 h-5 ${isSelected ? 'text-[#44315F] dark:text-[#FFF0A8]' : 'text-[#6A528C] dark:text-[#DCD2FF]/75'}`} />
                   {idx < 3 && (
-                    <ArrowRight className="w-3.5 h-3.5 text-[#8E7AAE] hidden lg:block" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#6A528C] dark:text-[#DCD2FF]/70 hidden lg:block" />
                   )}
                 </div>
-                <div className="text-xs font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+                <div className="text-xs font-extrabold text-[#44315F] dark:text-[#FCFAFF]">
                   {layer.title}
                 </div>
-                <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] mt-0.5">
+                <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]/80 mt-0.5">
                   {layer.subtitle}
                 </div>
               </button>
@@ -370,13 +370,13 @@ export function TechStackExplorerView({
           key={activeLayer.id}
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/90 border border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E]/90 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 flex flex-col md:flex-row md:items-center justify-between gap-4"
         >
           <div className="space-y-1">
-            <div className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">
+            <div className="text-xs font-bold text-[#44315F] dark:text-[#FCFAFF]">
               {activeLayer.title}: {activeLayer.role}
             </div>
-            <div className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72]">
+            <div className="text-xs font-mono text-[#44315F] dark:text-[#B8DFFF]">
               Flow: {activeLayer.payload}
             </div>
           </div>
@@ -387,7 +387,7 @@ export function TechStackExplorerView({
                 `Explain how "${activeLayer.title} (${activeLayer.subtitle})" connects with the rest of a hackathon web app in beginner-friendly terms.`
               )
             }
-            className="px-3.5 py-2 rounded-xl bg-[#B9A1E8]/20 border border-[#B9A1E8]/40 text-[#211A29] dark:text-[#B9A1E8] text-xs font-semibold cursor-pointer shrink-0 flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Ask Buddy</span>
@@ -405,8 +405,8 @@ export function TechStackExplorerView({
               onClick={() => setCategory(cat)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
                 category === cat
-                  ? 'bg-[#D5FF72] text-[#211A29] shadow-md'
-                  : 'glass-panel text-[#30253A] dark:text-[#B9A1E8] hover:border-[#D5FF72]/45'
+                  ? 'y2k-holographic-btn text-[#44315F]'
+                  : 'glass-panel text-[#44315F] dark:text-[#DCD2FF] hover:border-[#B8DFFF]'
               }`}
             >
               {cat}
@@ -428,17 +428,17 @@ export function TechStackExplorerView({
                 onClick={() => setSelectedTechId(tech.id)}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer space-y-1.5 ${
                   isSelected
-                    ? 'bg-gradient-to-br from-[#B9A1E8]/25 to-[#D5FF72]/20 border-[#D5FF72] ring-1 ring-[#D5FF72]/45 shadow-lg'
-                    : 'glass-panel hover:border-[#B9A1E8]/55'
+                    ? 'bg-gradient-to-br from-[#DCD2FF]/45 to-[#B8DFFF]/35 border-[#B8DFFF] ring-1 ring-[#B8DFFF] shadow-lg'
+                    : 'glass-panel hover:border-[#F6C5E8]'
                 }`}
               >
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#6D4DA8] dark:text-[#D5FF72]">
+                <div className="text-[10px] font-rounded uppercase tracking-wider text-[#44315F] dark:text-[#FFF0A8]">
                   {tech.category}
                 </div>
-                <div className="text-sm font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+                <div className="text-sm font-extrabold text-[#44315F] dark:text-[#FCFAFF]">
                   {tech.name}
                 </div>
-                <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] line-clamp-2">
+                <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]/80 line-clamp-2">
                   {tech.tagline}
                 </div>
               </motion.button>
@@ -454,42 +454,42 @@ export function TechStackExplorerView({
           className="lg:col-span-5 glass-panel-elevated rounded-3xl p-6 space-y-5 sticky top-24"
         >
           <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72] font-bold">
+            <span className="text-[10px] font-rounded uppercase tracking-widest text-[#44315F] dark:text-[#FFF0A8] font-bold">
               {selectedTech.category} Deep Dive
             </span>
-            <h3 className="text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+            <h3 className="text-2xl font-extrabold text-[#44315F] dark:text-[#FCFAFF]">
               {selectedTech.name}
             </h3>
-            <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">{selectedTech.tagline}</p>
+            <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/80">{selectedTech.tagline}</p>
           </div>
 
           <div className="space-y-3 text-xs leading-relaxed">
             <div>
-              <span className="font-bold text-[#211A29] dark:text-[#F8F5F0] block">What it is</span>
-              <span className="text-[#30253A] dark:text-[#B9A1E8]/85">{selectedTech.whatItIs}</span>
+              <span className="font-bold text-[#44315F] dark:text-[#FCFAFF] block">What it is</span>
+              <span className="text-[#44315F]/85 dark:text-[#DCD2FF]/90">{selectedTech.whatItIs}</span>
             </div>
             <div>
-              <span className="font-bold text-[#211A29] dark:text-[#F8F5F0] block">Why it is used</span>
-              <span className="text-[#30253A] dark:text-[#B9A1E8]/85">{selectedTech.whyUsed}</span>
+              <span className="font-bold text-[#44315F] dark:text-[#FCFAFF] block">Why it is used</span>
+              <span className="text-[#44315F]/85 dark:text-[#DCD2FF]/90">{selectedTech.whyUsed}</span>
             </div>
             <div>
-              <span className="font-bold text-[#211A29] dark:text-[#F8F5F0] block">When to pick it</span>
-              <span className="text-[#30253A] dark:text-[#B9A1E8]/85">{selectedTech.whenToUse}</span>
+              <span className="font-bold text-[#44315F] dark:text-[#FCFAFF] block">When to pick it</span>
+              <span className="text-[#44315F]/85 dark:text-[#DCD2FF]/90">{selectedTech.whenToUse}</span>
             </div>
             <div>
-              <span className="font-bold text-[#211A29] dark:text-[#F8F5F0] block">
+              <span className="font-bold text-[#44315F] dark:text-[#FCFAFF] block">
                 How it connects to other layers
               </span>
-              <span className="text-[#30253A] dark:text-[#B9A1E8]/85">{selectedTech.howItConnects}</span>
+              <span className="text-[#44315F]/85 dark:text-[#DCD2FF]/90">{selectedTech.howItConnects}</span>
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE] flex items-center gap-1.5">
-              <Code2 className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
+            <div className="text-[10px] font-rounded uppercase tracking-wider text-[#6A528C] dark:text-[#DCD2FF]/80 flex items-center gap-1.5">
+              <Code2 className="w-3.5 h-3.5 text-[#44315F] dark:text-[#FFF0A8]" />
               <span>Practical Example</span>
             </div>
-            <pre className="p-3.5 rounded-xl bg-[#211A29] border border-[#B9A1E8]/20 text-[11px] font-mono text-[#D5FF72] overflow-x-auto leading-relaxed">
+            <pre className="p-3.5 rounded-2xl bg-[#291B3E] border border-[#DCD2FF]/25 text-[11px] font-mono text-[#B8DFFF] overflow-x-auto leading-relaxed">
               <code>{selectedTech.exampleCode}</code>
             </pre>
           </div>
@@ -502,7 +502,7 @@ export function TechStackExplorerView({
                   `Give me a super simple beginner tutorial and 1 small practice exercise for using ${selectedTech.name} in a hackathon project.`
                 )
               }
-              className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5"
+              className="py-2.5 px-3 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Learn With Buddy</span>
@@ -510,7 +510,7 @@ export function TechStackExplorerView({
             <button
               type="button"
               onClick={() => onNavigateTab('playground')}
-              className="py-2.5 px-3 rounded-xl bg-[#B9A1E8]/15 dark:bg-[#211A29] border border-[#B9A1E8]/30 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] cursor-pointer"
+              className="py-2.5 px-3 rounded-xl y2k-chrome-surface text-xs font-bold text-[#44315F] cursor-pointer"
             >
               Try in Sandbox →
             </button>

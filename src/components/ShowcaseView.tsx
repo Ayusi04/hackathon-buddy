@@ -91,21 +91,21 @@ export function ShowcaseView() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       <div className="glass-panel-elevated rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B9A1E8]/15 border border-[#B9A1E8]/35 text-xs text-[#6D4DA8] dark:text-[#D5FF72]">
-            <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCD2FF]/50 dark:bg-[#44315F]/75 border border-[#DCD2FF] dark:border-[#DCD2FF]/35 text-xs font-rounded font-bold text-[#44315F] dark:text-[#FFF0A8]">
+            <Star className="w-3.5 h-3.5 text-[#44315F] dark:text-[#FFF0A8] fill-[#FFF0A8]" />
             <span>Community Project Showcase</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold font-rounded text-[#44315F] dark:text-[#FCFAFF] tracking-tight">
             Explore Hackathon Winning Projects
           </h1>
-          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] max-w-2xl">
+          <p className="text-sm text-[#6A528C] dark:text-[#DCD2FF]/85 max-w-2xl">
             Get inspired by real projects built by student developers, upvote your favorites, and showcase your own hackathon creations.
           </p>
         </div>
 
         <button
           onClick={() => setShowSubmitModal(true)}
-          className="px-4 py-2.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shrink-0"
+          className="px-4 py-2.5 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Showcase Your Project</span>
@@ -119,18 +119,18 @@ export function ShowcaseView() {
           return (
             <div
               key={project.id}
-              className="glass-panel hover:border-purple-500/40 rounded-2xl p-6 transition-all flex flex-col justify-between space-y-4 hover:-translate-y-0.5"
+              className="glass-panel creative-card-border rounded-3xl p-6 transition-all flex flex-col justify-between space-y-4 hover:-translate-y-0.5"
             >
               <div className="space-y-3">
                 {project.hackathonWinner && (
-                  <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded">
+                  <span className="inline-block text-[11px] font-rounded font-bold text-[#44315F] dark:text-[#FFF0A8] bg-[#FFF0A8]/55 dark:bg-[#FFF0A8]/15 border border-[#FFF0A8] dark:border-[#FFF0A8]/35 px-2.5 py-0.5 rounded-full">
                     {project.hackathonWinner}
                   </span>
                 )}
 
-                <h3 className="text-xl font-bold text-[#211A29] dark:text-[#F8F5F0] pt-1">{project.title}</h3>
-                <p className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] font-medium">{project.tagline}</p>
-                <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed line-clamp-3">
+                <h3 className="text-xl font-bold font-rounded text-[#44315F] dark:text-[#FCFAFF] pt-1">{project.title}</h3>
+                <p className="text-xs text-[#6A528C] dark:text-[#B8DFFF] font-semibold">{project.tagline}</p>
+                <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 leading-relaxed line-clamp-3">
                   {project.description}
                 </p>
 
@@ -138,7 +138,7 @@ export function ShowcaseView() {
                   {project.techStack.map((tech, i) => (
                     <span
                       key={i}
-                      className="text-[10px] bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800 font-mono"
+                      className="text-[10px] bg-[#FCFAFF] dark:bg-[#291B3E] text-[#44315F] dark:text-[#DCD2FF] px-2 py-0.5 rounded-full border border-[#DCD2FF] dark:border-[#DCD2FF]/25 font-mono"
                     >
                       {tech}
                     </span>
@@ -146,16 +146,16 @@ export function ShowcaseView() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+              <div className="pt-4 border-t border-[#DCD2FF]/60 dark:border-[#DCD2FF]/15 flex items-center justify-between text-xs">
                 <button
                   onClick={() => toggleLike(project.id)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-colors cursor-pointer ${
                     isLiked
-                      ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/40'
-                      : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#FFF0A8]/45 dark:bg-[#FFF0A8]/15 text-[#44315F] dark:text-[#FFF0A8] border-[#FFF0A8]'
+                      : 'bg-[#FCFAFF] dark:bg-[#291B3E] text-[#6A528C] dark:text-[#DCD2FF] border-[#DCD2FF] dark:border-[#DCD2FF]/20 hover:text-[#44315F] dark:hover:text-[#FCFAFF]'
                   }`}
                 >
-                  <Star className={`w-3.5 h-3.5 ${isLiked ? 'fill-amber-400 text-amber-400' : ''}`} />
+                  <Star className={`w-3.5 h-3.5 ${isLiked ? 'fill-[#FFF0A8] text-[#44315F] dark:text-[#FFF0A8]' : ''}`} />
                   <span className="font-mono font-bold">{project.likes}</span>
                 </button>
 
@@ -165,7 +165,7 @@ export function ShowcaseView() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-lg"
+                      className="p-1.5 text-[#44315F] dark:text-[#DCD2FF] hover:bg-[#DCD2FF]/45 dark:hover:bg-[#44315F] bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/20 rounded-xl transition-colors"
                       title="GitHub Repository"
                     >
                       <Github className="w-4 h-4" />
@@ -177,7 +177,7 @@ export function ShowcaseView() {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] bg-[#B9A1E8]/15 dark:bg-[#30253A] hover:bg-[#D5FF72] hover:text-[#211A29] rounded-lg flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 text-xs font-bold text-[#44315F] y2k-chrome-surface rounded-xl flex items-center gap-1 transition-all"
                     >
                       <span>Live Demo</span>
                       <ExternalLink className="w-3 h-3" />
@@ -191,88 +191,88 @@ export function ShowcaseView() {
       </div>
 
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#291B3E]/70 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleSubmitProject}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl"
+            className="bg-[#FCFAFF] dark:bg-[#291B3E] border-2 border-[#DCD2FF] dark:border-[#DCD2FF]/30 rounded-3xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setShowSubmitModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+              className="absolute top-4 right-4 text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Showcase Your Project</h3>
+            <h3 className="text-lg font-extrabold font-rounded text-[#44315F] dark:text-[#FCFAFF]">Showcase Your Project</h3>
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Project Title</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Project Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. EcoPulse AI"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#1E1330] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Author / Team</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Author / Team</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Alex Chen (MIT)"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#1E1330] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Elevator Tagline</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Elevator Tagline</label>
                 <input
                   type="text"
                   placeholder="e.g. Snap receipts to calculate carbon offsets"
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#1E1330] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Project Summary</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Project Summary</label>
                 <textarea
                   required
                   rows={3}
                   placeholder="Explain what your project does..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none resize-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#1E1330] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF] resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">GitHub URL</label>
+                  <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">GitHub URL</label>
                   <input
                     type="url"
                     placeholder="https://github.com/..."
                     value={githubUrl}
                     onChange={(e) => setGithubUrl(e.target.value)}
-                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#1E1330] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Live Demo URL</label>
+                  <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Live Demo URL</label>
                   <input
                     type="url"
                     placeholder="https://demo.vercel.app"
                     value={demoUrl}
                     onChange={(e) => setDemoUrl(e.target.value)}
-                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#1E1330] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   />
                 </div>
               </div>
@@ -280,7 +280,7 @@ export function ShowcaseView() {
 
             <button
               type="submit"
-              className="w-full py-2.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl cursor-pointer"
+              className="w-full py-2.5 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl cursor-pointer"
             >
               Publish to Showcase
             </button>

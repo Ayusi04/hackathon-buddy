@@ -282,28 +282,28 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             <img
               src={avatarUrl}
               alt={profile?.fullName || 'Student Avatar'}
-              className="w-16 h-16 rounded-2xl object-cover border border-slate-200 dark:border-slate-700"
+              className="w-16 h-16 rounded-2xl object-cover border-2 border-[#DDE0EB] shadow-md"
             />
           ) : (
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#D5FF72] to-[#B9A1E8] text-[#211A29] flex items-center justify-center text-xl font-extrabold shadow-lg shadow-[#B9A1E8]/20">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#DCD2FF] via-[#B8DFFF] to-[#F6C5E8] text-[#44315F] flex items-center justify-center text-xl font-extrabold shadow-lg border-2 border-[#FCFAFF]">
               {(profile?.fullName || 'HB').slice(0, 2).toUpperCase()}
             </div>
           )}
 
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              <h1 className="text-2xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">
                 {profile?.fullName || firebaseUser?.displayName || 'Student Developer'}
               </h1>
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+              <span className="text-xs font-bold text-[#44315F] dark:text-[#B8DFFF] bg-[#B8DFFF]/40 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/35 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Verified {role === 'ADMIN' ? 'Administrator' : 'Student'}</span>
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]">
               {profile?.college} · {profile?.course} · {profile?.academicYear}
             </p>
-            <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-mono text-[#6A528C] dark:text-[#DCD2FF]/80">
               {firebaseUser?.email}
             </p>
           </div>
@@ -313,7 +313,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
           <button
             type="button"
             onClick={onToggleTheme}
-            className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-2 rounded-xl y2k-chrome-surface text-[#44315F] text-xs font-bold cursor-pointer"
           >
             Theme: {isDark ? 'Dark' : 'Light'}
           </button>
@@ -345,11 +345,11 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
               key={item.label}
               className="glass-panel rounded-2xl p-4 space-y-1"
             >
-              <div className="flex items-center justify-between text-slate-400">
+              <div className="flex items-center justify-between text-[#6A528C] dark:text-[#DCD2FF]">
                 <span className="text-[11px] font-medium">{item.label}</span>
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3.5 h-3.5 text-[#44315F] dark:text-[#B8DFFF]" />
               </div>
-              <div className="text-xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white">
+              <div className="text-xl font-extrabold font-mono tabular-nums text-[#44315F] dark:text-[#FCFAFF]">
                 {item.val}
               </div>
             </div>
@@ -360,7 +360,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
       {/* Profile Editor & Security Settings */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section className="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-5">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">Edit Academic Profile & Preferences</h2>
+          <h2 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Edit Academic Profile & Preferences</h2>
 
           {profileError && (
             <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-600 dark:text-red-300 flex items-center gap-2">
@@ -369,16 +369,16 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             </div>
           )}
           {profileMessage && (
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-[#B8DFFF]/35 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/35 text-xs text-[#44315F] dark:text-[#B8DFFF] flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{profileMessage}</span>
             </div>
           )}
 
           <form onSubmit={handleSaveProfile} className="space-y-4">
-            <div className="flex items-center justify-between gap-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Profile Picture</span>
-              <label className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-4 p-3 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25">
+              <span className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Profile Picture</span>
+              <label className="px-3 py-1.5 rounded-xl y2k-chrome-surface text-xs font-bold text-[#44315F] cursor-pointer flex items-center gap-1.5">
                 <Upload className="w-3.5 h-3.5" />
                 <span>Change Picture</span>
                 <input type="file" accept="image/*" onChange={handleAvatarChange} className="hidden" />
@@ -387,7 +387,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label htmlFor="prof-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="prof-name" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Full Name
                 </label>
                 <input
@@ -396,19 +396,19 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="prof-year" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="prof-year" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Academic Year
                 </label>
                 <select
                   id="prof-year"
                   value={academicYear}
                   onChange={(e) => setAcademicYear(e.target.value as AcademicYear)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 >
                   {ACADEMIC_YEARS.map((y) => (
                     <option key={y} value={y}>
@@ -420,7 +420,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="prof-college" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="prof-college" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                 College / University
               </label>
               <input
@@ -429,12 +429,12 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                 required
                 value={college}
                 onChange={(e) => setCollege(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="prof-course" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="prof-course" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                 Course & Department
               </label>
               <input
@@ -443,13 +443,13 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                 required
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label htmlFor="prof-skills" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="prof-skills" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Skills (comma-separated)
                 </label>
                 <input
@@ -458,12 +458,12 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                   value={skillsInput}
                   onChange={(e) => setSkillsInput(e.target.value)}
                   placeholder="React, Python, C++"
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="prof-interests" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="prof-interests" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Learning Interests (comma-separated)
                 </label>
                 <input
@@ -472,7 +472,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                   value={interestsInput}
                   onChange={(e) => setInterestsInput(e.target.value)}
                   placeholder="AI Agents, Cloud, SIH"
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
             </div>
@@ -480,7 +480,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             <button
               type="submit"
               disabled={savingProfile}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center gap-2 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>{savingProfile ? 'Saving Profile...' : 'Save Profile Changes'}</span>
@@ -489,15 +489,15 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
         </section>
 
         {/* Password & Security Panel */}
-        <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-5">
+        <section className="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-5">
           <div className="flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-purple-500" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Account Security & Password</h2>
+            <KeyRound className="w-4 h-4 text-[#44315F] dark:text-[#B8DFFF]" />
+            <h2 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Account Security & Password</h2>
           </div>
 
           {!hasPasswordProvider ? (
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-2">
-              <p className="font-semibold">Signed in with Google Authentication</p>
+            <div className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#6A528C] dark:text-[#DCD2FF] space-y-2">
+              <p className="font-semibold text-[#44315F] dark:text-[#FCFAFF]">Signed in with Google Authentication</p>
               <p>
                 Your account authentication is managed securely by Google OAuth. Your UID (<span className="font-mono">{firebaseUser?.uid.slice(0, 12)}...</span>) enforces strict server-side isolation across all saved projects and study plans.
               </p>
@@ -510,13 +510,13 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                 </div>
               )}
               {pwMessage && (
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300">
+                <div className="p-3 rounded-xl bg-[#B8DFFF]/35 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/35 text-xs text-[#44315F] dark:text-[#B8DFFF]">
                   {pwMessage}
                 </div>
               )}
 
               <div className="space-y-1">
-                <label htmlFor="sec-cur-pw" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="sec-cur-pw" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Current Password
                 </label>
                 <input
@@ -525,12 +525,12 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="sec-new-pw" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="sec-new-pw" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   New Password
                 </label>
                 <input
@@ -539,12 +539,12 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="sec-conf-pw" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="sec-conf-pw" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Confirm New Password
                 </label>
                 <input
@@ -553,14 +553,14 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                   required
                   value={confirmNewPassword}
                   onChange={(e) => setConfirmNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingPw}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="w-full py-2.5 px-4 rounded-xl y2k-chrome-surface text-[#44315F] text-xs font-extrabold cursor-pointer disabled:opacity-60"
               >
                 {savingPw ? 'Updating Password...' : 'Update Password'}
               </button>
@@ -570,11 +570,11 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
       </div>
 
       {/* Personal Hackathon Project Ideas Notebook */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-5">
+      <section className="glass-panel rounded-3xl p-6 space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Personal Hackathon Project Ideas</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <h2 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Personal Hackathon Project Ideas</h2>
+            <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">
               Private brainstorm notes synced strictly to your verified student account.
             </p>
           </div>
@@ -587,14 +587,14 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             onChange={(e) => setIdeaTitle(e.target.value)}
             placeholder="Project idea title"
             required
-            className="md:col-span-3 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+            className="md:col-span-3 px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
           />
           <input
             type="text"
             value={ideaStack}
             onChange={(e) => setIdeaStack(e.target.value)}
             placeholder="Tech stack (e.g. React, Firebase, Gemini)"
-            className="md:col-span-3 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+            className="md:col-span-3 px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
           />
           <input
             type="text"
@@ -602,12 +602,12 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             onChange={(e) => setIdeaDesc(e.target.value)}
             placeholder="Problem statement & core idea..."
             required
-            className="md:col-span-4 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+            className="md:col-span-4 px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
           />
           <button
             type="submit"
             disabled={savingIdea}
-            className="md:col-span-2 py-2 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+            className="md:col-span-2 py-2 px-4 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
           >
             <Plus className="w-4 h-4" />
             <span>Save Idea</span>
@@ -615,7 +615,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
         </form>
 
         {ideas.length === 0 ? (
-          <p className="text-xs text-slate-500 dark:text-slate-400 py-3">
+          <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/80 py-3">
             No saved project ideas yet. Add your first hackathon concept above!
           </p>
         ) : (
@@ -623,23 +623,23 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             {ideas.map((idea) => (
               <div
                 key={idea.id}
-                className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2"
+                className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">{idea.title}</h3>
+                  <h3 className="text-sm font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">{idea.title}</h3>
                   <button
                     type="button"
                     onClick={() => void handleDeleteIdea(idea.id)}
                     aria-label="Delete project idea"
-                    className="text-slate-400 hover:text-red-500 cursor-pointer"
+                    className="text-[#6A528C] dark:text-[#DCD2FF] hover:text-red-500 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
                 {idea.techStack && (
-                  <div className="text-[11px] font-mono text-[#6D4DA8] dark:text-[#D5FF72]">{idea.techStack}</div>
+                  <div className="text-[11px] font-mono text-[#44315F] dark:text-[#FFF0A8] font-bold">{idea.techStack}</div>
                 )}
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{idea.description}</p>
+                <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 leading-relaxed">{idea.description}</p>
               </div>
             ))}
           </div>

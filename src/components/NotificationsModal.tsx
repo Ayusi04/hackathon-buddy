@@ -30,15 +30,15 @@ export function NotificationsModal({
   const getIcon = (type: NotificationItem['type']) => {
     switch (type) {
       case 'hackathon':
-        return <Trophy className="w-4 h-4 text-amber-500 dark:text-amber-400" />;
+        return <Trophy className="w-4 h-4 text-[#44315F] dark:text-[#FFF0A8]" />;
       case 'ai':
-        return <Sparkles className="w-4 h-4 text-pink-500 dark:text-pink-400" />;
+        return <Sparkles className="w-4 h-4 text-[#44315F] dark:text-[#F6C5E8]" />;
       case 'team':
-        return <Users className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />;
+        return <Users className="w-4 h-4 text-[#44315F] dark:text-[#B8DFFF]" />;
       case 'reminder':
-        return <Calendar className="w-4 h-4 text-[#6D4DA8] dark:text-[#B9A1E8]" />;
+        return <Calendar className="w-4 h-4 text-[#44315F] dark:text-[#DCD2FF]" />;
       default:
-        return <Bot className="w-4 h-4 text-[#6D4DA8] dark:text-[#B9A1E8]" />;
+        return <Bot className="w-4 h-4 text-[#44315F] dark:text-[#B8DFFF]" />;
     }
   };
 
@@ -50,7 +50,7 @@ export function NotificationsModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#211A29]/80 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#291B3E]/75 backdrop-blur-md flex items-center justify-center p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -60,16 +60,16 @@ export function NotificationsModal({
             onClick={(e) => e.stopPropagation()}
             className="glass-panel-elevated rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
           >
-            <div className="p-5 border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15 flex items-center justify-between gap-3">
+            <div className="p-5 border-b border-[#DCD2FF]/75 dark:border-[#DCD2FF]/20 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#B9A1E8] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-md">
+                <div className="w-9 h-9 rounded-xl y2k-3d-badge flex items-center justify-center text-[#44315F]">
                   <Bell className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+                  <h3 className="text-base font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">
                     Notification Centre
                   </h3>
-                  <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
+                  <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]">
                     Deadlines, AI tools &amp; workspace reminders
                   </p>
                 </div>
@@ -78,15 +78,15 @@ export function NotificationsModal({
                 <button
                   type="button"
                   onClick={onMarkAllRead}
-                  className="px-3 py-1.5 rounded-xl bg-[#E2D9EC]/60 dark:bg-[#30253A] hover:bg-[#B9A1E8]/25 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="px-3 py-1.5 rounded-xl bg-[#DCD2FF]/45 dark:bg-[#44315F]/75 hover:bg-[#B8DFFF]/45 text-xs font-semibold text-[#44315F] dark:text-[#FCFAFF] flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
-                  <CheckCheck className="w-3.5 h-3.5 text-emerald-500" />
+                  <CheckCheck className="w-3.5 h-3.5 text-[#44315F] dark:text-[#B8DFFF]" />
                   <span>Mark all read</span>
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-2 rounded-xl text-[#6E5C8A] dark:text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0] hover:bg-[#E2D9EC]/50 dark:hover:bg-[#30253A] cursor-pointer"
+                  className="p-2 rounded-xl text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] hover:bg-[#DCD2FF]/40 dark:hover:bg-[#44315F]/60 cursor-pointer"
                   aria-label="Close notifications"
                 >
                   <X className="w-5 h-5" />
@@ -96,7 +96,7 @@ export function NotificationsModal({
 
             <div className="p-4 overflow-y-auto space-y-2.5 flex-1">
               {notifications.length === 0 ? (
-                <div className="py-12 text-center text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
+                <div className="py-12 text-center text-xs text-[#6A528C] dark:text-[#DCD2FF]">
                   No notifications at the moment.
                 </div>
               ) : (
@@ -114,33 +114,33 @@ export function NotificationsModal({
                     }}
                     className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       n.read
-                        ? 'bg-[#F8F5F0]/80 dark:bg-[#211A29]/60 border-[#E2D9EC] dark:border-[#B9A1E8]/15 opacity-75'
-                        : 'bg-white dark:bg-[#30253A]/85 border-[#B9A1E8]/50 shadow-md'
+                        ? 'bg-[#FCFAFF]/75 dark:bg-[#291B3E]/60 border-[#DCD2FF]/70 dark:border-[#DCD2FF]/15 opacity-75'
+                        : 'bg-[#FCFAFF] dark:bg-[#2D1E45]/85 border-[#B8DFFF] dark:border-[#DCD2FF]/35 shadow-md'
                     }`}
                   >
-                    <div className="w-9 h-9 rounded-xl bg-[#E2D9EC]/50 dark:bg-[#211A29]/70 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#DCD2FF]/60 to-[#B8DFFF]/50 dark:from-[#44315F] dark:to-[#291B3E] flex items-center justify-center shrink-0 mt-0.5">
                       {getIcon(n.type)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] truncate">
+                        <h4 className="text-xs font-bold text-[#44315F] dark:text-[#FCFAFF] truncate">
                           {n.title}
                         </h4>
-                        <span className="text-[10px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE] shrink-0">{n.time}</span>
+                        <span className="text-[10px] font-mono text-[#6A528C] dark:text-[#B8DFFF] shrink-0">{n.time}</span>
                       </div>
-                      <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] mt-1 leading-relaxed">
+                      <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF] mt-1 leading-relaxed">
                         {n.message}
                       </p>
                     </div>
                     {!n.read && (
-                      <span className="w-2 h-2 rounded-full bg-[#D5FF72] shrink-0 mt-2" />
+                      <span className="w-2 h-2 rounded-full bg-[#F6C5E8] shrink-0 mt-2" />
                     )}
                   </button>
                 ))
               )}
             </div>
 
-            <div className="p-3 border-t border-[#E2D9EC] dark:border-[#B9A1E8]/15 text-center text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">
+            <div className="p-3 border-t border-[#DCD2FF]/70 dark:border-[#DCD2FF]/20 text-center text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">
               Select any notification to jump directly to its workspace.
             </div>
           </motion.div>

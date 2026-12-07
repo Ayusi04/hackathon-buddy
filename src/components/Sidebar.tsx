@@ -95,23 +95,23 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
           collapsed ? 'justify-center px-2' : 'justify-between px-3'
         } py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer group ${
           isActive
-            ? 'text-[#211A29] font-extrabold'
-            : 'text-[#6E5C8A] dark:text-[#B9A1E8]/85 hover:bg-[#B9A1E8]/15 dark:hover:bg-[#30253A] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
+            ? 'text-[#44315F] font-extrabold'
+            : 'text-[#6A528C] dark:text-[#DCD2FF]/85 hover:bg-[#DCD2FF]/35 dark:hover:bg-[#44315F]/45 hover:text-[#44315F] dark:hover:text-[#FCFAFF]'
         }`}
       >
         {isActive && (
           <motion.span
             layoutId="sidebarActivePill"
             transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
-            className="absolute inset-0 rounded-xl bg-[#D5FF72] shadow-md shadow-[#D5FF72]/20"
+            className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#DCD2FF] via-[#B8DFFF] to-[#F6C5E8] border border-[#FCFAFF]/80 shadow-md shadow-[#B8DFFF]/25"
           />
         )}
         <div className="relative z-10 flex items-center gap-3 min-w-0">
           <Icon
             className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
               isActive
-                ? 'text-[#211A29]'
-                : 'text-[#8E7AAE] group-hover:text-[#6D4DA8] dark:group-hover:text-[#D5FF72] group-hover:scale-110 group-hover:-rotate-6'
+                ? 'text-[#44315F]'
+                : 'text-[#6A528C] dark:text-[#B8DFFF] group-hover:text-[#44315F] dark:group-hover:text-[#FFF0A8] group-hover:scale-110 group-hover:-rotate-6'
             }`}
           />
           {!collapsed && <span className="truncate whitespace-nowrap">{item.label}</span>}
@@ -125,7 +125,7 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
       animate={prefersReduced ? undefined : { width: collapsed ? 78 : 256 }}
       transition={{ type: 'spring', stiffness: 320, damping: 32 }}
       style={{ width: collapsed ? 78 : 256 }}
-      className="shrink-0 hidden lg:flex flex-col justify-between bg-white/90 dark:bg-[#211A29]/92 backdrop-blur-2xl border-r border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 p-3.5 sticky top-0 h-screen overflow-y-auto z-30"
+      className="shrink-0 hidden lg:flex flex-col justify-between bg-[#FCFAFF]/85 dark:bg-[#291B3E]/90 backdrop-blur-2xl border-r border-[#DCD2FF]/75 dark:border-[#DCD2FF]/20 p-3.5 sticky top-0 h-screen overflow-y-auto z-30"
     >
       <div className="space-y-4">
         {/* Brand Lockup + Collapse Control */}
@@ -139,15 +139,15 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
             <img
               src="/assets/aistudio/image_e5aee975.png"
               alt="Hackathon Buddy Logo"
-              className="w-10 h-10 rounded-xl object-cover shadow-lg shadow-[#211A29]/30 shrink-0 border border-[#B9A1E8]/35 bg-[#FAF5ED]"
+              className="w-10 h-10 rounded-xl object-cover shadow-md shadow-[#44315F]/20 shrink-0 border-2 border-[#DDE0EB] bg-[#FCFAFF]"
             />
             {!collapsed && (
               <div className="min-w-0">
-                <div className="text-sm font-extrabold tracking-tight text-[#211A29] dark:text-[#F8F5F0] leading-tight truncate font-display">
+                <div className="text-sm font-extrabold tracking-tight text-[#44315F] dark:text-[#FCFAFF] leading-tight truncate font-display">
                   HACKATHON
                 </div>
-                <div className="text-[11px] font-bold tracking-wider uppercase text-[#6D4DA8] dark:text-[#D5FF72]">
-                  Creative Universe
+                <div className="text-[11px] font-rounded font-bold tracking-wider uppercase text-[#6A528C] dark:text-[#B8DFFF]">
+                  Wonderland
                 </div>
               </div>
             )}
@@ -156,7 +156,7 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="p-1.5 rounded-lg text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#D5FF72] hover:bg-[#B9A1E8]/15 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FFF0A8] hover:bg-[#DCD2FF]/35 dark:hover:bg-[#44315F]/50 transition-colors cursor-pointer shrink-0"
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -172,19 +172,19 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
         <nav className="space-y-4" aria-label="Primary workspace navigation">
           <div className="space-y-1">
             {!collapsed && (
-              <div className="px-3 pb-1 text-[10px] font-mono uppercase tracking-widest text-[#8E7AAE]">
+              <div className="px-3 pb-1 text-[10px] font-rounded uppercase tracking-widest text-[#6A528C] dark:text-[#B8DFFF]">
                 Build Universe
               </div>
             )}
             {buildUniverseItems.map(renderNavItem)}
           </div>
 
-          <div className="space-y-1 pt-2 border-t border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15">
+          <div className="space-y-1 pt-2 border-t border-[#DCD2FF]/70 dark:border-[#DCD2FF]/20">
             {!collapsed ? (
               <button
                 type="button"
                 onClick={() => setCommunityOpen((o) => !o)}
-                className="w-full px-3 pb-1 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer"
+                className="w-full px-3 pb-1 flex items-center justify-between text-[10px] font-rounded uppercase tracking-widest text-[#6A528C] dark:text-[#F6C5E8] hover:text-[#44315F] dark:hover:text-[#FFF0A8] cursor-pointer"
               >
                 <span>Community &amp; Events</span>
                 <ChevronDown
@@ -199,7 +199,7 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
       </div>
 
       {/* Authenticated Student Card */}
-      <div className="mt-5 bg-[#F8F5F0] dark:bg-[#30253A]/85 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 rounded-2xl p-3 space-y-2.5">
+      <div className="mt-5 bg-gradient-to-br from-[#DCD2FF]/45 via-[#FCFAFF]/90 to-[#B8DFFF]/40 dark:from-[#44315F]/75 dark:via-[#2D1E45]/90 dark:to-[#44315F]/65 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-2xl p-3 space-y-2.5 shadow-sm">
         <button
           type="button"
           onClick={() => setActiveTab('profile')}
@@ -210,19 +210,19 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
             <img
               src={profile.avatarUrl}
               alt={profile.fullName}
-              className="w-8 h-8 rounded-lg object-cover shrink-0 border border-[#B9A1E8]/30"
+              className="w-8 h-8 rounded-lg object-cover shrink-0 border border-[#DDE0EB]"
             />
           ) : (
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] text-[#211A29] text-xs font-extrabold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#DCD2FF] via-[#B8DFFF] to-[#F6C5E8] text-[#44315F] text-xs font-extrabold flex items-center justify-center shrink-0 border border-[#FCFAFF]">
               {(profile?.fullName || 'HB').slice(0, 2).toUpperCase()}
             </div>
           )}
           {!collapsed && (
             <div className="min-w-0">
-              <div className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] truncate">
+              <div className="text-xs font-bold text-[#44315F] dark:text-[#FCFAFF] truncate">
                 {profile?.fullName || 'Builder'}
               </div>
-              <div className="text-[11px] text-[#6E5C8A] dark:text-[#B9A1E8] truncate">
+              <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF] truncate">
                 {profile?.college || 'Verified Account'}
               </div>
             </div>
@@ -232,7 +232,7 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
           type="button"
           onClick={() => void logout()}
           title="Log Out"
-          className="w-full py-1.5 px-2.5 rounded-xl bg-white dark:bg-[#211A29]/80 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+          className="w-full py-1.5 px-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E]/85 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-[11px] font-semibold text-rose-600 dark:text-[#F6C5E8] hover:bg-[#F6C5E8]/25 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
         >
           <LogOut className="w-3.5 h-3.5 shrink-0" />
           {!collapsed && <span>Log Out</span>}

@@ -77,14 +77,14 @@ export function AdminDashboardView() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       <div className="glass-panel-elevated rounded-3xl p-6 space-y-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-purple-500">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#44315F] dark:text-[#B8DFFF] font-rounded">
           <ShieldCheck className="w-4 h-4" />
           <span>Server-Verified Administrator Console</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">
           Platform Content & Approved Resources
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">
           Publish official hackathon announcements, curated tech events, and verified student resources.
         </p>
       </div>
@@ -100,7 +100,7 @@ export function AdminDashboardView() {
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as 'announcement' | 'event' | 'resource')}
-            className="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+            className="px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
           >
             <option value="announcement">Announcement</option>
             <option value="event">Curated Hackathon / Event</option>
@@ -112,7 +112,7 @@ export function AdminDashboardView() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Title"
-            className="md:col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+            className="md:col-span-2 px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
           />
         </div>
         <textarea
@@ -121,7 +121,7 @@ export function AdminDashboardView() {
           onChange={(e) => setBody(e.target.value)}
           rows={3}
           placeholder="Details, dates, or summary..."
-          className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+          className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
         />
         <div className="flex flex-col sm:flex-row gap-3">
           <input
@@ -129,12 +129,12 @@ export function AdminDashboardView() {
             value={link}
             onChange={(e) => setLink(e.target.value)}
             placeholder="Official URL (optional)"
-            className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+            className="flex-1 px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
           />
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            className="px-5 py-2 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>{saving ? 'Publishing...' : 'Publish Content'}</span>
@@ -146,17 +146,17 @@ export function AdminDashboardView() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start justify-between gap-4"
+            className="glass-panel rounded-2xl p-4 flex items-start justify-between gap-4"
           >
             <div className="space-y-1">
-              <div className="text-[11px] font-mono text-purple-500">{item.kind.toUpperCase()}</div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">{item.title}</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300">{item.body}</p>
+              <div className="text-[11px] font-mono text-[#44315F] dark:text-[#FFF0A8] font-bold">{item.kind.toUpperCase()}</div>
+              <h3 className="text-sm font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">{item.title}</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">{item.body}</p>
             </div>
             <button
               type="button"
               onClick={() => void handleDelete(item.id)}
-              className="text-slate-400 hover:text-red-500 cursor-pointer"
+              className="text-[#6A528C] dark:text-[#DCD2FF] hover:text-red-500 cursor-pointer"
               aria-label="Delete item"
             >
               <Trash2 className="w-4 h-4" />

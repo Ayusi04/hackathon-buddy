@@ -14,24 +14,24 @@ interface CosmicBackdropProps {
 }
 
 const FLOATING_PARTICLES = [
-  { top: '11%', left: '8%', size: 'w-1.5 h-1.5', color: 'bg-[#D5FF72]/80 shadow-[0_0_8px_#D5FF72]', delay: '0s' },
-  { top: '23%', left: '22%', size: 'w-1 h-1', color: 'bg-[#B9A1E8]/80', delay: '0.8s' },
-  { top: '15%', left: '54%', size: 'w-2 h-2', color: 'bg-[#D5FF72]/70 shadow-[0_0_10px_#D5FF72]', delay: '1.5s' },
-  { top: '63%', left: '12%', size: 'w-1.5 h-1.5', color: 'bg-[#8E7AAE]/80', delay: '0.4s' },
-  { top: '76%', left: '41%', size: 'w-1.5 h-1.5', color: 'bg-[#D5FF72]/75 shadow-[0_0_8px_#D5FF72]', delay: '1.2s' },
-  { top: '20%', left: '87%', size: 'w-1.5 h-1.5', color: 'bg-[#B9A1E8]/85', delay: '2.0s' },
-  { top: '66%', left: '91%', size: 'w-1 h-1', color: 'bg-[#F8F5F0]/75', delay: '0.6s' },
-  { top: '86%', left: '75%', size: 'w-2 h-2', color: 'bg-[#D5FF72]/70 shadow-[0_0_10px_#D5FF72]', delay: '1.8s' },
-  { top: '44%', left: '94%', size: 'w-1.5 h-1.5', color: 'bg-[#B9A1E8]/70', delay: '1.1s' },
-  { top: '39%', left: '4%', size: 'w-1 h-1', color: 'bg-[#D5FF72]/80', delay: '2.3s' },
+  { top: '11%', left: '8%', size: 'w-2 h-2', color: 'bg-[#FFF0A8]/90 shadow-[0_0_10px_#FFF0A8]', delay: '0s' },
+  { top: '23%', left: '22%', size: 'w-1.5 h-1.5', color: 'bg-[#B8DFFF]/90 shadow-[0_0_8px_#B8DFFF]', delay: '0.8s' },
+  { top: '15%', left: '54%', size: 'w-2 h-2', color: 'bg-[#F6C5E8]/85 shadow-[0_0_10px_#F6C5E8]', delay: '1.5s' },
+  { top: '63%', left: '12%', size: 'w-1.5 h-1.5', color: 'bg-[#DCD2FF]/90', delay: '0.4s' },
+  { top: '76%', left: '41%', size: 'w-2 h-2', color: 'bg-[#B8DFFF]/85 shadow-[0_0_10px_#B8DFFF]', delay: '1.2s' },
+  { top: '20%', left: '87%', size: 'w-1.5 h-1.5', color: 'bg-[#FFF0A8]/90', delay: '2.0s' },
+  { top: '66%', left: '91%', size: 'w-1.5 h-1.5', color: 'bg-[#FCFAFF]/85', delay: '0.6s' },
+  { top: '86%', left: '75%', size: 'w-2 h-2', color: 'bg-[#F6C5E8]/85 shadow-[0_0_10px_#F6C5E8]', delay: '1.8s' },
+  { top: '44%', left: '94%', size: 'w-1.5 h-1.5', color: 'bg-[#DCD2FF]/80', delay: '1.1s' },
+  { top: '39%', left: '4%', size: 'w-1.5 h-1.5', color: 'bg-[#FFF0A8]/85', delay: '2.3s' },
 ];
 
 const DOODLES = [
-  { label: '{ }', top: '18%', left: '15%', rotate: -12, accent: 'text-[#B9A1E8]/20 dark:text-[#B9A1E8]/25', delay: 0 },
-  { label: '</>', top: '28%', left: '84%', rotate: 10, accent: 'text-[#8E7AAE]/25 dark:text-[#D5FF72]/20', delay: 0.7 },
-  { label: '=>', top: '74%', left: '19%', rotate: -6, accent: 'text-[#8E7AAE]/25 dark:text-[#D5FF72]/20', delay: 1.3 },
-  { label: '✦', top: '52%', left: '89%', rotate: 18, accent: 'text-[#B9A1E8]/30 dark:text-[#B9A1E8]/30', delay: 0.4 },
-  { label: 'npm run', top: '83%', left: '62%', rotate: -4, accent: 'text-[#8E7AAE]/20 dark:text-[#8E7AAE]/25', delay: 1.8 },
+  { label: '{ }', top: '18%', left: '14%', rotate: -12, accent: 'text-[#44315F]/20 dark:text-[#DCD2FF]/35', delay: 0 },
+  { label: '</>', top: '27%', left: '85%', rotate: 10, accent: 'text-[#44315F]/20 dark:text-[#B8DFFF]/35', delay: 0.7 },
+  { label: '=>', top: '74%', left: '18%', rotate: -6, accent: 'text-[#44315F]/20 dark:text-[#F6C5E8]/35', delay: 1.3 },
+  { label: '✦', top: '52%', left: '89%', rotate: 18, accent: 'text-[#6D4DA8]/30 dark:text-[#FFF0A8]/45', delay: 0.4 },
+  { label: '01*', top: '83%', left: '62%', rotate: -4, accent: 'text-[#44315F]/20 dark:text-[#DDE0EB]/30', delay: 1.8 },
 ];
 
 export function CosmicBackdrop({ intense = false }: CosmicBackdropProps) {
@@ -45,46 +45,46 @@ export function CosmicBackdrop({ intense = false }: CosmicBackdropProps) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 overflow-hidden z-0"
     >
-      {/* Light mode warm atmospheric canvas */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(185,161,232,0.22),transparent_52%),radial-gradient(ellipse_at_bottom_right,rgba(213,255,114,0.14),transparent_50%)] dark:hidden" />
+      {/* Light mode dreamy Cloud White + Pastel Wonderland mesh */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(220,210,255,0.55),transparent_52%),radial-gradient(ellipse_at_top_right,rgba(184,223,255,0.45),transparent_48%),radial-gradient(ellipse_at_bottom_right,rgba(246,197,232,0.42),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(255,240,168,0.28),transparent_48%)] dark:hidden" />
 
-      {/* Dark mode Deep Plum + Midnight Purple gradient wash */}
+      {/* Dark mode Deep Violet Y2K Dreamscape */}
       <div
         className={`hidden dark:block absolute inset-0 ${
           intense
-            ? 'bg-[radial-gradient(ellipse_at_top_left,#30253A_0%,#211A29_55%,#181220_100%)]'
-            : 'bg-[radial-gradient(ellipse_at_top_left,#30253A_0%,#211A29_60%,#1B1423_100%)]'
+            ? 'bg-[radial-gradient(ellipse_at_top_left,#44315F_0%,#2E1E47_54%,#1E1331_100%)]'
+            : 'bg-[radial-gradient(ellipse_at_top_left,#44315F_0%,#2D1E45_58%,#221636_100%)]'
         }`}
       />
 
-      {/* Organic Morphing Blobs with Scroll Parallax */}
+      {/* Dreamy Cloud-Like Organic Morphing Pastel Blobs with Scroll Parallax */}
       <motion.div
         style={prefersReduced ? undefined : { y: parallaxSlow }}
         className="absolute inset-0"
       >
         <div
-          className={`animate-morph-blob absolute -top-36 -left-24 w-[32rem] h-[32rem] bg-gradient-to-br from-[#B9A1E8]/20 via-[#8E7AAE]/15 to-transparent blur-[120px] ${
-            intense ? 'dark:from-[#B9A1E8]/28 dark:via-[#8E7AAE]/20' : 'dark:from-[#B9A1E8]/18 dark:via-[#30253A]/35'
+          className={`animate-morph-blob absolute -top-36 -left-24 w-[34rem] h-[34rem] bg-gradient-to-br from-[#DCD2FF]/45 via-[#B8DFFF]/35 to-transparent blur-[110px] ${
+            intense ? 'dark:from-[#DCD2FF]/26 dark:via-[#B8DFFF]/22' : 'dark:from-[#DCD2FF]/18 dark:via-[#44315F]/40'
           }`}
         />
         <div
-          className={`animate-morph-blob absolute top-1/4 -right-28 w-[30rem] h-[30rem] bg-gradient-to-bl from-[#D5FF72]/14 via-[#B9A1E8]/14 to-transparent blur-[120px] ${
-            intense ? 'dark:from-[#D5FF72]/20 dark:via-[#B9A1E8]/16' : 'dark:from-[#D5FF72]/12 dark:via-[#8E7AAE]/14'
+          className={`animate-morph-blob absolute top-1/4 -right-28 w-[32rem] h-[32rem] bg-gradient-to-bl from-[#F6C5E8]/42 via-[#FFF0A8]/25 to-transparent blur-[115px] ${
+            intense ? 'dark:from-[#F6C5E8]/24 dark:via-[#FFF0A8]/16' : 'dark:from-[#F6C5E8]/16 dark:via-[#B8DFFF]/14'
           }`}
           style={{ animationDelay: '-5s' }}
         />
         {intense && (
           <div
-            className="animate-morph-blob hidden dark:block absolute -bottom-32 left-1/3 w-[28rem] h-[28rem] bg-gradient-to-tr from-[#8E7AAE]/24 via-[#B9A1E8]/16 to-transparent blur-[130px]"
+            className="animate-morph-blob hidden dark:block absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] bg-gradient-to-tr from-[#B8DFFF]/22 via-[#DCD2FF]/18 to-transparent blur-[125px]"
             style={{ animationDelay: '-10s' }}
           />
         )}
       </motion.div>
 
-      {/* Perspective subtle tech grid */}
-      <div className="bg-tech-grid absolute inset-0 opacity-60 dark:opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_32%,transparent_82%)]" />
+      {/* Perspective Y2K grid */}
+      <div className="bg-tech-grid absolute inset-0 opacity-65 dark:opacity-55 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_82%)]" />
 
-      {/* Developer Doodles & Sparkles with Faster Parallax */}
+      {/* Holographic Code Symbols & Sparkles with Faster Parallax */}
       <motion.div
         style={prefersReduced ? undefined : { y: parallaxFast }}
         className="absolute inset-0"
@@ -92,7 +92,7 @@ export function CosmicBackdrop({ intense = false }: CosmicBackdropProps) {
         {DOODLES.map((d, idx) => (
           <motion.span
             key={idx}
-            initial={prefersReduced ? false : { opacity: 0.45 }}
+            initial={prefersReduced ? false : { opacity: 0.55 }}
             animate={
               prefersReduced
                 ? undefined
@@ -114,7 +114,7 @@ export function CosmicBackdrop({ intense = false }: CosmicBackdropProps) {
           </motion.span>
         ))}
 
-        {/* Twinkling Stars & Acid Lime Particles */}
+        {/* Twinkling Chrome & Pastel Stars */}
         {FLOATING_PARTICLES.map((p, idx) => (
           <span
             key={idx}
@@ -128,8 +128,7 @@ export function CosmicBackdrop({ intense = false }: CosmicBackdropProps) {
 }
 
 /**
- * Lightweight desktop pointer aura spotlight in soft Lavender & Acid Lime.
- * Automatically disables on touch devices and prefers-reduced-motion.
+ * Lightweight desktop pointer aura spotlight in Y2K Baby Blue, Lavender & Bubblegum Pink.
  */
 export function CursorAura() {
   const prefersReduced = useReducedMotion();
@@ -159,7 +158,7 @@ export function CursorAura() {
     <motion.div
       aria-hidden="true"
       style={{ x: smoothX, y: smoothY }}
-      className="pointer-events-none fixed top-0 left-0 w-[360px] h-[360px] rounded-full z-0 hidden dark:block opacity-35 blur-[80px] bg-[radial-gradient(circle,rgba(185,161,232,0.32)_0%,rgba(213,255,114,0.16)_45%,transparent_72%)]"
+      className="pointer-events-none fixed top-0 left-0 w-[360px] h-[360px] rounded-full z-0 hidden dark:block opacity-35 blur-[80px] bg-[radial-gradient(circle,rgba(184,223,255,0.34)_0%,rgba(246,197,232,0.22)_45%,transparent_72%)]"
     />
   );
 }
@@ -222,7 +221,9 @@ export function MagneticButton({
       onMouseLeave={handleMouseLeave}
       onClick={handleClick}
       style={prefersReduced ? undefined : { x: sx, y: sy }}
-      whileTap={prefersReduced || disabled ? undefined : { scale: 0.97 }}
+      whileHover={prefersReduced || disabled ? undefined : { scale: 1.025 }}
+      whileTap={prefersReduced || disabled ? undefined : { scale: 0.96 }}
+      transition={{ type: 'spring', stiffness: 360, damping: 22 }}
       className={`relative overflow-hidden ${className}`}
     >
       {ripples.map((r) => (
@@ -230,7 +231,7 @@ export function MagneticButton({
           key={r.id}
           aria-hidden="true"
           style={{ left: r.x, top: r.y }}
-          className="animate-ripple pointer-events-none absolute w-10 h-10 rounded-full bg-white/35"
+          className="animate-ripple pointer-events-none absolute w-10 h-10 rounded-full bg-white/45"
         />
       ))}
       {children}
@@ -328,32 +329,32 @@ export function GlowingOrb({ size = 'md', active = false, className = '' }: Glow
 
   return (
     <div className={`relative inline-flex items-center justify-center shrink-0 ${dimensions} ${className}`}>
-      {/* Outer energy ring */}
+      {/* Outer pastel energy ring */}
       <motion.span
         aria-hidden="true"
         animate={
           prefersReduced
             ? undefined
             : active
-            ? { scale: [1, 1.24, 1], opacity: [0.55, 0.9, 0.55] }
-            : { scale: [1, 1.08, 1], opacity: [0.35, 0.65, 0.35] }
+            ? { scale: [1, 1.24, 1], opacity: [0.6, 0.95, 0.6] }
+            : { scale: [1, 1.08, 1], opacity: [0.4, 0.7, 0.4] }
         }
         transition={{
           duration: active ? 1.4 : 3.2,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#B9A1E8] via-[#8E7AAE] to-[#D5FF72] blur-md"
+        className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#DCD2FF] via-[#F6C5E8] to-[#B8DFFF] blur-md"
       />
-      {/* Rotating orbital hairline */}
+      {/* Rotating orbital chrome hairline */}
       <span
         aria-hidden="true"
-        className={`absolute -inset-0.5 rounded-full border border-[#B9A1E8]/50 border-t-[#D5FF72]/90 border-r-[#B9A1E8]/70 ${
+        className={`absolute -inset-0.5 rounded-full border border-[#DDE0EB]/70 border-t-[#FFF0A8] border-r-[#F6C5E8] ${
           active && !prefersReduced ? 'animate-orb-spin' : ''
         }`}
       />
-      {/* Core sphere */}
-      <span className="relative w-full h-full rounded-full bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-lg shadow-[#211A29]/60 border border-[#F8F5F0]/30">
+      {/* Core glossy 3D sphere */}
+      <span className="relative w-full h-full rounded-full bg-gradient-to-tr from-[#FCFAFF] via-[#DCD2FF] to-[#B8DFFF] flex items-center justify-center text-[#44315F] shadow-lg shadow-[#44315F]/35 border border-[#FCFAFF]">
         <Sparkles className={iconSize} />
       </span>
     </div>

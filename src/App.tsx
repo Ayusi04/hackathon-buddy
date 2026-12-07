@@ -257,12 +257,12 @@ export default function App() {
   if (!authReady) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#F8F5F0] dark:bg-[#211A29] text-[#211A29] dark:text-[#F8F5F0] flex items-center justify-center relative overflow-hidden">
+        <div className="min-h-screen bg-[#FCFAFF] dark:bg-[#291B3E] text-[#44315F] dark:text-[#FCFAFF] flex items-center justify-center relative overflow-hidden">
           <CosmicBackdrop />
           <div className="relative z-10 flex flex-col items-center gap-4">
             <GlowingOrb size="md" active={true} />
-            <p className="text-xs font-mono tracking-widest uppercase text-[#6D4DA8] dark:text-[#D5FF72]">
-              Restoring Creative Hackathon Universe...
+            <p className="text-xs font-rounded tracking-widest uppercase text-[#44315F] dark:text-[#B8DFFF]">
+              Entering Hackathon Buddy Wonderland...
             </p>
           </div>
         </div>
@@ -298,7 +298,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         key={firebaseUser?.uid || 'authenticated'}
-        className="min-h-screen relative bg-[#F8F5F0] dark:bg-[#211A29] text-[#211A29] dark:text-[#F8F5F0] flex flex-row selection:bg-[#D5FF72]/35 selection:text-[#211A29] dark:selection:text-[#D5FF72] transition-colors"
+        className="min-h-screen relative bg-[#FCFAFF] dark:bg-[#291B3E] text-[#44315F] dark:text-[#FCFAFF] flex flex-row selection:bg-[#F6C5E8]/45 selection:text-[#44315F] dark:selection:bg-[#B8DFFF]/35 dark:selection:text-[#FCFAFF] transition-colors"
       >
         <CosmicBackdrop />
         <CursorAura />
@@ -453,7 +453,7 @@ export default function App() {
             whileHover={{ scale: 1.06, y: -2 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => setAiBuddyOpen(true)}
-            className="fixed bottom-6 right-6 z-40 pl-1.5 pr-4 py-1.5 glass-panel-elevated border-[#B9A1E8]/40 hover:border-[#D5FF72] text-[#211A29] dark:text-[#F8F5F0] font-bold text-xs rounded-full shadow-2xl transition-colors flex items-center gap-2.5 cursor-pointer glow-lime"
+            className="fixed bottom-6 right-6 z-40 pl-1.5 pr-4 py-1.5 y2k-chrome-surface text-[#44315F] font-rounded font-bold text-xs rounded-full shadow-2xl transition-all flex items-center gap-2.5 cursor-pointer glow-y2k"
             title="Open Buddy AI Mentor"
           >
             <BuddyMascot size="xs" mood={aiBuddyOpen ? 'thinking' : 'friendly'} interactive={false} />
@@ -492,44 +492,44 @@ export default function App() {
           />
 
           {/* Footer */}
-          <footer className="border-t border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 bg-white/85 dark:bg-[#211A29]/85 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-14 text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
+          <footer className="border-t border-[#DCD2FF]/70 dark:border-[#DCD2FF]/20 bg-[#FCFAFF]/85 dark:bg-[#2D1E45]/85 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-14 text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
               <div className="flex items-center gap-2.5">
                 <img
                   src="/assets/aistudio/image_e5aee975.png"
                   alt="Hackathon Buddy Logo"
-                  className="w-7 h-7 rounded-lg object-cover border border-[#B9A1E8]/30 bg-[#FAF5ED]"
+                  className="w-7 h-7 rounded-lg object-cover border border-[#DDE0EB] bg-[#FCFAFF] shadow-sm"
                 />
-                <span className="font-bold text-[#211A29] dark:text-[#F8F5F0] tracking-tight font-display">
+                <span className="font-bold text-[#44315F] dark:text-[#FCFAFF] tracking-tight font-display">
                   HACKATHON BUDDY
                 </span>
-                <span className="text-[#8E7AAE]">✦</span>
-                <span>The Creative Hackathon Universe</span>
+                <span className="text-[#F6C5E8] dark:text-[#FFF0A8]">✦</span>
+                <span>Your Mission to Build &amp; Launch</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-5">
-                <button type="button" onClick={() => navigateTab('academy')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
+                <button type="button" onClick={() => navigateTab('academy')} className="hover:text-[#44315F] dark:hover:text-[#B8DFFF] cursor-pointer transition-colors">
                   Roadmap
                 </button>
-                <button type="button" onClick={() => navigateTab('playground')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
+                <button type="button" onClick={() => navigateTab('playground')} className="hover:text-[#44315F] dark:hover:text-[#B8DFFF] cursor-pointer transition-colors">
                   Workspace
                 </button>
-                <button type="button" onClick={() => navigateTab('ai-features')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
+                <button type="button" onClick={() => navigateTab('ai-features')} className="hover:text-[#44315F] dark:hover:text-[#B8DFFF] cursor-pointer transition-colors">
                   AI Suite
                 </button>
-                <button type="button" onClick={() => navigateTab('radar')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
+                <button type="button" onClick={() => navigateTab('radar')} className="hover:text-[#44315F] dark:hover:text-[#B8DFFF] cursor-pointer transition-colors">
                   Hackathon Radar
                 </button>
-                <button type="button" onClick={() => navigateTab('community')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
+                <button type="button" onClick={() => navigateTab('community')} className="hover:text-[#44315F] dark:hover:text-[#B8DFFF] cursor-pointer transition-colors">
                   Team Finder
                 </button>
-                <button type="button" onClick={() => navigateTab('prep')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
+                <button type="button" onClick={() => navigateTab('prep')} className="hover:text-[#44315F] dark:hover:text-[#B8DFFF] cursor-pointer transition-colors">
                   Prep Guide
                 </button>
               </div>
 
-              <div className="text-[#8E7AAE] font-mono text-[11px]">
-                Student Creative Playground
+              <div className="text-[#6A528C] dark:text-[#B8DFFF] font-rounded text-[11px]">
+                Y2K 3D Wonderland Edition
               </div>
             </div>
           </footer>

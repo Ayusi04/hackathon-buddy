@@ -82,16 +82,16 @@ Semantic HTML tags describe their meaning to both the browser and the developer.
           id: 'ex-web-1',
           title: 'Build a Hackathon Project Header Card',
           description: 'Modify the HTML and CSS to create a centered flexbox hero card with a title and an interactive CTA button.',
-          initialCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #211A29; color: #F8F5F0; border-radius: 12px;">
-  <h2 style="color: #D5FF72; margin-bottom: 0.5rem;">Project Title</h2>
-  <p style="color: #B9A1E8; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
-  <!-- Add a button element below with style background #D5FF72, text #211A29, padding 8px 16px -->
+          initialCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #291B3E; color: #FCFAFF; border-radius: 12px;">
+  <h2 style="color: #FFF0A8; margin-bottom: 0.5rem;">Project Title</h2>
+  <p style="color: #DCD2FF; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
+  <!-- Add a button element below with style background #B8DFFF, text #44315F, padding 8px 16px -->
 </div>`,
-          hint: 'Use <button style="background: #D5FF72; color: #211A29; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Join Project</button>',
-          solutionCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #211A29; color: #F8F5F0; border-radius: 12px;">
-  <h2 style="color: #D5FF72; margin-bottom: 0.5rem;">Hackathon Buddy Project</h2>
-  <p style="color: #B9A1E8; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
-  <button style="background: #D5FF72; color: #211A29; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Join Project</button>
+          hint: 'Use <button style="background: #B8DFFF; color: #44315F; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Join Project</button>',
+          solutionCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #291B3E; color: #FCFAFF; border-radius: 12px;">
+  <h2 style="color: #FFF0A8; margin-bottom: 0.5rem;">Hackathon Buddy Project</h2>
+  <p style="color: #DCD2FF; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
+  <button style="background: #B8DFFF; color: #44315F; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Join Project</button>
 </div>`
         },
         commonErrors: [
@@ -374,8 +374,8 @@ Use \`<View>\`, \`<Text>\`, \`<TouchableOpacity>\`, and \`<FlatList>\` for touch
     iconName: 'Cpu',
     shortDesc: 'Harness LLMs, Gemini API, PyTorch, Embeddings, and Agentic workflows for intelligent applications.',
     fullIntro: 'AI & Machine Learning is revolutionizing software. Learn how to leverage modern Foundation Models, Gemini API, Vector Embeddings, RAG (Retrieval-Augmented Generation), and Intelligent Agents to build hackathon-winning AI products.',
-    color: 'from-lime-400 to-emerald-400',
-    bgGradient: 'bg-gradient-to-r from-lime-500/10 via-emerald-500/10 to-transparent',
+    color: 'from-[#B8DFFF] to-[#DCD2FF]',
+    bgGradient: 'bg-gradient-to-r from-[#B8DFFF]/15 via-[#DCD2FF]/15 to-transparent',
     prerequisites: ['Basic Python or JavaScript knowledge', 'Understanding APIs'],
     requiredSoftware: ['Python 3.10+', '@google/genai SDK', 'Jupyter Notebook / VS Code'],
     installationSteps: [
@@ -808,7 +808,7 @@ A game loop updates object positions 60 times per second and renders the scene.`
       {
         topic: '60-30-10 Color Allocation Discipline',
         keyTakeaway: 'Distribute UI colors intentionally: 60% dominant neutral canvas, 30% structural cards/surfaces, 10% accent CTA buttons.',
-        essentialCodeOrCommand: '/* 60-30-10 Example */\nCanvas: #211A29 (60%)\nCards:  #30253A (30%)\nCTA:    #D5FF72 (10%)',
+        essentialCodeOrCommand: '/* 60-30-10 Example */\nCanvas: #291B3E (60%)\nCards:  #44315F (30%)\nCTA:    #B8DFFF / #F6C5E8 (10%)',
         proTip: 'Use WCAG AA contrast tools to verify body text has at least 4.5:1 contrast against card background.',
         pitfallToAvoid: 'Never use color alone to signal active state (always pair with explicit text or icon).'
       }
@@ -857,7 +857,7 @@ A game loop updates object positions 60 times per second and renders the scene.`
         errorTitle: 'Low text contrast ratio',
         symptom: 'Text is unreadable for users or fails WCAG accessibility audit.',
         cause: 'Using light gray text on white background or dark plum text on black background.',
-        solutionCode: '/* Ensure contrast ratio is at least 4.5:1. Use warm white (#F8F5F0) on deep plum background (#211A29). */'
+        solutionCode: '/* Ensure contrast ratio is at least 4.5:1. Use cloud white (#FCFAFF) on deep violet background (#44315F). */'
       }
     ],
     resources: [
@@ -909,8 +909,8 @@ A game loop updates object positions 60 times per second and renders the scene.`
     iconName: 'Server',
     shortDesc: 'Architect robust REST & GraphQL APIs, Node.js servers, authentication, and database schemas.',
     fullIntro: 'Backend Development powers the engine behind modern applications. Master server architecture, express middleware, database CRUD operations, JWT authentication, rate limiting, and cloud deployment.',
-    color: 'from-emerald-500 to-teal-400',
-    bgGradient: 'bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent',
+    color: 'from-[#F6C5E8] to-[#B8DFFF]',
+    bgGradient: 'bg-gradient-to-r from-[#F6C5E8]/15 via-[#B8DFFF]/15 to-transparent',
     prerequisites: ['Basic JavaScript or Python'],
     requiredSoftware: ['Node.js', 'Postman or Bruno', 'MongoDB / PostgreSQL (or Supabase)', 'VS Code'],
     installationSteps: [

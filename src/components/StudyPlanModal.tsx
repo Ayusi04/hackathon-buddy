@@ -347,7 +347,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-[#211A29]/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4"
+          className="fixed inset-0 z-50 bg-[#291B3E]/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 10 }}
@@ -357,13 +357,13 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
             className="glass-panel-elevated rounded-3xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl"
           >
             {/* Top Modal Header */}
-            <div className="px-4 sm:px-6 py-4 border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15 bg-[#F8F5F0]/85 dark:bg-[#211A29]/90 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-4 border-b border-[#DCD2FF]/75 dark:border-[#DCD2FF]/20 bg-gradient-to-r from-[#DCD2FF]/35 via-[#FCFAFF]/85 to-[#B8DFFF]/30 dark:from-[#44315F]/75 dark:via-[#291B3E]/90 dark:to-[#44315F]/65 flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-0.5">
-                <div className="inline-flex items-center gap-1.5 text-[11px] text-[#6D4DA8] dark:text-[#D5FF72] font-mono">
+                <div className="inline-flex items-center gap-1.5 text-[11px] text-[#44315F] dark:text-[#FFF0A8] font-rounded font-bold">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>AI Study Roadmap Maker & Tracker</span>
+                  <span>AI Study Roadmap Maker &amp; Tracker</span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">
                   Personalized Learning Roadmaps
                 </h2>
               </div>
@@ -374,8 +374,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
               onClick={() => setViewMode('dashboard')}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 viewMode === 'dashboard'
-                  ? 'bg-[#B9A1E8] text-[#211A29] font-bold shadow'
-                  : 'bg-[#E2D9EC]/60 dark:bg-[#30253A] text-[#211A29] dark:text-[#F8F5F0] hover:bg-[#B9A1E8]/25'
+                  ? 'bg-[#DCD2FF] text-[#44315F] font-bold shadow'
+                  : 'bg-[#DCD2FF]/35 dark:bg-[#2D1E45] text-[#44315F] dark:text-[#FCFAFF] hover:bg-[#B8DFFF]/40'
               }`}
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
@@ -388,8 +388,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                 onClick={() => setViewMode('workspace')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   viewMode === 'workspace'
-                    ? 'bg-[#D5FF72] text-[#211A29] font-bold shadow'
-                    : 'bg-[#E2D9EC]/60 dark:bg-[#30253A] text-[#211A29] dark:text-[#F8F5F0] hover:bg-[#B9A1E8]/25'
+                    ? 'bg-gradient-to-r from-[#B8DFFF] to-[#F6C5E8] text-[#44315F] font-bold shadow'
+                    : 'bg-[#DCD2FF]/35 dark:bg-[#2D1E45] text-[#44315F] dark:text-[#FCFAFF] hover:bg-[#B8DFFF]/40'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -405,8 +405,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 viewMode === 'create'
-                  ? 'bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] font-bold shadow'
-                  : 'bg-[#E2D9EC]/60 dark:bg-[#30253A] text-[#211A29] dark:text-[#F8F5F0] hover:bg-[#B9A1E8]/25'
+                  ? 'y2k-holographic-btn text-[#44315F] font-bold'
+                  : 'bg-[#DCD2FF]/35 dark:bg-[#2D1E45] text-[#44315F] dark:text-[#FCFAFF] hover:bg-[#B8DFFF]/40'
               }`}
             >
               <Plus className="w-3.5 h-3.5" />
@@ -417,7 +417,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close Study Roadmap"
-              className="p-1.5 text-[#6E5C8A] dark:text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0] rounded-lg cursor-pointer"
+              className="p-1.5 text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] rounded-lg cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -431,31 +431,31 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
             <div className="space-y-6">
               {/* Summary Metrics */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="p-4 rounded-xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
-                  <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">Active Roadmaps</div>
-                  <div className="text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] mt-1">
+                <div className="p-4 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/20">
+                  <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">Active Roadmaps</div>
+                  <div className="text-2xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] mt-1">
                     {dashboardSummary.activeCount}
-                    <span className="text-xs font-normal text-[#8E7AAE] ml-1">/ {dashboardSummary.totalCount} total</span>
+                    <span className="text-xs font-normal text-[#6A528C] dark:text-[#DCD2FF]/75 ml-1">/ {dashboardSummary.totalCount} total</span>
                   </div>
                 </div>
-                <div className="p-4 rounded-xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
-                  <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">Overall Progress</div>
-                  <div className="text-2xl font-extrabold text-[#6D4DA8] dark:text-[#D5FF72] mt-1">
+                <div className="p-4 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/20">
+                  <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">Overall Progress</div>
+                  <div className="text-2xl font-extrabold text-[#44315F] dark:text-[#B8DFFF] mt-1">
                     {dashboardSummary.overallPct}%
                   </div>
                 </div>
-                <div className="p-4 rounded-xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
-                  <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">Tasks Completed / Pending</div>
-                  <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
+                <div className="p-4 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/20">
+                  <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">Tasks Completed / Pending</div>
+                  <div className="text-2xl font-extrabold text-[#44315F] dark:text-[#B8DFFF] mt-1">
                     {dashboardSummary.completedTasks}
-                    <span className="text-sm font-semibold text-[#8E7AAE] ml-1">
+                    <span className="text-sm font-semibold text-[#6A528C] dark:text-[#DCD2FF]/75 ml-1">
                       / {dashboardSummary.pendingTasks} left
                     </span>
                   </div>
                 </div>
-                <div className="p-4 rounded-xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
-                  <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">Best Study Streak</div>
-                  <div className="text-2xl font-extrabold text-amber-500 mt-1 flex items-center gap-1.5">
+                <div className="p-4 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/20">
+                  <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">Best Study Streak</div>
+                  <div className="text-2xl font-extrabold text-amber-500 dark:text-[#FFF0A8] mt-1 flex items-center gap-1.5">
                     <Flame className="w-5 h-5" />
                     <span>{dashboardSummary.bestStreak}d</span>
                   </div>
@@ -463,18 +463,18 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
               </div>
 
               {roadmaps.length === 0 ? (
-                <div className="text-center py-12 bg-white dark:bg-[#211A29] rounded-2xl border border-dashed border-[#E2D9EC] dark:border-[#B9A1E8]/25 space-y-3">
-                  <BookOpen className="w-10 h-10 text-[#6D4DA8] dark:text-[#B9A1E8] mx-auto" />
-                  <h3 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">
+                <div className="text-center py-12 bg-[#FCFAFF] dark:bg-[#291B3E] rounded-2xl border border-dashed border-[#DCD2FF] dark:border-[#DCD2FF]/30 space-y-3">
+                  <BookOpen className="w-10 h-10 text-[#44315F] dark:text-[#B8DFFF] mx-auto" />
+                  <h3 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF]">
                     No Study Roadmaps Created Yet
                   </h3>
-                  <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE] max-w-md mx-auto">
+                  <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF] max-w-md mx-auto">
                     Generate a personalized day-by-day curriculum with practical exercises, mini-projects, verified resources, and streak tracking.
                   </p>
                   <button
                     type="button"
                     onClick={() => setViewMode('create')}
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Create Your First Roadmap</span>
@@ -487,7 +487,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                     return (
                       <div
                         key={rm.id}
-                        className="p-4 rounded-2xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 space-y-3 flex flex-col justify-between"
+                        className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 space-y-3 flex flex-col justify-between"
                       >
                         <div className="space-y-2">
                           <div className="flex items-start justify-between gap-2">
@@ -496,33 +496,33 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                                 <span
                                   className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                     rm.status === 'active'
-                                      ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
-                                      : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+                                      ? 'bg-[#B8DFFF]/45 text-[#44315F] dark:bg-[#B8DFFF]/15 dark:text-[#B8DFFF] border border-[#B8DFFF]'
+                                      : 'bg-[#FFF0A8]/35 text-[#44315F] dark:text-[#FFF0A8] border border-[#FFF0A8]/50'
                                   }`}
                                 >
                                   {rm.status}
                                 </span>
-                                <span className="px-2 py-0.5 rounded bg-[#E2D9EC]/60 dark:bg-[#30253A] text-[#211A29] dark:text-[#B9A1E8] text-[10px] font-mono">
+                                <span className="px-2 py-0.5 rounded bg-[#DCD2FF]/45 dark:bg-[#44315F]/75 text-[#44315F] dark:text-[#B8DFFF] text-[10px] font-mono">
                                   {rm.level} · {rm.durationDays}d
                                 </span>
                               </div>
-                              <h3 className="text-sm font-bold text-[#211A29] dark:text-[#F8F5F0] mt-1.5">
+                              <h3 className="text-sm font-bold text-[#44315F] dark:text-[#FCFAFF] mt-1.5">
                                 {rm.title}
                               </h3>
                             </div>
-                            <span className="text-xs font-bold text-[#6D4DA8] dark:text-[#D5FF72]">
+                            <span className="text-xs font-bold text-[#44315F] dark:text-[#FFF0A8]">
                               {stats.progressPercent}%
                             </span>
                           </div>
 
-                          <div className="w-full h-2 rounded-full bg-[#E2D9EC] dark:bg-[#30253A] overflow-hidden">
+                          <div className="w-full h-2 rounded-full bg-[#DCD2FF]/60 dark:bg-[#44315F] overflow-hidden">
                             <div
-                              className="h-full bg-gradient-to-r from-[#B9A1E8] via-[#8E7AAE] to-[#D5FF72] transition-all"
+                              className="h-full bg-gradient-to-r from-[#B8DFFF] via-[#F6C5E8] to-[#FFF0A8] transition-all"
                               style={{ width: `${stats.progressPercent}%` }}
                             />
                           </div>
 
-                          <div className="grid grid-cols-2 gap-2 text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">
+                          <div className="grid grid-cols-2 gap-2 text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">
                             <div>Week {stats.currentWeek} of {rm.weeks.length}</div>
                             <div>{stats.completedTasks}/{stats.totalTasks} tasks done</div>
                             <div className="truncate">Milestone: {stats.upcomingMilestone}</div>
@@ -530,7 +530,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2D9EC] dark:border-[#B9A1E8]/15">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DCD2FF]/70 dark:border-[#DCD2FF]/15">
                           <button
                             type="button"
                             onClick={() => {
@@ -538,7 +538,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                               setSelectedWeek(stats.currentWeek);
                               setViewMode('workspace');
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-[#D5FF72] hover:opacity-90 text-[#211A29] text-xs font-bold cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg y2k-holographic-btn text-[#44315F] text-xs font-bold cursor-pointer"
                           >
                             {stats.completedTasks > 0 ? 'Continue Learning' : 'View Roadmap'}
                           </button>
@@ -548,7 +548,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                               type="button"
                               onClick={() => handleTogglePauseRoadmap(rm.id)}
                               title={rm.status === 'active' ? 'Pause roadmap' : 'Resume roadmap'}
-                              className="p-1.5 rounded-lg bg-[#E2D9EC]/60 dark:bg-[#30253A] text-[#211A29] dark:text-[#B9A1E8] hover:text-amber-500 cursor-pointer"
+                              className="p-1.5 rounded-lg bg-[#DCD2FF]/45 dark:bg-[#44315F]/75 text-[#44315F] dark:text-[#DCD2FF] hover:text-amber-500 cursor-pointer"
                             >
                               {rm.status === 'active' ? (
                                 <Pause className="w-3.5 h-3.5" />
@@ -560,7 +560,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                               type="button"
                               onClick={() => handleDeleteRoadmap(rm.id)}
                               title="Delete roadmap"
-                              className="p-1.5 rounded-lg bg-[#E2D9EC]/60 dark:bg-[#30253A] text-[#211A29] dark:text-[#B9A1E8] hover:text-rose-500 cursor-pointer"
+                              className="p-1.5 rounded-lg bg-[#DCD2FF]/45 dark:bg-[#44315F]/75 text-[#44315F] dark:text-[#DCD2FF] hover:text-rose-500 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -579,8 +579,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
             <form onSubmit={handleGenerateRoadmap} className="max-w-3xl mx-auto space-y-5">
               {/* Category Tabs & Quick Topics */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">
-                  1. Select Category & Topic (or enter any custom subject)
+                <label className="text-xs font-bold text-[#44315F] dark:text-[#FCFAFF]">
+                  1. Select Category &amp; Topic (or enter any custom subject)
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {ROADMAP_CATEGORIES.map((cat) => (
@@ -593,8 +593,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                         category === cat.id
-                          ? 'bg-[#B9A1E8] text-[#211A29] font-bold'
-                          : 'bg-[#E2D9EC]/60 dark:bg-[#30253A] text-[#211A29] dark:text-[#B9A1E8]'
+                          ? 'bg-gradient-to-r from-[#DCD2FF] to-[#B8DFFF] text-[#44315F] font-bold'
+                          : 'bg-[#DCD2FF]/35 dark:bg-[#2D1E45] text-[#44315F] dark:text-[#DCD2FF]'
                       }`}
                     >
                       {cat.label}
@@ -610,8 +610,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                       onClick={() => setSubject(topic)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium border cursor-pointer transition-colors ${
                         subject === topic
-                          ? 'bg-[#D5FF72]/20 border-[#D5FF72] text-[#211A29] dark:text-[#D5FF72] font-bold'
-                          : 'bg-white dark:bg-[#211A29] border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#8E7AAE] hover:border-[#B9A1E8]'
+                          ? 'bg-[#FFF0A8]/55 dark:bg-[#FFF0A8]/20 border-[#FFF0A8] text-[#44315F] dark:text-[#FFF0A8] font-bold'
+                          : 'bg-[#FCFAFF] dark:bg-[#291B3E] border-[#DCD2FF] dark:border-[#DCD2FF]/20 text-[#6A528C] dark:text-[#DCD2FF] hover:border-[#B8DFFF]'
                       }`}
                     >
                       {topic}
@@ -622,7 +622,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
+                  <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                     Subject / Technology *
                   </label>
                   <input
@@ -630,18 +630,18 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="e.g., Python, Full-Stack Web Dev, Machine Learning"
-                    className="w-full mt-1 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#B9A1E8]"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
+                  <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                     Current Knowledge Level
                   </label>
                   <select
                     value={level}
                     onChange={(e) => setLevel(e.target.value as RoadmapLevel)}
-                    className="w-full mt-1 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none"
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -651,7 +651,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Learning Goal *
                 </label>
                 <input
@@ -659,13 +659,13 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                   value={goal}
                   onChange={(e) => setGoal(e.target.value)}
                   placeholder="e.g., Crack campus interviews, build a hackathon MVP, pass semester exams"
-                  className="w-full mt-1 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#B9A1E8]"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
+                  <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                     Total Duration (Days)
                   </label>
                   <select
@@ -673,7 +673,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                     onChange={(e) => {
                       if (e.target.value !== 'custom') setDurationDays(Number(e.target.value));
                     }}
-                    className="w-full mt-1 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none"
                   >
                     <option value="7">7 Days (Sprint)</option>
                     <option value="14">14 Days (2 Weeks)</option>
@@ -688,12 +688,12 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                     max={90}
                     value={durationDays}
                     onChange={(e) => setDurationDays(Number(e.target.value))}
-                    className="w-full mt-1.5 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#211A29] dark:text-[#F8F5F0]"
+                    className="w-full mt-1.5 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#44315F] dark:text-[#FCFAFF]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
+                  <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                     Daily Study Time (Hours/Day)
                   </label>
                   <input
@@ -703,31 +703,31 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                     max={12}
                     value={dailyHours}
                     onChange={(e) => setDailyHours(Number(e.target.value))}
-                    className="w-full mt-1 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
+                  <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                     Target Date (Optional)
                   </label>
                   <input
                     type="date"
                     value={targetCompletionDate}
                     onChange={(e) => setTargetCompletionDate(e.target.value)}
-                    className="w-full mt-1 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
                   Preferred Learning Style
                 </label>
                 <select
                   value={learningStyle}
                   onChange={(e) => setLearningStyle(e.target.value)}
-                  className="w-full mt-1 bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none"
                 >
                   {LEARNING_STYLES.map((style) => (
                     <option key={style} value={style}>
@@ -738,7 +738,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
               </div>
 
               {formError && (
-                <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-400 flex items-start gap-2">
+                <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-500 flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{formError}</span>
                 </div>
@@ -747,7 +747,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
               <button
                 type="submit"
                 disabled={generating}
-                className="w-full py-3.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] hover:opacity-95 disabled:opacity-60 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                className="w-full py-3.5 text-xs font-bold text-[#44315F] y2k-holographic-btn disabled:opacity-60 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles className={`w-4 h-4 ${generating ? 'animate-spin' : ''}`} />
                 <span>
@@ -763,44 +763,44 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
           {viewMode === 'workspace' && activeRoadmap && activeStats && (
             <div className="space-y-5">
               {/* Top Progress Banner */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded bg-[#B9A1E8]/20 text-[#6D4DA8] dark:text-[#B9A1E8] border border-[#B9A1E8]/40 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-[#DCD2FF]/50 dark:bg-[#44315F]/75 text-[#44315F] dark:text-[#DCD2FF] border border-[#DCD2FF] dark:border-[#DCD2FF]/40 text-[10px] font-bold">
                         {activeRoadmap.category}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-[#D5FF72]/20 text-[#211A29] dark:text-[#D5FF72] border border-[#D5FF72]/40 text-[10px] font-mono">
+                      <span className="px-2 py-0.5 rounded bg-[#B8DFFF]/45 dark:bg-[#B8DFFF]/15 text-[#44315F] dark:text-[#B8DFFF] border border-[#B8DFFF] dark:border-[#B8DFFF]/40 text-[10px] font-mono">
                         {activeRoadmap.level} · {activeRoadmap.dailyHours}h/day · {activeRoadmap.durationDays} days
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 text-[10px] font-bold inline-flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded bg-[#FFF0A8]/55 dark:bg-[#FFF0A8]/15 text-[#44315F] dark:text-[#FFF0A8] text-[10px] font-bold inline-flex items-center gap-1">
                         <Flame className="w-3 h-3" /> {activeRoadmap.streakDays}d Streak
                       </span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+                    <h3 className="text-base sm:text-lg font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">
                       {activeRoadmap.title}
                     </h3>
-                    <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
+                    <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]">
                       {activeRoadmap.learningObjective}
                     </p>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="text-2xl font-extrabold text-[#6D4DA8] dark:text-[#D5FF72]">
+                    <div className="text-2xl font-extrabold text-[#44315F] dark:text-[#FFF0A8]">
                       {activeStats.progressPercent}%
                     </div>
-                    <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] font-mono">
+                    <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF] font-mono">
                       {activeStats.completedTasks}/{activeStats.totalTasks} tasks completed
                     </div>
-                    <div className="text-[10px] text-[#8E7AAE] mt-0.5 flex items-center justify-end gap-1">
+                    <div className="text-[10px] text-[#6A528C] dark:text-[#DCD2FF]/80 mt-0.5 flex items-center justify-end gap-1">
                       <Calendar className="w-3 h-3" /> Target: {activeRoadmap.estimatedCompletionDate}
                     </div>
                   </div>
                 </div>
 
-                <div className="w-full h-2.5 rounded-full bg-[#E2D9EC] dark:bg-[#30253A] overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-[#DCD2FF]/60 dark:bg-[#44315F] overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#B9A1E8] via-[#8E7AAE] to-[#D5FF72] transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-[#B8DFFF] via-[#F6C5E8] to-[#FFF0A8] transition-all duration-300"
                     style={{ width: `${activeStats.progressPercent}%` }}
                   />
                 </div>
@@ -808,19 +808,19 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                 {/* Missed tasks & Revision reminders */}
                 <div className="flex flex-wrap items-center gap-3 text-[11px]">
                   {activeStats.missedTasksCount > 0 && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF0A8]/45 dark:bg-[#FFF0A8]/15 text-[#44315F] dark:text-[#FFF0A8] border border-[#FFF0A8]">
                       <Clock className="w-3.5 h-3.5" />
                       {activeStats.missedTasksCount} overdue task(s) — catch up at your own pace
                     </span>
                   )}
                   {activeStats.nextRevisionDay && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#B9A1E8]/15 text-[#6D4DA8] dark:text-[#B9A1E8] border border-[#B9A1E8]/35">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#DCD2FF]/45 dark:bg-[#44315F]/75 text-[#44315F] dark:text-[#B8DFFF] border border-[#DCD2FF]">
                       <RefreshCw className="w-3.5 h-3.5" />
                       Next Revision Session: Day {activeStats.nextRevisionDay}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 text-[#6E5C8A] dark:text-[#8E7AAE]">
-                    <Target className="w-3.5 h-3.5 text-emerald-500" />
+                  <span className="inline-flex items-center gap-1 text-[#6A528C] dark:text-[#DCD2FF]">
+                    <Target className="w-3.5 h-3.5 text-[#44315F] dark:text-[#FFF0A8]" />
                     Current Week Milestone: {activeStats.upcomingMilestone}
                   </span>
                 </div>
@@ -844,8 +844,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                           onClick={() => setSelectedWeek(w.weekNumber)}
                           className={`px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 border cursor-pointer transition-colors ${
                             isSelected
-                              ? 'bg-[#D5FF72] text-[#211A29] font-bold border-[#D5FF72]'
-                              : 'bg-white dark:bg-[#211A29] border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#211A29] dark:text-[#B9A1E8]'
+                              ? 'bg-gradient-to-r from-[#DCD2FF] via-[#B8DFFF] to-[#F6C5E8] text-[#44315F] font-bold border-[#FCFAFF]'
+                              : 'bg-[#FCFAFF] dark:bg-[#291B3E] border-[#DCD2FF] dark:border-[#DCD2FF]/20 text-[#44315F] dark:text-[#DCD2FF]'
                           }`}
                         >
                           Week {w.weekNumber} ({weekDone}/{weekTasks.length})
@@ -856,26 +856,26 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
 
                   {/* Active Week Targets & Mini-Project */}
                   {activeWeekObj && (
-                    <div className="p-4 rounded-xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 space-y-3">
                       <div>
-                        <h4 className="text-sm font-bold text-[#211A29] dark:text-[#F8F5F0]">
+                        <h4 className="text-sm font-bold text-[#44315F] dark:text-[#FCFAFF]">
                           Week {activeWeekObj.weekNumber}: {activeWeekObj.title}
                         </h4>
-                        <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE] mt-0.5">
+                        <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF] mt-0.5">
                           <strong>Target:</strong> {activeWeekObj.weeklyTarget}
                         </p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                        <div className="p-2.5 rounded-lg bg-[#F8F5F0] dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
-                          <div className="text-[10px] uppercase font-bold text-[#6D4DA8] dark:text-[#B9A1E8]">Milestone</div>
-                          <div className="text-[#211A29] dark:text-[#F8F5F0] mt-0.5">
+                        <div className="p-2.5 rounded-lg bg-[#DCD2FF]/25 dark:bg-[#44315F]/60 border border-[#DCD2FF] dark:border-[#DCD2FF]/20">
+                          <div className="text-[10px] uppercase font-bold text-[#44315F] dark:text-[#B8DFFF]">Milestone</div>
+                          <div className="text-[#44315F] dark:text-[#FCFAFF] mt-0.5">
                             {activeWeekObj.milestone}
                           </div>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-[#F8F5F0] dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
-                          <div className="text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400">Weekly Mini-Project</div>
-                          <div className="text-[#211A29] dark:text-[#F8F5F0] mt-0.5">
+                        <div className="p-2.5 rounded-lg bg-[#B8DFFF]/25 dark:bg-[#44315F]/60 border border-[#B8DFFF] dark:border-[#DCD2FF]/20">
+                          <div className="text-[10px] uppercase font-bold text-[#44315F] dark:text-[#FFF0A8]">Weekly Mini-Project</div>
+                          <div className="text-[#44315F] dark:text-[#FCFAFF] mt-0.5">
                             {activeWeekObj.miniProject}
                           </div>
                         </div>
@@ -884,7 +884,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                       {/* Verified Learning Resources */}
                       {activeWeekObj.resources?.length > 0 && (
                         <div className="space-y-1.5">
-                          <div className="text-[11px] font-bold text-[#6E5C8A] dark:text-[#8E7AAE] uppercase">
+                          <div className="text-[11px] font-bold text-[#6A528C] dark:text-[#DCD2FF] uppercase">
                             Verified Learning Resources
                           </div>
                           <div className="flex flex-wrap gap-2">
@@ -894,9 +894,9 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                                 href={res.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F8F5F0] dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 hover:border-[#B9A1E8] text-xs text-[#6D4DA8] dark:text-[#D5FF72]"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FCFAFF] dark:bg-[#44315F]/75 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 hover:border-[#B8DFFF] text-xs text-[#44315F] dark:text-[#B8DFFF]"
                               >
-                                <span className="text-[10px] text-[#8E7AAE]">[{res.type}]</span>
+                                <span className="text-[10px] text-[#6A528C] dark:text-[#DCD2FF]">[{res.type}]</span>
                                 <span>{res.title}</span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
@@ -914,8 +914,8 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                         key={task.id}
                         className={`p-3.5 rounded-xl border transition-colors ${
                           task.completed
-                            ? 'bg-emerald-500/5 border-emerald-500/30'
-                            : 'bg-white dark:bg-[#211A29] border-[#E2D9EC] dark:border-[#B9A1E8]/20'
+                            ? 'bg-[#B8DFFF]/15 dark:bg-[#B8DFFF]/10 border-[#B8DFFF]/50'
+                            : 'bg-[#FCFAFF] dark:bg-[#291B3E] border-[#DCD2FF] dark:border-[#DCD2FF]/20'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
@@ -925,32 +925,32 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                             className="flex items-start gap-2.5 text-left flex-1 cursor-pointer"
                           >
                             {task.completed ? (
-                              <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-5 h-5 text-[#44315F] dark:text-[#B8DFFF] shrink-0 mt-0.5" />
                             ) : (
-                              <Circle className="w-5 h-5 text-[#8E7AAE] hover:text-[#D5FF72] shrink-0 mt-0.5" />
+                              <Circle className="w-5 h-5 text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] shrink-0 mt-0.5" />
                             )}
                             <div className="space-y-1">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-xs font-mono font-bold text-[#6D4DA8] dark:text-[#D5FF72]">
+                                <span className="text-xs font-mono font-bold text-[#44315F] dark:text-[#FFF0A8]">
                                   Day {task.dayNumber}
                                 </span>
                                 {task.isRevision && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#B9A1E8]/20 text-[#6D4DA8] dark:text-[#B9A1E8] text-[10px] font-bold">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#DCD2FF]/50 text-[#44315F] dark:bg-[#44315F] dark:text-[#B8DFFF] text-[10px] font-bold">
                                     REVISION
                                   </span>
                                 )}
                                 <span
                                   className={`text-xs font-bold ${
                                     task.completed
-                                      ? 'line-through text-[#8E7AAE]'
-                                      : 'text-[#211A29] dark:text-[#F8F5F0]'
+                                      ? 'line-through text-[#6A528C] dark:text-[#DCD2FF]/60'
+                                      : 'text-[#44315F] dark:text-[#FCFAFF]'
                                   }`}
                                 >
                                   {task.title}
                                 </span>
                               </div>
 
-                              <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] space-y-0.5">
+                              <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF] space-y-0.5">
                                 {task.topics.length > 0 && (
                                   <div>
                                     <strong>Topics:</strong> {task.topics.join(' · ')}
@@ -961,7 +961,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                                     <strong>Concepts:</strong> {task.concepts.join(' · ')}
                                   </div>
                                 )}
-                                <div className="text-[#211A29] dark:text-[#B9A1E8]">
+                                <div className="text-[#44315F] dark:text-[#B8DFFF]">
                                   <strong>Exercise:</strong> {task.practicalExercise}
                                 </div>
                               </div>
@@ -971,10 +971,10 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                           <button
                             type="button"
                             onClick={() => handleToggleTask(activeRoadmap.id, task.id)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 cursor-pointer transition-colors ${
                               task.completed
-                                ? 'bg-emerald-500/20 text-emerald-500 dark:text-emerald-400'
-                                : 'bg-[#E2D9EC]/60 dark:bg-[#30253A] hover:bg-emerald-600 hover:text-white text-[#211A29] dark:text-[#F8F5F0]'
+                                ? 'bg-[#B8DFFF]/45 text-[#44315F] dark:bg-[#B8DFFF]/20 dark:text-[#B8DFFF]'
+                                : 'bg-[#DCD2FF]/45 dark:bg-[#44315F]/75 hover:bg-[#B8DFFF] hover:text-[#44315F] text-[#44315F] dark:text-[#FCFAFF]'
                             }`}
                           >
                             {task.completed ? 'Completed' : 'Mark Done'}
@@ -985,15 +985,15 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                   </div>
 
                   {/* Final Assessment */}
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-[#30253A]/30 to-[#B9A1E8]/15 border border-[#B9A1E8]/35 space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#6D4DA8] dark:text-[#D5FF72]">
+                  <div className="p-4 rounded-xl bg-gradient-to-br from-[#DCD2FF]/35 via-[#B8DFFF]/25 to-[#F6C5E8]/35 dark:from-[#44315F]/70 dark:to-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/30 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#44315F] dark:text-[#FFF0A8]">
                       <Award className="w-4 h-4" />
                       <span>Final Assessment: {activeRoadmap.finalAssessment.title}</span>
                     </div>
-                    <p className="text-xs text-[#211A29] dark:text-[#F8F5F0]">
+                    <p className="text-xs text-[#44315F] dark:text-[#FCFAFF]">
                       {activeRoadmap.finalAssessment.description}
                     </p>
-                    <ul className="list-disc pl-5 text-[11px] text-[#6E5C8A] dark:text-[#B9A1E8] space-y-0.5">
+                    <ul className="list-disc pl-5 text-[11px] text-[#6A528C] dark:text-[#DCD2FF] space-y-0.5">
                       {activeRoadmap.finalAssessment.deliverables.map((d, i) => (
                         <li key={i}>{d}</li>
                       ))}
@@ -1003,12 +1003,12 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
 
                 {/* Right 4 Cols: AI Roadmap Customisation Panel */}
                 <div className="lg:col-span-4 space-y-3">
-                  <div className="p-4 rounded-2xl bg-white dark:bg-[#211A29] border border-[#B9A1E8]/35 space-y-3 sticky top-0">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#6D4DA8] dark:text-[#D5FF72]">
+                  <div className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/30 space-y-3 sticky top-0">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#44315F] dark:text-[#FFF0A8]">
                       <Wand2 className="w-4 h-4" />
                       <span>AI Roadmap Customisation</span>
                     </div>
-                    <p className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] leading-relaxed">
+                    <p className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF] leading-relaxed">
                       Adapt this roadmap while preserving your completed tasks ({activeStats.completedTasks} done).
                     </p>
 
@@ -1019,7 +1019,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                           type="button"
                           disabled={customizing}
                           onClick={() => handleCustomizeRoadmap(preset)}
-                          className="px-2.5 py-1 rounded-lg bg-[#F8F5F0] dark:bg-[#30253A] hover:border-[#B9A1E8] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-[11px] text-[#211A29] dark:text-[#F8F5F0] disabled:opacity-50 cursor-pointer transition-colors text-left"
+                          className="px-2.5 py-1 rounded-lg bg-[#DCD2FF]/25 dark:bg-[#44315F]/65 hover:border-[#B8DFFF] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-[11px] text-[#44315F] dark:text-[#FCFAFF] disabled:opacity-50 cursor-pointer transition-colors text-left"
                         >
                           {preset}
                         </button>
@@ -1038,7 +1038,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                         value={customInstruction}
                         onChange={(e) => setCustomInstruction(e.target.value)}
                         placeholder="Custom request (e.g. 'Focus Week 3 on FastAPI and PostgreSQL deployment')"
-                        className="w-full bg-[#F8F5F0] dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-xl p-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#B9A1E8] resize-none"
+                        className="w-full bg-[#FCFAFF] dark:bg-[#2D1E45] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF] resize-none"
                       />
                       {customizeError && (
                         <div className="text-[11px] text-rose-400">{customizeError}</div>
@@ -1046,7 +1046,7 @@ export function StudyPlanModal({ isOpen, onClose }: StudyPlanModalProps) {
                       <button
                         type="submit"
                         disabled={customizing || !customInstruction.trim()}
-                        className="w-full py-2 rounded-xl bg-[#D5FF72] hover:opacity-90 disabled:opacity-50 text-[#211A29] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full py-2 rounded-xl y2k-holographic-btn disabled:opacity-50 text-[#44315F] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Sparkles className={`w-3.5 h-3.5 ${customizing ? 'animate-spin' : ''}`} />
                         <span>{customizing ? 'AI Adapting Roadmap...' : 'Apply Customisation'}</span>

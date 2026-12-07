@@ -242,14 +242,14 @@ export function AIFeaturesHub() {
       {/* Hero Banner */}
       <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 relative overflow-hidden">
         <div className="relative z-10 max-w-2xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full y2k-3d-badge text-xs font-rounded font-bold uppercase tracking-wider text-[#44315F]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Advanced AI Developer Suite</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#211A29] dark:text-[#F8F5F0]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-[#44315F] dark:text-[#FCFAFF]">
             AI-Powered Tools &amp; Accelerators
           </h1>
-          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">
+          <p className="text-sm text-[#6A528C] dark:text-[#DCD2FF]/85 leading-relaxed">
             Evaluate your hackathon readiness, analyze your GitHub portfolio, generate documentation, debug code, and match with ideal opportunities.
           </p>
         </div>
@@ -280,10 +280,10 @@ export function AIFeaturesHub() {
             <button
               key={tab.id}
               onClick={() => setActiveTool(tab.id)}
-              className={`px-4 py-3 rounded-2xl text-xs font-bold transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-4 py-3 rounded-2xl text-xs font-rounded font-bold transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] shadow-lg shadow-[#B9A1E8]/25'
-                  : 'bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#B9A1E8] hover:border-[#B9A1E8]/50'
+                  ? 'y2k-holographic-btn text-[#44315F]'
+                  : 'glass-panel text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] hover:border-[#B8DFFF]'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -296,30 +296,30 @@ export function AIFeaturesHub() {
       {/* Tool 1: Readiness Score */}
       {activeTool === 'readiness' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">AI Hackathon Readiness Assessment</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">AI Hackathon Readiness Assessment</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">
                 Evaluate your preparedness across programming, problem solving, teamwork, and pitching.
               </p>
             </div>
             <form onSubmit={runReadiness} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Your Key Skills</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Your Key Skills</label>
                 <input
                   type="text"
                   value={readinessForm.skills}
                   onChange={(e) => setReadinessForm({ ...readinessForm, skills: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Experience Level</label>
+                  <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Experience Level</label>
                   <select
                     value={readinessForm.experienceLevel}
                     onChange={(e) => setReadinessForm({ ...readinessForm, experienceLevel: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -327,20 +327,20 @@ export function AIFeaturesHub() {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Hackathons Attended</label>
+                  <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Hackathons Attended</label>
                   <input
                     type="number"
                     min="0"
                     value={readinessForm.hackathonCount}
                     onChange={(e) => setReadinessForm({ ...readinessForm, hackathonCount: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   />
                 </div>
               </div>
               <button
                 type="submit"
                 disabled={readinessLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {readinessLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 <span>{readinessLoading ? 'Analyzing Readiness...' : 'Calculate AI Readiness Score'}</span>
@@ -348,36 +348,36 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Assessment Scorecard</h3>
+          <div className="lg:col-span-6 glass-panel-elevated rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">Assessment Scorecard</h3>
             {readinessResult ? (
               <div className="space-y-6">
-                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 text-white font-extrabold text-2xl flex items-center justify-center shadow-lg">
+                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-[#DCD2FF]/45 via-[#B8DFFF]/35 to-[#F6C5E8]/45 dark:from-[#DCD2FF]/15 dark:to-[#F6C5E8]/15 border border-[#DCD2FF] dark:border-[#DCD2FF]/30">
+                  <div className="w-20 h-20 rounded-2xl y2k-holographic-btn text-[#44315F] font-extrabold text-2xl flex items-center justify-center shadow-lg shrink-0">
                     {readinessResult.overallScore}%
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">Overall Hackathon Readiness</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Based on your skills, project experience, and hackathon history.</p>
+                    <h4 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Overall Hackathon Readiness</h4>
+                    <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">Based on your skills, project experience, and hackathon history.</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400">Preparation Recommendations</h5>
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-[#6A528C] dark:text-[#B8DFFF]">Preparation Recommendations</h5>
                   <div className="space-y-2">
                     {readinessResult.preparationPlan?.map((step: any, idx: number) => (
-                      <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
-                        <div className="font-bold text-slate-900 dark:text-white">
+                      <div key={idx} className="p-3 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs space-y-1">
+                        <div className="font-bold text-[#44315F] dark:text-[#FCFAFF]">
                           Step {step.step}: {step.title}
                         </div>
-                        <p className="text-slate-600 dark:text-slate-300">{step.description}</p>
+                        <p className="text-[#6A528C] dark:text-[#DCD2FF]/85">{step.description}</p>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="py-20 text-center text-slate-400 text-xs">
+              <div className="py-20 text-center text-[#6A528C] dark:text-[#DCD2FF]/80 text-xs">
                 Fill out the assessment form on the left and click calculate to view your readiness scorecard.
               </div>
             )}
@@ -388,29 +388,29 @@ export function AIFeaturesHub() {
       {/* Tool 2: GitHub Analyser */}
       {activeTool === 'github' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">GitHub Portfolio Analyser</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">GitHub Portfolio Analyser</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">
                 Enter a public GitHub username or profile details to receive expert AI feedback on your repository quality, documentation, and presentation.
               </p>
             </div>
             <form onSubmit={runGithub} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">GitHub Username</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">GitHub Username</label>
                 <input
                   type="text"
                   required
                   value={githubUsername}
                   onChange={(e) => setGithubUsername(e.target.value)}
                   placeholder="e.g. torvalds"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={githubLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {githubLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Github className="w-4 h-4" />}
                 <span>{githubLoading ? 'Analyzing GitHub Profile...' : 'Analyze GitHub Profile'}</span>
@@ -418,39 +418,39 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-7 bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Portfolio Insights &amp; Recommendations</h3>
+          <div className="lg:col-span-7 glass-panel-elevated rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">Portfolio Insights &amp; Recommendations</h3>
             {githubResult ? (
               <div className="space-y-6">
-                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-[#B9A1E8]/15 to-[#D5FF72]/15 border border-[#B9A1E8]/30">
-                  <div className="w-16 h-16 rounded-2xl bg-[#D5FF72] text-[#211A29] font-extrabold text-xl flex items-center justify-center">
+                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-[#DCD2FF]/45 to-[#FFF0A8]/35 dark:from-[#DCD2FF]/15 dark:to-[#FFF0A8]/10 border border-[#DCD2FF] dark:border-[#DCD2FF]/30">
+                  <div className="w-16 h-16 rounded-2xl y2k-holographic-btn text-[#44315F] font-extrabold text-xl flex items-center justify-center shrink-0">
                     {githubResult.portfolioScore}/100
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">GitHub Quality Score</h4>
-                    <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] mt-0.5">Evaluation for user @{githubUsername}</p>
+                    <h4 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">GitHub Quality Score</h4>
+                    <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF] mt-0.5">Evaluation for user @{githubUsername}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
-                    <h5 className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#B8DFFF]/30 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/30 space-y-2">
+                    <h5 className="text-xs font-bold text-[#44315F] dark:text-[#B8DFFF] flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Strengths</span>
                     </h5>
-                    <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-[#44315F] dark:text-[#FCFAFF]/90 space-y-1 list-disc list-inside">
                       {githubResult.strengths?.map((s: string, i: number) => (
                         <li key={i}>{s}</li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-2">
-                    <h5 className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#FFF0A8]/35 dark:bg-[#FFF0A8]/15 border border-[#FFF0A8] dark:border-[#FFF0A8]/30 space-y-2">
+                    <h5 className="text-xs font-bold text-[#44315F] dark:text-[#FFF0A8] flex items-center gap-1.5">
                       <AlertCircle className="w-4 h-4" />
                       <span>Suggested Improvements</span>
                     </h5>
-                    <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-[#44315F] dark:text-[#FCFAFF]/90 space-y-1 list-disc list-inside">
                       {githubResult.improvements?.map((imp: string, i: number) => (
                         <li key={i}>{imp}</li>
                       ))}
@@ -459,7 +459,7 @@ export function AIFeaturesHub() {
                 </div>
               </div>
             ) : (
-              <div className="py-20 text-center text-slate-400 text-xs">
+              <div className="py-20 text-center text-[#6A528C] dark:text-[#DCD2FF]/80 text-xs">
                 Enter a GitHub username and click analyze to view professional portfolio feedback.
               </div>
             )}
@@ -470,48 +470,48 @@ export function AIFeaturesHub() {
       {/* Tool 3: Project Evaluator */}
       {activeTool === 'evaluator' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">AI Project Evaluator</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">AI Project Evaluator</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">
                 Submit your project idea or MVP description to receive a comprehensive judge-style scorecard and anticipated questions.
               </p>
             </div>
             <form onSubmit={runEvaluator} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Project Title</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Project Title</label>
                 <input
                   type="text"
                   required
                   value={evalForm.title}
                   onChange={(e) => setEvalForm({ ...evalForm, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Project Description &amp; Core Features</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Project Description &amp; Core Features</label>
                 <textarea
                   required
                   rows={3}
                   value={evalForm.description}
                   onChange={(e) => setEvalForm({ ...evalForm, description: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Technology Stack</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Technology Stack</label>
                 <input
                   type="text"
                   required
                   value={evalForm.techStack}
                   onChange={(e) => setEvalForm({ ...evalForm, techStack: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={evalLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {evalLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 <span>{evalLoading ? 'Evaluating Project...' : 'Evaluate Project with AI'}</span>
@@ -519,25 +519,25 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Judge Scorecard &amp; Feedback</h3>
+          <div className="lg:col-span-6 glass-panel-elevated rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">Judge Scorecard &amp; Feedback</h3>
             {evalResult ? (
               <div className="space-y-6">
-                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 text-white font-extrabold text-xl flex items-center justify-center">
+                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-[#DCD2FF]/45 to-[#F6C5E8]/45 dark:from-[#DCD2FF]/15 dark:to-[#F6C5E8]/15 border border-[#DCD2FF] dark:border-[#DCD2FF]/30">
+                  <div className="w-16 h-16 rounded-2xl y2k-holographic-btn text-[#44315F] font-extrabold text-xl flex items-center justify-center shrink-0">
                     {evalResult.overallScore}/100
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">Hackathon Suitability Score</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Assessed for innovation, feasibility, and technical depth.</p>
+                    <h4 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Hackathon Suitability Score</h4>
+                    <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-0.5">Assessed for innovation, feasibility, and technical depth.</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400">Anticipated Judge Questions</h5>
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-[#6A528C] dark:text-[#B8DFFF]">Anticipated Judge Questions</h5>
                   <div className="space-y-2">
                     {evalResult.judgeQuestions?.map((q: string, idx: number) => (
-                      <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-300 font-medium">
+                      <div key={idx} className="p-3 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] font-medium">
                         ❓ {q}
                       </div>
                     ))}
@@ -545,7 +545,7 @@ export function AIFeaturesHub() {
                 </div>
               </div>
             ) : (
-              <div className="py-20 text-center text-slate-400 text-xs">
+              <div className="py-20 text-center text-[#6A528C] dark:text-[#DCD2FF]/80 text-xs">
                 Submit your project details on the left to generate a professional judge evaluation scorecard.
               </div>
             )}
@@ -556,48 +556,48 @@ export function AIFeaturesHub() {
       {/* Tool 4: Doc Generator */}
       {activeTool === 'docs' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">AI Documentation Generator</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">AI Documentation Generator</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">
                 Instantly generate professional Markdown README and project documentation.
               </p>
             </div>
             <form onSubmit={runDocGen} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Project Name</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Project Name</label>
                 <input
                   type="text"
                   required
                   value={docForm.projectName}
                   onChange={(e) => setDocForm({ ...docForm, projectName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Summary</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Summary</label>
                 <input
                   type="text"
                   required
                   value={docForm.summary}
                   onChange={(e) => setDocForm({ ...docForm, summary: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Tech Stack</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Tech Stack</label>
                 <input
                   type="text"
                   required
                   value={docForm.techStack}
                   onChange={(e) => setDocForm({ ...docForm, techStack: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={docLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {docLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
                 <span>{docLoading ? 'Generating Documentation...' : 'Generate Project README'}</span>
@@ -605,9 +605,9 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-7 glass-panel-elevated rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex items-center justify-between">
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Generated Documentation</h3>
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">Generated Documentation</h3>
               {docResult && (
                 <button
                   onClick={() => {
@@ -615,19 +615,19 @@ export function AIFeaturesHub() {
                     setDocCopied(true);
                     setTimeout(() => setDocCopied(false), 2000);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl y2k-chrome-surface text-xs font-bold text-[#44315F] flex items-center gap-1.5 cursor-pointer"
                 >
-                  {docCopied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                  {docCopied ? <Check className="w-3.5 h-3.5 text-[#44315F]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{docCopied ? 'Copied!' : 'Copy Markdown'}</span>
                 </button>
               )}
             </div>
             {docResult ? (
-              <pre className="p-4 rounded-2xl bg-slate-950 text-emerald-400 font-mono text-xs overflow-x-auto max-h-[420px] whitespace-pre-wrap">
+              <pre className="p-4 rounded-2xl bg-[#1E1330] text-[#FFF0A8] font-mono text-xs overflow-x-auto max-h-[420px] whitespace-pre-wrap border border-[#DCD2FF]/25">
                 {docResult}
               </pre>
             ) : (
-              <div className="py-20 text-center text-slate-400 text-xs">
+              <div className="py-20 text-center text-[#6A528C] dark:text-[#DCD2FF]/80 text-xs">
                 Configure your project details on the left and click generate to create comprehensive Markdown documentation.
               </div>
             )}
@@ -638,38 +638,38 @@ export function AIFeaturesHub() {
       {/* Tool 5: Mock Arena */}
       {activeTool === 'arena' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Mock Hackathon Arena</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">Mock Hackathon Arena</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">
                 Simulate a hackathon sprint. Choose a problem challenge and submit your MVP concept for AI evaluation.
               </p>
             </div>
             <form onSubmit={runArena} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Challenge Problem Statement</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Challenge Problem Statement</label>
                 <textarea
                   required
                   rows={3}
                   value={arenaForm.problemStatement}
                   onChange={(e) => setArenaForm({ ...arenaForm, problemStatement: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Your Solution / Architecture Summary</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Your Solution / Architecture Summary</label>
                 <textarea
                   required
                   rows={3}
                   value={arenaForm.studentSolution}
                   onChange={(e) => setArenaForm({ ...arenaForm, studentSolution: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={arenaLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {arenaLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlayCircle className="w-4 h-4" />}
                 <span>{arenaLoading ? 'Evaluating Submission...' : 'Submit to Mock Arena'}</span>
@@ -677,29 +677,29 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-6 bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Arena Performance Report</h3>
+          <div className="lg:col-span-6 glass-panel-elevated rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">Arena Performance Report</h3>
             {arenaResult ? (
               <div className="space-y-6">
-                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-[#D5FF72]/15 border border-emerald-500/20">
-                  <div className="w-16 h-16 rounded-2xl bg-emerald-500 text-white font-extrabold text-xl flex items-center justify-center">
+                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-[#B8DFFF]/40 to-[#FFF0A8]/35 dark:from-[#B8DFFF]/15 dark:to-[#FFF0A8]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/30">
+                  <div className="w-16 h-16 rounded-2xl y2k-holographic-btn text-[#44315F] font-extrabold text-xl flex items-center justify-center shrink-0">
                     {arenaResult.score}%
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">Challenge Performance Score</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Evaluated for innovation, technical depth, and execution.</p>
+                    <h4 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Challenge Performance Score</h4>
+                    <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-0.5">Evaluated for innovation, technical depth, and execution.</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400">Mentor Feedback</h5>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-[#6A528C] dark:text-[#B8DFFF]">Mentor Feedback</h5>
+                  <p className="text-xs text-[#44315F] dark:text-[#FCFAFF]/90 leading-relaxed bg-[#FCFAFF] dark:bg-[#291B3E] p-4 rounded-2xl border border-[#DCD2FF] dark:border-[#DCD2FF]/25">
                     {arenaResult.feedback}
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="py-20 text-center text-slate-400 text-xs">
+              <div className="py-20 text-center text-[#6A528C] dark:text-[#DCD2FF]/80 text-xs">
                 Submit your mock hackathon solution on the left to receive AI mentorship feedback and performance scoring.
               </div>
             )}
@@ -710,17 +710,17 @@ export function AIFeaturesHub() {
       {/* Tool 6: Opportunity Matcher */}
       {activeTool === 'matcher' && (
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 glass-panel-elevated rounded-3xl p-6 shadow-sm">
             <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">AI Opportunity Matcher</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">AI Opportunity Matcher</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">
                 Discover hackathons, internships, and workshops tailored precisely to your student profile and skills.
               </p>
             </div>
             <button
               onClick={runMatcher}
               disabled={matcherLoading}
-              className="py-3 px-6 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center gap-2 cursor-pointer shrink-0"
+              className="py-3 px-6 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center gap-2 cursor-pointer shrink-0"
             >
               {matcherLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Briefcase className="w-4 h-4" />}
               <span>{matcherLoading ? 'Matching Opportunities...' : 'Find Matching Opportunities'}</span>
@@ -730,24 +730,24 @@ export function AIFeaturesHub() {
           {matcherResult ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {matcherResult.recommendations?.map((rec: any, idx: number) => (
-                <div key={idx} className="bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-3xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+                <div key={idx} className="glass-panel rounded-3xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">{rec.title}</h4>
-                      <span className="text-[10px] font-mono bg-emerald-500/10 text-emerald-500 px-2.5 py-1 rounded-full font-bold">
+                      <h4 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">{rec.title}</h4>
+                      <span className="text-[10px] font-mono bg-[#B8DFFF]/45 dark:bg-[#B8DFFF]/15 text-[#44315F] dark:text-[#B8DFFF] px-2.5 py-1 rounded-full font-bold shrink-0">
                         {rec.matchScore}% Match
                       </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-[#6D4DA8] dark:text-[#D5FF72] inline-block">{rec.type}</span>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{rec.description}</p>
+                    <span className="text-[11px] font-semibold text-[#6A528C] dark:text-[#FFF0A8] inline-block">{rec.type}</span>
+                    <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 leading-relaxed">{rec.description}</p>
                   </div>
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">{rec.whyItMatches}</span>
+                  <div className="pt-3 border-t border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20 flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]/80">{rec.whyItMatches}</span>
                     <a
                       href={rec.link || '#'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold hover:opacity-90"
+                      className="px-3.5 py-1.5 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold hover:opacity-90 shrink-0"
                     >
                       Apply Now →
                     </a>
@@ -756,7 +756,7 @@ export function AIFeaturesHub() {
               ))}
             </div>
           ) : (
-            <div className="py-20 text-center text-slate-400 text-xs bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <div className="py-20 text-center text-[#6A528C] dark:text-[#DCD2FF]/80 text-xs glass-panel rounded-3xl">
               Click &quot;Find Matching Opportunities&quot; above to generate personalized recommendations based on your student profile.
             </div>
           )}
@@ -766,38 +766,38 @@ export function AIFeaturesHub() {
       {/* Tool 7: Troubleshooter */}
       {activeTool === 'troubleshooter' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">AI Project Troubleshooter</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">AI Project Troubleshooter</h3>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 mt-1">
                 Paste your code and error message to receive instant debugging analysis and corrected code.
               </p>
             </div>
             <form onSubmit={runTroubleshooter} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Code Snippet</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Code Snippet</label>
                 <textarea
                   required
                   rows={4}
                   value={troubleForm.codeSnippet}
                   onChange={(e) => setTroubleForm({ ...troubleForm, codeSnippet: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 text-emerald-400 font-mono text-xs border border-slate-800"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#1E1330] text-[#FFF0A8] font-mono text-xs border border-[#DCD2FF]/30 focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Error Message / Unexpected Behavior</label>
+                <label className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Error Message / Unexpected Behavior</label>
                 <input
                   type="text"
                   required
                   value={troubleForm.errorMessage}
                   onChange={(e) => setTroubleForm({ ...troubleForm, errorMessage: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-rose-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs font-mono text-rose-500 focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={troubleLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl y2k-holographic-btn text-[#44315F] text-xs font-extrabold disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {troubleLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wrench className="w-4 h-4" />}
                 <span>{troubleLoading ? 'Debugging Code...' : 'Diagnose &amp; Fix with AI'}</span>
@@ -805,29 +805,29 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Debugging Analysis &amp; Fixes</h3>
+          <div className="lg:col-span-6 glass-panel-elevated rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] font-display">Debugging Analysis &amp; Fixes</h3>
             {troubleResult ? (
               <div className="space-y-4 text-xs">
                 <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-300 space-y-1">
                   <div className="font-bold">Root Cause Analysis</div>
                   <p>{troubleResult.errorCause}</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
-                  <div className="font-bold text-slate-900 dark:text-white">Simple Explanation</div>
-                  <p className="text-slate-600 dark:text-slate-300">{troubleResult.explanation}</p>
+                <div className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 space-y-1">
+                  <div className="font-bold text-[#44315F] dark:text-[#FCFAFF]">Simple Explanation</div>
+                  <p className="text-[#6A528C] dark:text-[#DCD2FF]/90">{troubleResult.explanation}</p>
                 </div>
                 {troubleResult.correctedCode && (
                   <div className="space-y-1">
-                    <div className="font-bold text-slate-900 dark:text-white">Corrected Code</div>
-                    <pre className="p-4 rounded-2xl bg-slate-950 text-emerald-400 font-mono text-xs overflow-x-auto whitespace-pre-wrap">
+                    <div className="font-bold text-[#44315F] dark:text-[#FCFAFF]">Corrected Code</div>
+                    <pre className="p-4 rounded-2xl bg-[#1E1330] text-[#B8DFFF] font-mono text-xs overflow-x-auto whitespace-pre-wrap border border-[#DCD2FF]/25">
                       {troubleResult.correctedCode}
                     </pre>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="py-20 text-center text-slate-400 text-xs">
+              <div className="py-20 text-center text-[#6A528C] dark:text-[#DCD2FF]/80 text-xs">
                 Submit code and error details on the left for AI root-cause diagnosis and fixes.
               </div>
             )}

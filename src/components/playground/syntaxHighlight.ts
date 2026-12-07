@@ -33,18 +33,18 @@ export function highlightLine(line: string, language: FileLanguage): string {
   if (language === 'html') {
     const escaped = escapeHtml(line);
     return escaped
-      .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="text-slate-500 italic">$1</span>')
-      .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="text-pink-400">$2</span>')
-      .replace(/\s([\w-]+)=(".*?"|'.*?')/g, ' <span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>');
+      .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="text-[#DCD2FF]/55 italic">$1</span>')
+      .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="text-[#F6C5E8]">$2</span>')
+      .replace(/\s([\w-]+)=(".*?"|'.*?')/g, ' <span class="text-[#FFF0A8]">$1</span>=<span class="text-[#B8DFFF]">$2</span>');
   }
 
   if (language === 'css') {
     const escaped = escapeHtml(line);
     return escaped
-      .replace(/(\/\*.*?\*\/)/g, '<span class="text-[#8E7AAE] italic">$1</span>')
-      .replace(/^(\s*[\w.#*>:\-[\](),\s]+)(?=\{)/, '<span class="text-amber-300">$1</span>')
-      .replace(/([\w-]+)(\s*:)/g, '<span class="text-[#D5FF72]">$1</span>$2')
-      .replace(/(#[0-9a-fA-F]{3,8}|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms)?\b)/g, '<span class="text-[#B9A1E8]">$1</span>');
+      .replace(/(\/\*.*?\*\/)/g, '<span class="text-[#DCD2FF]/55 italic">$1</span>')
+      .replace(/^(\s*[\w.#*>:\-[\](),\s]+)(?=\{)/, '<span class="text-[#FFF0A8]">$1</span>')
+      .replace(/([\w-]+)(\s*:)/g, '<span class="text-[#B8DFFF]">$1</span>$2')
+      .replace(/(#[0-9a-fA-F]{3,8}|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms)?\b)/g, '<span class="text-[#F6C5E8]">$1</span>');
   }
 
   const keywords =
@@ -64,13 +64,13 @@ export function highlightLine(line: string, language: FileLanguage): string {
       (language === 'python' && line[i] === '#') ||
       (language !== 'python' && line[i] === '/' && line[i + 1] === '/')
     ) {
-      tokens.push(`<span class="text-slate-500 italic">${escapeHtml(line.slice(i))}</span>`);
+      tokens.push(`<span class="text-[#DCD2FF]/55 italic">${escapeHtml(line.slice(i))}</span>`);
       break;
     }
 
     // C/C++ preprocessor directives
     if ((language === 'c' || language === 'cpp') && i === 0 && /^\s*#/.test(line)) {
-      tokens.push(`<span class="text-pink-400">${escapeHtml(line)}</span>`);
+      tokens.push(`<span class="text-[#F6C5E8]">${escapeHtml(line)}</span>`);
       break;
     }
 
@@ -89,7 +89,7 @@ export function highlightLine(line: string, language: FileLanguage): string {
         }
         j++;
       }
-      tokens.push(`<span class="text-emerald-300">${escapeHtml(line.slice(i, j))}</span>`);
+      tokens.push(`<span class="text-[#B8DFFF]">${escapeHtml(line.slice(i, j))}</span>`);
       i = j;
       continue;
     }
@@ -98,7 +98,7 @@ export function highlightLine(line: string, language: FileLanguage): string {
     if (/[0-9]/.test(line[i]) && (i === 0 || !/[a-zA-Z0-9_]/.test(line[i - 1]))) {
       let j = i;
       while (j < line.length && /[0-9._xXa-fA-F]/.test(line[j])) j++;
-      tokens.push(`<span class="text-amber-300">${escapeHtml(line.slice(i, j))}</span>`);
+      tokens.push(`<span class="text-[#FFF0A8]">${escapeHtml(line.slice(i, j))}</span>`);
       i = j;
       continue;
     }
@@ -109,9 +109,9 @@ export function highlightLine(line: string, language: FileLanguage): string {
       while (j < line.length && /[a-zA-Z0-9_$]/.test(line[j])) j++;
       const word = line.slice(i, j);
       if (keywords.has(word)) {
-        tokens.push(`<span class="text-purple-400 font-semibold">${escapeHtml(word)}</span>`);
+        tokens.push(`<span class="text-[#DCD2FF] font-semibold">${escapeHtml(word)}</span>`);
       } else if (line[j] === '(') {
-        tokens.push(`<span class="text-[#B9A1E8]">${escapeHtml(word)}</span>`);
+        tokens.push(`<span class="text-[#B8DFFF]">${escapeHtml(word)}</span>`);
       } else {
         tokens.push(escapeHtml(word));
       }

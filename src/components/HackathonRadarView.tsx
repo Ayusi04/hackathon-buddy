@@ -339,15 +339,15 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
   const getCategoryIcon = (cat?: TechCategory) => {
     switch (cat) {
       case 'Hackathons & Competitions':
-        return <Trophy className="w-3.5 h-3.5 text-pink-500" />;
+        return <Trophy className="w-3.5 h-3.5 text-[#44315F] dark:text-[#F6C5E8]" />;
       case 'Technology Workshops':
-        return <Wrench className="w-3.5 h-3.5 text-amber-500" />;
+        return <Wrench className="w-3.5 h-3.5 text-[#44315F] dark:text-[#FFF0A8]" />;
       case 'Conferences & Tech Summits':
-        return <Building2 className="w-3.5 h-3.5 text-purple-500" />;
+        return <Building2 className="w-3.5 h-3.5 text-[#44315F] dark:text-[#B8DFFF]" />;
       case 'College Fest Tech Events':
-        return <PartyPopper className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />;
+        return <PartyPopper className="w-3.5 h-3.5 text-[#6A528C] dark:text-[#DCD2FF]" />;
       default:
-        return <Radio className="w-3.5 h-3.5 text-[#8E7AAE]" />;
+        return <Radio className="w-3.5 h-3.5 text-[#6A528C] dark:text-[#DCD2FF]" />;
     }
   };
 
@@ -355,12 +355,12 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Test Notification Banner Alert */}
       {testNotificationToast && (
-        <div className="bg-gradient-to-r from-amber-500 via-orange-600 to-pink-600 text-white p-3.5 rounded-xl shadow-lg flex items-center justify-between animate-fade-in text-xs font-semibold">
+        <div className="y2k-chrome-surface text-[#44315F] p-3.5 rounded-2xl shadow-lg flex items-center justify-between animate-fade-in text-xs font-bold border border-[#FFF0A8]">
           <div className="flex items-center gap-2">
-            <Bell className="w-4 h-4 animate-bounce shrink-0" />
+            <Bell className="w-4 h-4 animate-bounce shrink-0 text-[#44315F]" />
             <span>{testNotificationToast}</span>
           </div>
-          <button onClick={() => setTestNotificationToast(null)} className="p-1 hover:bg-white/20 rounded cursor-pointer">
+          <button onClick={() => setTestNotificationToast(null)} className="p-1 hover:bg-[#44315F]/10 rounded cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -369,17 +369,17 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       {/* Main Header Lockup */}
       <div className="glass-panel-elevated rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs font-bold text-pink-600 dark:text-pink-300">
-            <Radio className="w-3.5 h-3.5 text-pink-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full y2k-3d-badge text-xs font-rounded font-bold text-[#44315F]">
+            <Radio className="w-3.5 h-3.5 text-[#44315F] animate-pulse" />
             <span>TECH RADAR — India's Tech Events & Opportunities Hub</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#44315F] dark:text-[#FCFAFF] tracking-tight font-display flex flex-wrap items-center gap-3">
             <span>Tech Radar Hub</span>
-            <span className="text-xs font-mono bg-[#B9A1E8]/20 text-[#6D4DA8] dark:text-[#D5FF72] px-2.5 py-1 rounded-full border border-[#B9A1E8]/35 font-bold">
+            <span className="text-xs font-mono bg-[#B8DFFF]/45 dark:bg-[#B8DFFF]/15 text-[#44315F] dark:text-[#B8DFFF] px-2.5 py-1 rounded-full border border-[#B8DFFF] dark:border-[#B8DFFF]/35 font-bold">
               Live Kolkata & India
             </span>
           </h1>
-          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] max-w-3xl leading-relaxed">
+          <p className="text-sm text-[#6A528C] dark:text-[#DCD2FF]/85 max-w-3xl leading-relaxed">
             Centralized platform for Hackathons, AWS/GDG/NVIDIA Workshops, Tech Conferences, and University Fests (JU, IIT Kharagpur, CU, IEM, Heritage, Techno India, MAKAUT, IIIT Kalyani, SIH 2026). Set 1-click reminders and calendar sync.
           </p>
         </div>
@@ -387,15 +387,15 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setActiveTab('reminders')}
-            className="px-3.5 py-2 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] glass-panel hover:border-[#B9A1E8]/50 rounded-xl transition-all flex items-center gap-2 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-bold text-[#44315F] y2k-chrome-surface hover:brightness-105 rounded-xl transition-all flex items-center gap-2 cursor-pointer"
           >
-            <Bell className="w-4 h-4 text-amber-500" />
+            <Bell className="w-4 h-4 text-[#44315F]" />
             <span>Reminders ({reminders.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('pitch-generator')}
-            className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl shadow-lg shadow-[#B9A1E8]/20 transition-all flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl transition-all flex items-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>AI Pitch Deck</span>
@@ -404,7 +404,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       </div>
 
       {/* Main Tab Navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-[#DCD2FF]/70 dark:border-[#DCD2FF]/20 pb-2 overflow-x-auto">
         {[
           { id: 'all', label: 'ALL TECH EVENTS', badge: events.length },
           { id: 'near-me', label: 'HAPPENING NEAR ME (Kolkata)', badge: events.filter(h => h.isNearMe).length },
@@ -417,16 +417,16 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
-            className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+            className={`px-3.5 py-2 text-xs font-rounded font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
               activeTab === tab.id
-                ? 'bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] shadow-md shadow-[#B9A1E8]/20'
-                : 'glass-panel text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
+                ? 'y2k-holographic-btn text-[#44315F]'
+                : 'glass-panel text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF]'
             }`}
           >
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
               <span className={`px-1.5 py-0.2 text-[10px] font-mono rounded-full font-extrabold ${
-                activeTab === tab.id ? 'bg-[#211A29]/20 text-[#211A29]' : 'bg-[#B9A1E8]/20 dark:bg-[#30253A] text-[#6D4DA8] dark:text-[#B9A1E8]'
+                activeTab === tab.id ? 'bg-[#44315F]/15 text-[#44315F]' : 'bg-[#DCD2FF]/50 dark:bg-[#44315F]/75 text-[#44315F] dark:text-[#FFF0A8]'
               }`}>
                 {tab.badge}
               </span>
@@ -438,8 +438,8 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       {/* Category Pills Sub-Bar (for Event Views) */}
       {(activeTab === 'all' || activeTab === 'near-me' || activeTab === 'india-spotlight') && (
         <div className="space-y-4">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800/60">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-2 shrink-0">Filter Event Type:</span>
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20">
+            <span className="text-xs font-semibold text-[#6A528C] dark:text-[#DCD2FF] mr-2 shrink-0">Filter Event Type:</span>
             {[
               { label: 'All Categories', value: 'All' },
               { label: 'Hackathons & Competitions', value: 'Hackathons & Competitions' },
@@ -450,10 +450,10 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
               <button
                 key={cat.value}
                 onClick={() => setSelectedCategoryFilter(cat.value)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                   selectedCategoryFilter === cat.value
-                    ? 'bg-[#B9A1E8]/25 text-[#6D4DA8] dark:text-[#D5FF72] border-[#B9A1E8]/50 shadow-sm'
-                    : 'glass-panel text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
+                    ? 'bg-[#B8DFFF]/45 dark:bg-[#B8DFFF]/20 text-[#44315F] dark:text-[#FFF0A8] border-[#B8DFFF] shadow-sm'
+                    : 'glass-panel text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF]'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -464,13 +464,13 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
           {/* Search & Location Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel p-4 rounded-2xl">
             <div className="relative flex-1 max-w-lg">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6A528C] dark:text-[#DCD2FF]" />
               <input
                 type="text"
                 placeholder="Search events by title, host, speaker, institution, tag (e.g. JU, AWS, Gemini, NVIDIA)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 dark:text-slate-200 focus:outline-none focus:border-pink-500 font-sans"
+                className="w-full bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl pl-10 pr-4 py-2 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF] font-sans"
               />
             </div>
 
@@ -480,7 +480,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                 <button
                   onClick={handleDetectLocation}
                   disabled={detectingLocation}
-                  className="px-3 py-1.5 text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/20 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="px-3 py-1.5 text-xs font-bold bg-[#B8DFFF]/45 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/35 text-[#44315F] dark:text-[#B8DFFF] hover:brightness-105 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <Navigation className={`w-3.5 h-3.5 ${detectingLocation ? 'animate-spin' : ''}`} />
                   <span>{detectingLocation ? 'Locating...' : 'Detect GPS Distance'}</span>
@@ -489,7 +489,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                 <select
                   value={nearMeCityFilter}
                   onChange={(e) => setNearMeCityFilter(e.target.value)}
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none cursor-pointer"
+                  className="bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] rounded-xl px-2.5 py-1.5 focus:outline-none cursor-pointer"
                 >
                   <option value="All">All Cities (Kolkata & WB)</option>
                   <option value="Kolkata">Kolkata</option>
@@ -501,7 +501,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                 <select
                   value={nearMeInstitutionFilter}
                   onChange={(e) => setNearMeInstitutionFilter(e.target.value)}
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none cursor-pointer"
+                  className="bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#44315F] dark:text-[#FCFAFF] rounded-xl px-2.5 py-1.5 focus:outline-none cursor-pointer"
                 >
                   <option value="All">All Institutions</option>
                   <option value="Jadavpur University">Jadavpur University</option>
@@ -518,15 +518,15 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
             {/* Sub-Filters for Spotlight */}
             {activeTab === 'india-spotlight' && (
-              <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+              <div className="flex items-center gap-1.5 bg-[#FCFAFF] dark:bg-[#291B3E] p-1 rounded-xl border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs">
                 {['All', 'Govt', 'IIT/NIT/IIIT', 'Corporate'].map((tier) => (
                   <button
                     key={tier}
                     onClick={() => setSpotlightTierFilter(tier)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       spotlightTierFilter === tier
-                        ? 'bg-purple-600 text-white font-bold'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'y2k-holographic-btn text-[#44315F]'
+                        : 'text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF]'
                     }`}
                   >
                     {tier}
@@ -540,9 +540,9 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
       {/* Geolocation status message banner */}
       {locationStatusText && (
-        <div className="text-xs text-emerald-600 dark:text-emerald-400 font-mono bg-emerald-500/10 border border-emerald-500/30 p-2.5 rounded-xl flex items-center justify-between">
+        <div className="text-xs text-[#44315F] dark:text-[#B8DFFF] font-mono bg-[#B8DFFF]/35 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/35 p-2.5 rounded-xl flex items-center justify-between">
           <span>{locationStatusText}</span>
-          <button onClick={() => setLocationStatusText(null)} className="text-slate-400 hover:text-white cursor-pointer">
+          <button onClick={() => setLocationStatusText(null)} className="text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] cursor-pointer">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -551,27 +551,27 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       {/* MAIN EVENTS DISPLAY GRID (ALL / NEAR ME / SPOTLIGHT) */}
       {(activeTab === 'all' || activeTab === 'near-me' || activeTab === 'india-spotlight') && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="space-y-0.5">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-xl font-bold text-[#44315F] dark:text-[#FCFAFF] font-display flex items-center gap-2">
                 {activeTab === 'near-me' ? (
                   <>
-                    <MapPin className="w-5 h-5 text-pink-500" />
+                    <MapPin className="w-5 h-5 text-[#44315F] dark:text-[#F6C5E8]" />
                     <span>Happening Near Me 📍 (Kolkata & Eastern Region)</span>
                   </>
                 ) : activeTab === 'india-spotlight' ? (
                   <>
-                    <Radio className="w-5 h-5 text-purple-500" />
+                    <Radio className="w-5 h-5 text-[#44315F] dark:text-[#B8DFFF]" />
                     <span>India Spotlight 🇮🇳 (National Flagship Events)</span>
                   </>
                 ) : (
                   <>
-                    <Radio className="w-5 h-5 text-[#6D4DA8] dark:text-[#D5FF72] animate-pulse" />
+                    <Radio className="w-5 h-5 text-[#44315F] dark:text-[#FFF0A8] animate-pulse" />
                     <span>Tech Radar — All Verified Tech Events</span>
                   </>
                 )}
               </h2>
-              <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">
                 {activeTab === 'near-me'
                   ? 'Hackathons, workshops, & summits at Jadavpur University, IIT Kharagpur, CU, IEM, Heritage, Techno India, MAKAUT, and IIIT Kalyani.'
                   : activeTab === 'india-spotlight'
@@ -579,7 +579,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                   : 'Complete directory of Hackathons, Workshops, Conferences, and College Fest events in India.'}
               </p>
             </div>
-            <span className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold bg-[#B9A1E8]/15 px-3 py-1 rounded-lg border border-[#B9A1E8]/35">
+            <span className="text-xs font-mono text-[#44315F] dark:text-[#FFF0A8] font-bold bg-[#FFF0A8]/45 dark:bg-[#FFF0A8]/15 px-3 py-1 rounded-xl border border-[#FFF0A8] dark:border-[#FFF0A8]/35">
               {filteredEvents.length} Events Listed
             </span>
           </div>
@@ -594,51 +594,51 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
               return (
                 <div
                   key={ev.id}
-                  className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-pink-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between space-y-4 shadow-sm group relative overflow-hidden"
+                  className="glass-panel rounded-3xl p-6 transition-all flex flex-col justify-between space-y-4 shadow-sm group relative overflow-hidden hover:border-[#B8DFFF]"
                 >
                   <div className="space-y-3">
                     {/* Event Category & Badge */}
                     <div className="flex items-center justify-between text-xs gap-2">
-                      <span className="font-extrabold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shrink-0">
+                      <span className="font-extrabold text-[#44315F] dark:text-[#FCFAFF] bg-[#DCD2FF]/45 dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shrink-0">
                         {getCategoryIcon(ev.eventType)}
                         <span>{ev.badgeText || ev.eventType}</span>
                       </span>
 
                       {ev.isNearMe && calcDist > 0 && (
-                        <span className="font-mono text-[11px] font-bold text-[#6D4DA8] dark:text-[#D5FF72] bg-[#B9A1E8]/15 px-2 py-0.5 rounded shrink-0">
+                        <span className="font-mono text-[11px] font-bold text-[#44315F] dark:text-[#B8DFFF] bg-[#B8DFFF]/40 dark:bg-[#B8DFFF]/15 px-2 py-0.5 rounded-full shrink-0">
                           📍 {calcDist} km
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-pink-500 transition-colors leading-snug">
+                    <h3 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] group-hover:text-[#6A528C] dark:group-hover:text-[#FFF0A8] transition-colors leading-snug font-display">
                       {ev.title}
                     </h3>
                     
-                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                      <Compass className="w-3.5 h-3.5 text-slate-400" />
+                    <div className="text-xs font-semibold text-[#6A528C] dark:text-[#DCD2FF]/85 flex items-center gap-1">
+                      <Compass className="w-3.5 h-3.5 text-[#6A528C] dark:text-[#B8DFFF]" />
                       <span>{ev.organizer} • {ev.venue || ev.city}</span>
                     </div>
 
                     {/* Workshop Host / Speaker Details if available */}
                     {(ev.workshopHost || ev.speakerName) && (
-                      <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl space-y-1 text-xs text-amber-800 dark:text-amber-300">
+                      <div className="p-2.5 bg-[#FFF0A8]/35 dark:bg-[#FFF0A8]/10 border border-[#FFF0A8] dark:border-[#FFF0A8]/30 rounded-xl space-y-1 text-xs text-[#44315F] dark:text-[#FFF0A8]">
                         {ev.workshopHost && (
                           <div className="flex items-center gap-1.5 font-medium">
-                            <Wrench className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                            <Wrench className="w-3.5 h-3.5 shrink-0" />
                             <span>Host: {ev.workshopHost}</span>
                           </div>
                         )}
                         {ev.speakerName && (
                           <div className="flex items-center gap-1.5 text-[11px] opacity-90">
-                            <UserCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                            <UserCheck className="w-3.5 h-3.5 shrink-0" />
                             <span>Speaker: {ev.speakerName}</span>
                           </div>
                         )}
                       </div>
                     )}
 
-                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 line-clamp-2 leading-relaxed">
                       {ev.description}
                     </p>
 
@@ -652,18 +652,18 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                         ev.statusOverride
                       );
                       return (
-                        <div className="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5">
+                        <div className="p-3 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-2xl space-y-1.5">
                           <div className="flex items-center justify-between text-[11px]">
                             <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${dateStatus.badgeBg}`}>
                               {dateStatus.badgeEmoji} {dateStatus.badgeLabel}
                             </span>
-                            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                            <span className="font-bold text-[#44315F] dark:text-[#B8DFFF] font-mono">
                               {ev.entryFee || ev.prizePool}
                             </span>
                           </div>
                           <div className="flex items-center justify-between text-xs font-mono font-bold">
-                            <span className="text-slate-500 dark:text-slate-400 text-[11px]">Deadline:</span>
-                            <span className="text-pink-600 dark:text-pink-400 tabular-nums">
+                            <span className="text-[#6A528C] dark:text-[#DCD2FF] text-[11px]">Deadline:</span>
+                            <span className="text-[#44315F] dark:text-[#F6C5E8] tabular-nums">
                               {dateStatus.countdownLabel}
                             </span>
                           </div>
@@ -673,17 +673,17 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
                       {ev.tags.map((t, idx) => (
-                        <span key={idx} className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded font-mono">
+                        <span key={idx} className="text-[10px] bg-[#DCD2FF]/40 dark:bg-[#291B3E] text-[#44315F] dark:text-[#DCD2FF] border border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20 px-2 py-0.5 rounded-lg font-mono">
                           #{t}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <div className="pt-4 border-t border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20 flex items-center justify-between">
                     <button
                       onClick={() => setReminderModalEvent(ev)}
-                      className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-[#44315F] dark:text-[#FFF0A8] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <Bell className="w-3.5 h-3.5" />
                       <span>Set Reminder</span>
@@ -692,7 +692,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => setSelectedEvent(ev)}
-                        className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#6A528C] dark:text-[#B8DFFF] hover:underline cursor-pointer"
                       >
                         Details
                       </button>
@@ -701,7 +701,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                         href={ev.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-lg transition-all flex items-center gap-1 cursor-pointer shadow-sm"
+                        className="px-3 py-1.5 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl transition-all flex items-center gap-1 cursor-pointer shadow-sm"
                       >
                         <span>Register</span>
                         <ExternalLink className="w-3 h-3" />
@@ -727,13 +727,13 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       {/* TAB: NEVER MISS A DEADLINE ⏰ */}
       {activeTab === 'reminders' && (
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel-elevated p-6 rounded-3xl">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-lg">
-                <Bell className="w-5 h-5 text-amber-500 animate-bounce" />
+              <div className="flex items-center gap-2 text-[#44315F] dark:text-[#FFF0A8] font-bold text-lg font-display">
+                <Bell className="w-5 h-5 text-[#44315F] dark:text-[#FFF0A8] animate-bounce" />
                 <span>Never Miss A Deadline ⏰ — Personalized Reminder System</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">
                 Configure personalized alerts for registration deadlines, export 1-click `.ics` calendar files to Google Calendar, and monitor live ticking clocks.
               </p>
             </div>
@@ -744,7 +744,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                   setTestNotificationToast('🔔 Test Alert: Your registration for JU HackSprint 2026 closes in 24 hours!');
                   setTimeout(() => setTestNotificationToast(null), 5000);
                 }}
-                className="px-3 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl hover:bg-amber-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-bold text-[#44315F] y2k-chrome-surface rounded-xl hover:brightness-105 transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>Test Alert Banner</span>
@@ -754,8 +754,8 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
           {/* Active Reminders List */}
           <div className="space-y-4">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <h3 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#44315F] dark:text-[#B8DFFF]" />
               <span>Your Configured Deadline Reminders ({reminders.length})</span>
             </h3>
 
@@ -767,35 +767,35 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                   return (
                     <div
                       key={rem.id}
-                      className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4 shadow-sm flex flex-col justify-between"
+                      className="glass-panel rounded-3xl p-5 space-y-4 shadow-sm flex flex-col justify-between"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold bg-[#B9A1E8]/15 px-2.5 py-0.5 rounded border border-[#B9A1E8]/35">
+                          <span className="font-mono text-[#44315F] dark:text-[#FFF0A8] font-bold bg-[#FFF0A8]/45 dark:bg-[#FFF0A8]/15 px-2.5 py-0.5 rounded-full border border-[#FFF0A8] dark:border-[#FFF0A8]/35">
                             Alert {rem.remindTiming} Before Deadline
                           </span>
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400">Method: {rem.deliveryMethod}</span>
+                          <span className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">Method: {rem.deliveryMethod}</span>
                         </div>
 
-                        <h4 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                        <h4 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] leading-snug font-display">
                           {rem.hackathonTitle}
                         </h4>
 
-                        <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1">
-                          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="p-3 bg-[#FCFAFF] dark:bg-[#291B3E] rounded-2xl border border-[#DCD2FF] dark:border-[#DCD2FF]/25 space-y-1">
+                          <div className="flex items-center justify-between text-[11px] text-[#6A528C] dark:text-[#DCD2FF]">
                             <span>Deadline Countdown:</span>
-                            <span className="font-mono font-bold text-pink-500">
+                            <span className="font-mono font-bold text-[#44315F] dark:text-[#F6C5E8]">
                               {getCountdown(rem.registrationDeadline)}
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <div className="pt-3 border-t border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20 flex items-center justify-between">
                         {evObj && (
                           <button
                             onClick={() => exportIcsCalendarFile(evObj)}
-                            className="text-xs text-purple-600 dark:text-purple-400 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-xs text-[#44315F] dark:text-[#B8DFFF] font-bold hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>Export Calendar (.ics)</span>
@@ -815,8 +815,8 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                 })}
               </div>
             ) : (
-              <div className="p-12 text-center text-xs text-slate-500 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
-                <Bell className="w-8 h-8 text-slate-400 mx-auto" />
+              <div className="p-12 text-center text-xs text-[#6A528C] dark:text-[#DCD2FF] glass-panel rounded-3xl space-y-2">
+                <Bell className="w-8 h-8 text-[#6A528C] dark:text-[#B8DFFF] mx-auto" />
                 <p>No active deadline reminders set yet. Browse Kolkata or India Spotlight events and click "Set Reminder"!</p>
               </div>
             )}
@@ -829,15 +829,15 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">Filter Role Needed:</span>
+              <span className="text-xs text-[#6A528C] dark:text-[#DCD2FF] shrink-0">Filter Role Needed:</span>
               {['All', 'AI/ML', 'Frontend', 'Backend', 'UI/UX', 'Pitch'].map((role) => (
                 <button
                   key={role}
                   onClick={() => setSelectedRoleFilter(role)}
-                  className={`px-3 py-1 text-xs rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1 text-xs rounded-xl border transition-colors whitespace-nowrap cursor-pointer ${
                     selectedRoleFilter === role
-                      ? 'bg-[#B9A1E8]/25 text-[#6D4DA8] dark:text-[#D5FF72] border-[#B9A1E8]/50 font-bold'
-                      : 'bg-white dark:bg-[#211A29] border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
+                      ? 'bg-[#B8DFFF]/45 dark:bg-[#B8DFFF]/20 text-[#44315F] dark:text-[#FFF0A8] border-[#B8DFFF] font-bold'
+                      : 'glass-panel text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF]'
                   }`}
                 >
                   {role}
@@ -847,7 +847,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
             <button
               onClick={() => setShowPostTeamModal(true)}
-              className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shrink-0"
+              className="px-4 py-2 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Post Team Listing</span>
@@ -858,22 +858,22 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
             {filteredTeamPosts.map((post) => (
               <div
                 key={post.id}
-                className="bg-white dark:bg-[#30253A]/90 border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-2xl p-5 space-y-4 hover:border-[#B9A1E8]/40 transition-colors flex flex-col justify-between shadow-sm"
+                className="glass-panel rounded-3xl p-5 space-y-4 hover:border-[#B8DFFF] transition-colors flex flex-col justify-between shadow-sm"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">
-                    <span className="font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold">{post.teamName}</span>
+                  <div className="flex items-center justify-between text-xs text-[#6A528C] dark:text-[#DCD2FF]">
+                    <span className="font-mono text-[#44315F] dark:text-[#FFF0A8] font-bold">{post.teamName}</span>
                     <span>{post.createdAt}</span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">{post.hackathonTitle}</h3>
-                  <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] line-clamp-3 leading-relaxed">{post.description}</p>
+                  <h3 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">{post.hackathonTitle}</h3>
+                  <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85 line-clamp-3 leading-relaxed">{post.description}</p>
 
                   <div className="space-y-1 pt-2">
-                    <span className="text-[11px] font-mono text-[#8E7AAE] uppercase">Roles Needed:</span>
+                    <span className="text-[11px] font-mono text-[#6A528C] dark:text-[#B8DFFF] uppercase">Roles Needed:</span>
                     <div className="flex flex-wrap items-center gap-1.5">
                       {post.rolesNeeded.map((r, i) => (
-                        <span key={i} className="text-xs bg-[#F8F5F0] dark:bg-[#211A29] text-[#211A29] dark:text-[#D5FF72] px-2.5 py-1 rounded border border-[#E2D9EC] dark:border-[#B9A1E8]/20 font-mono">
+                        <span key={i} className="text-xs bg-[#DCD2FF]/45 dark:bg-[#291B3E] text-[#44315F] dark:text-[#FFF0A8] px-2.5 py-1 rounded-xl border border-[#DCD2FF] dark:border-[#DCD2FF]/25 font-mono">
                           {r}
                         </span>
                       ))}
@@ -881,12 +881,12 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#E2D9EC] dark:border-[#B9A1E8]/20 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20 flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-[#6E5C8A] dark:text-[#8E7AAE]">Lead: </span>
-                    <span className="text-[#211A29] dark:text-[#F8F5F0] font-semibold">{post.creatorName}</span>
+                    <span className="text-[#6A528C] dark:text-[#DCD2FF]/75">Lead: </span>
+                    <span className="text-[#44315F] dark:text-[#FCFAFF] font-semibold">{post.creatorName}</span>
                   </div>
-                  <span className="text-[#6D4DA8] dark:text-[#D5FF72] font-mono">{post.contactHandle}</span>
+                  <span className="text-[#44315F] dark:text-[#B8DFFF] font-mono font-bold">{post.contactHandle}</span>
                 </div>
               </div>
             ))}
@@ -897,49 +897,49 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       {/* TAB: AI PITCH GENERATOR */}
       {activeTab === 'pitch-generator' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5 shadow-sm">
+          <div className="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-5 shadow-sm">
             <div className="space-y-1">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">Hackathon Pitch Deck Generator</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <h2 className="text-xl font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Hackathon Pitch Deck Generator</h2>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">
                 Powered by Gemini 3.8 Flash. Enter your project idea to generate a structured pitch script for judges.
               </p>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Project Theme / Problem</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Project Theme / Problem</label>
                 <input
                   type="text"
                   value={pitchTopic}
                   onChange={(e) => setPitchTopic(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-purple-500"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Target Audience</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Target Audience</label>
                 <input
                   type="text"
                   value={pitchTargetAudience}
                   onChange={(e) => setPitchTargetAudience(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-purple-500"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Tech Stack Used</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Tech Stack Used</label>
                 <input
                   type="text"
                   value={pitchTechStack}
                   onChange={(e) => setPitchTechStack(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-purple-500"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <button
                 onClick={handleGeneratePitch}
                 disabled={pitchLoading}
-                className="w-full py-3 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                className="w-full py-3 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{pitchLoading ? 'Generating Pitch Script...' : 'Generate Hackathon Pitch'}</span>
@@ -947,13 +947,13 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-[#F8F5F0] dark:bg-[#211A29]/90 border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-2xl p-6 space-y-4 min-h-[400px]">
-            <div className="flex items-center justify-between border-b border-[#E2D9EC] dark:border-[#B9A1E8]/20 pb-3">
-              <span className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold">Generated Pitch Deck Outline</span>
+          <div className="lg:col-span-7 glass-panel-elevated rounded-3xl p-6 space-y-4 min-h-[400px]">
+            <div className="flex items-center justify-between border-b border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20 pb-3">
+              <span className="text-xs font-mono text-[#44315F] dark:text-[#FFF0A8] font-bold">Generated Pitch Deck Outline</span>
               {generatedPitch && (
                 <button
                   onClick={() => onOpenAiBuddyWithContext(`Refine Pitch: ${generatedPitch}`)}
-                  className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#44315F] dark:text-[#B8DFFF] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Refine with AI Mentor</span>
@@ -963,16 +963,16 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
             {pitchLoading ? (
               <div className="flex flex-col items-center justify-center h-64 space-y-3">
-                <Sparkles className="w-8 h-8 text-purple-500 animate-spin" />
-                <span className="text-xs text-slate-500 font-mono">Crafting winning pitch structure...</span>
+                <Sparkles className="w-8 h-8 text-[#44315F] dark:text-[#B8DFFF] animate-spin" />
+                <span className="text-xs text-[#6A528C] dark:text-[#DCD2FF] font-mono">Crafting winning pitch structure...</span>
               </div>
             ) : generatedPitch ? (
-              <div className="prose prose-xs max-w-none text-slate-800 dark:text-slate-300 whitespace-pre-line leading-relaxed font-sans">
+              <div className="prose prose-xs max-w-none text-[#44315F] dark:text-[#FCFAFF] whitespace-pre-line leading-relaxed font-sans">
                 {generatedPitch}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center h-64 text-center space-y-2 text-slate-400">
-                <Sparkles className="w-8 h-8 text-slate-400 dark:text-slate-700" />
+              <div className="flex flex-col items-center justify-center h-64 text-center space-y-2 text-[#6A528C] dark:text-[#DCD2FF]/75">
+                <Sparkles className="w-8 h-8 opacity-60" />
                 <p className="text-xs">Fill out your project concept on the left and click Generate.</p>
               </div>
             )}
@@ -982,27 +982,27 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
       {/* Reminder Config Modal */}
       {reminderModalEvent && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handleSaveReminder} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-5 relative shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#291B3E]/70 backdrop-blur-md flex items-center justify-center p-4">
+          <form onSubmit={handleSaveReminder} className="glass-panel-elevated rounded-3xl max-w-md w-full p-6 space-y-5 relative shadow-2xl">
             <button
               type="button"
               onClick={() => setReminderModalEvent(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+              className="absolute top-4 right-4 text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-amber-500 font-bold text-sm">
+              <div className="flex items-center gap-2 text-[#44315F] dark:text-[#FFF0A8] font-bold text-sm">
                 <Bell className="w-4 h-4" />
                 <span>Configure Deadline Reminder</span>
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">{reminderModalEvent.title}</h3>
+              <h3 className="text-base font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">{reminderModalEvent.title}</h3>
             </div>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="font-semibold text-slate-700 dark:text-slate-300">When to notify me:</label>
+                <label className="font-semibold text-[#44315F] dark:text-[#DCD2FF]">When to notify me:</label>
                 <div className="grid grid-cols-3 gap-2 mt-1.5">
                   {[
                     { id: '24h', label: '24 Hours Before' },
@@ -1013,10 +1013,10 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                       key={t.id}
                       type="button"
                       onClick={() => setReminderTiming(t.id as any)}
-                      className={`p-2 rounded-lg border text-center transition-all cursor-pointer font-medium ${
+                      className={`p-2 rounded-xl border text-center transition-all cursor-pointer font-bold ${
                         reminderTiming === t.id
-                          ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 font-bold'
-                          : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          ? 'bg-[#FFF0A8]/55 dark:bg-[#FFF0A8]/20 text-[#44315F] dark:text-[#FFF0A8] border-[#FFF0A8]'
+                          : 'bg-[#FCFAFF] dark:bg-[#291B3E] border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-[#6A528C] dark:text-[#DCD2FF]'
                       }`}
                     >
                       {t.label}
@@ -1026,7 +1026,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700 dark:text-slate-300">Delivery Channel:</label>
+                <label className="font-semibold text-[#44315F] dark:text-[#DCD2FF]">Delivery Channel:</label>
                 <div className="grid grid-cols-3 gap-2 mt-1.5">
                   {[
                     { id: 'in-app', label: 'In-App Radar' },
@@ -1037,10 +1037,10 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                       key={m.id}
                       type="button"
                       onClick={() => setReminderMethod(m.id as any)}
-                      className={`p-2 rounded-lg border text-center transition-all cursor-pointer font-medium ${
+                      className={`p-2 rounded-xl border text-center transition-all cursor-pointer font-bold ${
                         reminderMethod === m.id
-                          ? 'bg-[#B9A1E8]/25 text-[#6D4DA8] dark:text-[#D5FF72] border-[#B9A1E8]/50 font-bold'
-                          : 'bg-[#F8F5F0] dark:bg-[#211A29] border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#B9A1E8]'
+                          ? 'bg-[#B8DFFF]/45 dark:bg-[#B8DFFF]/20 text-[#44315F] dark:text-[#B8DFFF] border-[#B8DFFF]'
+                          : 'bg-[#FCFAFF] dark:bg-[#291B3E] border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-[#6A528C] dark:text-[#DCD2FF]'
                       }`}
                     >
                       {m.label}
@@ -1051,14 +1051,14 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
               {reminderMethod === 'email' && (
                 <div>
-                  <label className="font-semibold text-slate-700 dark:text-slate-300">Notification Email Address:</label>
+                  <label className="font-semibold text-[#44315F] dark:text-[#DCD2FF]">Notification Email Address:</label>
                   <input
                     type="email"
                     required
                     placeholder="student@example.com"
                     value={reminderEmail}
                     onChange={(e) => setReminderEmail(e.target.value)}
-                    className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+                    className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2.5 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   />
                 </div>
               )}
@@ -1068,7 +1068,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
               <button
                 type="button"
                 onClick={() => exportIcsCalendarFile(reminderModalEvent)}
-                className="px-3 py-2 text-xs font-semibold text-purple-600 dark:text-purple-400 bg-purple-500/10 border border-purple-500/30 rounded-xl hover:bg-purple-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 text-xs font-bold text-[#44315F] y2k-chrome-surface rounded-xl hover:brightness-105 transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Google/iCal (.ics)</span>
@@ -1076,7 +1076,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 rounded-xl cursor-pointer shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl cursor-pointer flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Reminder</span>
@@ -1088,54 +1088,54 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
       {/* Event Details Modal */}
       {selectedEvent && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-5 relative shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#291B3E]/70 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="glass-panel-elevated rounded-3xl max-w-lg w-full p-6 space-y-5 relative shadow-2xl">
             <button
               onClick={() => setSelectedEvent(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+              className="absolute top-4 right-4 text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold">{selectedEvent.organizer}</span>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-mono text-[#44315F] dark:text-[#B8DFFF] font-bold">{selectedEvent.organizer}</span>
                 {selectedEvent.institution && (
-                  <span className="text-[10px] bg-[#F8F5F0] dark:bg-[#30253A] text-[#211A29] dark:text-[#F8F5F0] px-2 py-0.5 rounded font-mono">
+                  <span className="text-[10px] bg-[#DCD2FF]/45 dark:bg-[#291B3E] text-[#44315F] dark:text-[#FCFAFF] px-2 py-0.5 rounded-full font-mono">
                     {selectedEvent.institution}
                   </span>
                 )}
               </div>
-              <h3 className="text-xl font-bold text-[#211A29] dark:text-[#F8F5F0]">{selectedEvent.title}</h3>
+              <h3 className="text-xl font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">{selectedEvent.title}</h3>
               
               {selectedEvent.workshopHost && (
-                <div className="text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 p-2 rounded-lg border border-amber-500/30">
+                <div className="text-xs font-medium text-[#44315F] dark:text-[#FFF0A8] bg-[#FFF0A8]/35 dark:bg-[#FFF0A8]/15 p-2 rounded-xl border border-[#FFF0A8] dark:border-[#FFF0A8]/35">
                   🛠️ Hosted by: {selectedEvent.workshopHost} {selectedEvent.speakerName ? `| Speaker: ${selectedEvent.speakerName}` : ''}
                 </div>
               )}
 
-              <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">{selectedEvent.description}</p>
+              <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF] leading-relaxed">{selectedEvent.description}</p>
             </div>
 
-            <div className="space-y-2 border-t border-[#E2D9EC] dark:border-[#B9A1E8]/20 pt-3">
-              <span className="text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] uppercase font-mono">Event Requirements & Checklist</span>
-              <ul className="space-y-1.5 text-xs text-[#211A29] dark:text-[#F8F5F0]">
+            <div className="space-y-2 border-t border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20 pt-3">
+              <span className="text-xs font-semibold text-[#44315F] dark:text-[#FCFAFF] uppercase font-mono">Event Requirements & Checklist</span>
+              <ul className="space-y-1.5 text-xs text-[#44315F] dark:text-[#FCFAFF]">
                 {selectedEvent.checklist.map((item, idx) => (
                   <li key={idx} className="flex items-center gap-2">
-                    <CheckSquare className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <CheckSquare className="w-4 h-4 text-[#44315F] dark:text-[#B8DFFF] shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pt-4 flex items-center justify-between border-t border-[#E2D9EC] dark:border-[#B9A1E8]/20">
+            <div className="pt-4 flex items-center justify-between border-t border-[#DCD2FF]/60 dark:border-[#DCD2FF]/20">
               <button
                 onClick={() => {
                   setSelectedEvent(null);
                   setActiveTab('teams');
                 }}
-                className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#44315F] dark:text-[#FFF0A8] hover:underline cursor-pointer"
               >
                 Find Teammates →
               </button>
@@ -1144,7 +1144,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                 href={selectedEvent.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] rounded-xl hover:opacity-90 flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl flex items-center gap-1 cursor-pointer"
               >
                 <span>Go to Official Event Page</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -1156,33 +1156,33 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
 
       {/* Post Team Modal */}
       {showPostTeamModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handlePostTeam} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#291B3E]/70 backdrop-blur-md flex items-center justify-center p-4">
+          <form onSubmit={handlePostTeam} className="glass-panel-elevated rounded-3xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl">
             <button
               type="button"
               onClick={() => setShowPostTeamModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+              className="absolute top-4 right-4 text-[#6A528C] dark:text-[#DCD2FF] hover:text-[#44315F] dark:hover:text-[#FCFAFF] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Post Team Member Listing</h3>
+            <h3 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Post Team Member Listing</h3>
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Team Name</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Team Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. KolkataByteCraft"
                   value={newTeamName}
                   onChange={(e) => setNewTeamName(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Name & Role</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Your Name & Role</label>
                 <div className="grid grid-cols-2 gap-2 mt-1">
                   <input
                     type="text"
@@ -1190,7 +1190,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                     placeholder="Your Name"
                     value={newCreatorName}
                     onChange={(e) => setNewCreatorName(e.target.value)}
-                    className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                    className="bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   />
                   <input
                     type="text"
@@ -1198,38 +1198,38 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
                     placeholder="e.g. Full-Stack Lead (JU)"
                     value={newCreatorRole}
                     onChange={(e) => setNewCreatorRole(e.target.value)}
-                    className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                    className="bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Project Goal</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Project Goal</label>
                 <textarea
                   required
                   rows={3}
                   placeholder="Describe your project concept..."
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none resize-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF] resize-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Contact Handle</label>
+                <label className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">Contact Handle</label>
                 <input
                   type="text"
                   placeholder="e.g. @devname on Discord or Telegram"
                   value={newContactHandle}
                   onChange={(e) => setNewContactHandle(e.target.value)}
-                  className="w-full mt-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  className="w-full mt-1 bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-xl p-2 text-xs text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl cursor-pointer"
+              className="w-full py-2.5 text-xs font-extrabold text-[#44315F] y2k-holographic-btn rounded-xl cursor-pointer"
             >
               Publish Team Listing
             </button>

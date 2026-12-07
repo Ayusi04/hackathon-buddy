@@ -124,8 +124,8 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at top, #30253A, #211A29);
-  color: #F8F5F0;
+  background: radial-gradient(circle at top, #44315F, #291B3E);
+  color: #FCFAFF;
   font-family: system-ui, -apple-system, sans-serif;
   padding: 1rem;
 }
@@ -133,12 +133,12 @@ body {
 .card {
   width: 100%;
   max-width: 380px;
-  background: rgba(48, 37, 58, 0.92);
-  border: 1px solid rgba(185, 161, 232, 0.25);
+  background: rgba(68, 49, 95, 0.9);
+  border: 1px solid rgba(220, 210, 255, 0.35);
   border-radius: 16px;
   padding: 1.75rem;
   text-align: center;
-  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 35px -10px rgba(18, 10, 32, 0.65);
 }
 
 .badge {
@@ -146,9 +146,9 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #D5FF72;
-  background: rgba(213, 255, 114, 0.12);
-  border: 1px solid rgba(213, 255, 114, 0.35);
+  color: #FFF0A8;
+  background: rgba(255, 240, 168, 0.14);
+  border: 1px solid rgba(255, 240, 168, 0.4);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -156,12 +156,12 @@ body {
 h1 {
   font-size: 1.35rem;
   margin: 0.9rem 0 0.4rem;
-  color: #B9A1E8;
+  color: #DCD2FF;
 }
 
 .subtitle {
   font-size: 0.9rem;
-  color: #8E7AAE;
+  color: #B8DFFF;
   margin-bottom: 1.25rem;
 }
 
@@ -174,12 +174,12 @@ h1 {
 
 #count-label {
   font-weight: 600;
-  color: #F8F5F0;
+  color: #FCFAFF;
 }
 
 .btn {
-  background: linear-gradient(135deg, #D5FF72, #B9A1E8);
-  color: #211A29;
+  background: linear-gradient(135deg, #DCD2FF, #B8DFFF, #F6C5E8);
+  color: #44315F;
   border: none;
   padding: 10px 20px;
   border-radius: 10px;

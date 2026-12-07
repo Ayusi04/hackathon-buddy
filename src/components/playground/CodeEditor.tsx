@@ -147,16 +147,16 @@ export function CodeEditor({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-[380px] rounded-xl border border-[#B9A1E8]/20 bg-[#211A29] overflow-hidden">
+    <div className="flex flex-col h-full min-h-[380px] rounded-2xl border border-[#DCD2FF]/35 bg-[#291B3E] overflow-hidden shadow-lg">
       {/* Editor Sub-toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#30253A]/90 border-b border-[#B9A1E8]/20 text-xs font-mono text-[#B9A1E8]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#44315F]/90 border-b border-[#DCD2FF]/25 text-xs font-mono text-[#DCD2FF]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="px-2 py-0.5 rounded bg-[#D5FF72]/15 text-[#D5FF72] border border-[#D5FF72]/35 text-[11px] uppercase">
+          <span className="px-2 py-0.5 rounded-lg bg-[#FFF0A8]/20 text-[#FFF0A8] border border-[#FFF0A8]/40 text-[11px] uppercase font-bold">
             {language}
           </span>
-          <span className="truncate text-[#F8F5F0] font-semibold">{filename}</span>
+          <span className="truncate text-[#FCFAFF] font-semibold">{filename}</span>
           {errorLineSet.size > 0 && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 text-[10px]">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 text-[10px]">
               <AlertCircle className="w-3 h-3" />
               {errorLineSet.size} {errorLineSet.size === 1 ? 'line flagged' : 'lines flagged'}
             </span>
@@ -168,7 +168,7 @@ export function CodeEditor({
             type="button"
             onClick={handleFormat}
             title="Auto-format indentation"
-            className="px-2 py-1 rounded hover:bg-[#211A29] text-[#B9A1E8] hover:text-[#D5FF72] flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-2 py-1 rounded-lg hover:bg-[#291B3E] text-[#DCD2FF] hover:text-[#FFF0A8] flex items-center gap-1 transition-colors cursor-pointer"
           >
             <Wand2 className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Format</span>
@@ -178,9 +178,9 @@ export function CodeEditor({
             type="button"
             onClick={handleCopy}
             title="Copy file code"
-            className="px-2 py-1 rounded hover:bg-slate-800 text-slate-300 hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-2 py-1 rounded-lg hover:bg-[#291B3E] text-[#DCD2FF] hover:text-[#B8DFFF] flex items-center gap-1 transition-colors cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#54E6B1]" /> : <Copy className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
           </button>
 
@@ -189,7 +189,7 @@ export function CodeEditor({
               type="button"
               onClick={onResetFile}
               title="Reset file to template default"
-              className="px-2 py-1 rounded hover:bg-slate-800 text-slate-300 hover:text-amber-300 flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:bg-[#291B3E] text-[#DCD2FF] hover:text-[#FFF0A8] flex items-center gap-1 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Reset</span>
@@ -200,7 +200,7 @@ export function CodeEditor({
             type="button"
             onClick={handleClear}
             title="Clear file contents"
-            className="px-2 py-1 rounded hover:bg-slate-800 text-slate-300 hover:text-rose-400 flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-2 py-1 rounded-lg hover:bg-[#291B3E] text-[#DCD2FF] hover:text-[#F6C5E8] flex items-center gap-1 transition-colors cursor-pointer"
           >
             <Eraser className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Clear</span>
@@ -209,12 +209,12 @@ export function CodeEditor({
       </div>
 
       {/* Editor Body with Line Gutter + Highlight Layer + Transparent Textarea */}
-      <div className="relative flex-1 flex min-h-[340px] max-h-[540px] overflow-hidden bg-[#211A29]">
+      <div className="relative flex-1 flex min-h-[340px] max-h-[540px] overflow-hidden bg-[#291B3E]">
         {/* Line Number Gutter */}
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="w-12 shrink-0 select-none overflow-hidden py-4 pr-2 text-right font-mono text-[12px] leading-6 text-[#8E7AAE] bg-[#30253A]/50 border-r border-[#B9A1E8]/20"
+          className="w-12 shrink-0 select-none overflow-hidden py-4 pr-2 text-right font-mono text-[12px] leading-6 text-[#DCD2FF]/55 bg-[#44315F]/45 border-r border-[#DCD2FF]/20"
         >
           {lines.map((_, idx) => {
             const lineNum = idx + 1;
@@ -225,13 +225,13 @@ export function CodeEditor({
                 key={lineNum}
                 className={`px-1.5 flex items-center justify-end gap-1 ${
                   hasErr
-                    ? 'text-rose-400 font-bold bg-rose-500/15'
+                    ? 'text-rose-300 font-bold bg-rose-500/20'
                     : isHighlighted
-                      ? 'text-amber-300 font-bold bg-amber-500/15'
+                      ? 'text-[#FFF0A8] font-bold bg-[#FFF0A8]/15'
                       : ''
                 }`}
               >
-                {hasErr && <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />}
+                {hasErr && <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />}
                 <span>{lineNum}</span>
               </div>
             );
@@ -243,7 +243,7 @@ export function CodeEditor({
           <div
             ref={highlightRef}
             aria-hidden="true"
-            className="absolute inset-0 overflow-hidden pointer-events-none p-4 font-mono text-[13px] leading-6 whitespace-pre text-slate-100"
+            className="absolute inset-0 overflow-hidden pointer-events-none p-4 font-mono text-[13px] leading-6 whitespace-pre text-[#FCFAFF]"
           >
             {highlightedLines.map((html, idx) => {
               const lineNum = idx + 1;
@@ -254,9 +254,9 @@ export function CodeEditor({
                   key={lineNum}
                   className={
                     hasErr
-                      ? 'bg-rose-500/15 -mx-4 px-4 border-l-2 border-rose-500'
+                      ? 'bg-rose-500/15 -mx-4 px-4 border-l-2 border-rose-400'
                       : isHighlighted
-                        ? 'bg-amber-500/15 -mx-4 px-4 border-l-2 border-amber-400'
+                        ? 'bg-[#FFF0A8]/15 -mx-4 px-4 border-l-2 border-[#FFF0A8]'
                         : ''
                   }
                   dangerouslySetInnerHTML={{ __html: html }}
@@ -278,17 +278,17 @@ export function CodeEditor({
             autoComplete="off"
             autoCorrect="off"
             aria-label={`Code editor for ${filename}`}
-            className="relative z-10 w-full h-full p-4 font-mono text-[13px] leading-6 bg-transparent text-transparent caret-[#D5FF72] resize-none focus:outline-none whitespace-pre overflow-auto selection:bg-[#B9A1E8]/30"
+            className="relative z-10 w-full h-full p-4 font-mono text-[13px] leading-6 bg-transparent text-transparent caret-[#B8DFFF] resize-none focus:outline-none whitespace-pre overflow-auto selection:bg-[#DCD2FF]/30"
           />
         </div>
       </div>
 
       {/* Bottom Status Bar */}
-      <div className="flex items-center justify-between px-3 py-1.5 bg-[#30253A]/85 border-t border-[#B9A1E8]/20 text-[11px] font-mono text-[#B9A1E8]">
+      <div className="flex items-center justify-between px-3 py-1.5 bg-[#44315F]/85 border-t border-[#DCD2FF]/20 text-[11px] font-mono text-[#DCD2FF]">
         <span>
           Ln {cursorInfo.line}, Col {cursorInfo.col} · {lines.length} lines · {code.length} chars
         </span>
-        <span className="text-[#8E7AAE]">Tab = indent · Shift+Tab = outdent</span>
+        <span className="text-[#B8DFFF]/80">Tab = indent · Shift+Tab = outdent</span>
       </div>
     </div>
   );
