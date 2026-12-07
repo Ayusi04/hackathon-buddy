@@ -74,14 +74,14 @@ export function HackathonPrepCenterView({ onOpenAiBuddyWithContext }: HackathonP
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
       <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 relative overflow-hidden">
         <div className="relative z-10 max-w-2xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <Trophy className="w-3.5 h-3.5" />
             <span>Hackathon Preparation Centre</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#211A29] dark:text-[#F8F5F0]">
             Master the Art of Winning Hackathons
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">
             From zero-to-MVP development strategies to high-impact pitch delivery, explore the complete student playbook.
           </p>
         </div>
@@ -135,7 +135,7 @@ export function HackathonPrepCenterView({ onOpenAiBuddyWithContext }: HackathonP
                       onClick={() =>
                         onOpenAiBuddyWithContext(`Coach me on "${ch.title}": ${ch.subtitle}`)
                       }
-                      className="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-700 dark:text-cyan-300 text-xs font-semibold hover:bg-cyan-500/20 inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#D5FF72]/20 border border-[#D5FF72]/50 text-[#211A29] dark:text-[#D5FF72] text-xs font-bold hover:bg-[#D5FF72]/35 inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Ask AI Buddy to coach me on this step</span>

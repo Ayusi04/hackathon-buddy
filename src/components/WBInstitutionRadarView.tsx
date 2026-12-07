@@ -238,14 +238,14 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
               activeTab === tab.id
-                ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-md shadow-purple-500/20'
-                : 'glass-panel text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] shadow-md shadow-[#B9A1E8]/20'
+                : 'glass-panel text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
             }`}
           >
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
               <span className={`px-1.5 py-0.2 text-[10px] font-mono rounded-full font-extrabold ${
-                activeTab === tab.id ? 'bg-white/30 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                activeTab === tab.id ? 'bg-[#211A29]/20 text-[#211A29]' : 'bg-[#B9A1E8]/20 dark:bg-[#30253A] text-[#6D4DA8] dark:text-[#B9A1E8]'
               }`}>
                 {tab.badge}
               </span>
@@ -377,7 +377,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
                           </span>
                         )}
                         {inst.isWbjee && (
-                          <span className="text-[10px] bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded font-bold">
+                          <span className="text-[10px] bg-[#B9A1E8]/15 text-[#6D4DA8] dark:text-[#D5FF72] border border-[#B9A1E8]/35 px-2 py-0.5 rounded font-bold">
                             WBJEE
                           </span>
                         )}
@@ -429,7 +429,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => setSelectedInstitutionProfile(inst)}
-                        className="px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 rounded-lg transition-all flex items-center gap-1 cursor-pointer shadow-sm"
+                        className="px-3 py-1.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-lg transition-all flex items-center gap-1 cursor-pointer shadow-sm"
                       >
                         <span>Profile & Events ({instEvents.length})</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -456,18 +456,18 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
                   </>
                 ) : (
                   <>
-                    <GlobeIcon className="w-5 h-5 text-cyan-500" />
+                    <GlobeIcon className="w-5 h-5 text-[#6D4DA8] dark:text-[#D5FF72]" />
                     <span>Open To All Students Events in West Bengal</span>
                   </>
                 )}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">
                 {activeTab === 'followed-feed'
                   ? `Events, hackathons, and workshops hosted by ${followedInstObj.name}.`
                   : 'Events organized by West Bengal institutions open to participants from any college or university.'}
               </p>
             </div>
-            <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 font-bold bg-cyan-500/10 px-3 py-1 rounded-lg border border-cyan-500/30">
+            <span className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold bg-[#B9A1E8]/15 px-3 py-1 rounded-lg border border-[#B9A1E8]/35">
               {filteredEvents.length} Events Listed
             </span>
           </div>
@@ -549,7 +549,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSelectedEventDetails(ev)}
-                      className="text-xs text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                      className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                     >
                       Details
                     </button>
@@ -558,7 +558,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
                       href={ev.officialRegLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:opacity-90 rounded-lg transition-all flex items-center gap-1 cursor-pointer shadow-sm"
+                      className="px-3.5 py-1.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-lg transition-all flex items-center gap-1 cursor-pointer shadow-sm"
                     >
                       <span>Official Register</span>
                       <ExternalLink className="w-3 h-3" />
@@ -596,7 +596,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
             <button
               onClick={handleRunLiveCrawl}
               disabled={crawlingLoading}
-              className="px-5 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shrink-0"
+              className="px-5 py-2.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shrink-0"
             >
               <RefreshCw className={`w-4 h-4 ${crawlingLoading ? 'animate-spin' : ''}`} />
               <span>{crawlingLoading ? 'Crawling Institutional Portals...' : 'Discover Newly Announced Events'}</span>
@@ -712,7 +712,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
                 href={selectedInstitutionProfile.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl hover:opacity-90 flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] rounded-xl hover:opacity-90 flex items-center gap-1 cursor-pointer"
               >
                 <span>Official Institution Website</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -738,7 +738,7 @@ export function WBInstitutionRadarView({ onOpenAiBuddyWithContext }: WBInstituti
                 <span className="text-xs font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/30">
                   {selectedEventDetails.institutionName}
                 </span>
-                <span className="text-xs font-mono text-cyan-500 font-bold">{selectedEventDetails.eligibilityScope}</span>
+                <span className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold">{selectedEventDetails.eligibilityScope}</span>
               </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">{selectedEventDetails.title}</h3>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{selectedEventDetails.description}</p>

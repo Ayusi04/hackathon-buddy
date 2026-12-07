@@ -54,15 +54,15 @@ export function ToolsExplorerView() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6 space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-600 dark:text-cyan-300">
+      <div className="border-b border-[#E2D9EC] dark:border-[#B9A1E8]/20 pb-6 space-y-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B9A1E8]/15 border border-[#B9A1E8]/35 text-xs text-[#6D4DA8] dark:text-[#D5FF72]">
           <Wrench className="w-3.5 h-3.5" />
           <span>Developer Tools Explorer</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
           Curated Developer Ecosystem Directory
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+        <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] max-w-2xl">
           Discover essential developer tools, APIs, free tiers, databases, and hosting platforms with instant setup snippets.
         </p>
       </div>
@@ -75,8 +75,8 @@ export function ToolsExplorerView() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40'
-                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#D5FF72] text-[#211A29] border border-[#B9A1E8]/50 font-bold'
+                  : 'bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
               }`}
             >
               {cat}
@@ -85,13 +85,13 @@ export function ToolsExplorerView() {
         </div>
 
         <div className="relative w-full md:w-72 shrink-0">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8E7AAE]" />
           <input
             type="text"
             placeholder="Search tools, tags, APIs..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 dark:text-slate-200 focus:outline-none focus:border-cyan-500"
+            className="w-full bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-xl pl-9 pr-4 py-2 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#B9A1E8]"
           />
         </div>
       </div>
@@ -107,13 +107,13 @@ export function ToolsExplorerView() {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">
+                  <span className="text-[11px] font-mono text-[#6D4DA8] dark:text-[#D5FF72] uppercase tracking-wide">
                     {tool.category}
                   </span>
                   <button
                     onClick={() => toggleBookmark(tool.id)}
                     className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                      isSaved ? 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
+                      isSaved ? 'text-[#6D4DA8] dark:text-[#D5FF72] bg-[#B9A1E8]/15' : 'text-[#8E7AAE] hover:text-[#6D4DA8] dark:hover:text-[#D5FF72]'
                     }`}
                   >
                     {isSaved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
@@ -145,7 +145,7 @@ export function ToolsExplorerView() {
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
                 <button
                   onClick={() => setSelectedTool(tool)}
-                  className="text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer font-medium"
+                  className="text-[#6D4DA8] dark:text-[#D5FF72] hover:underline flex items-center gap-1 cursor-pointer font-medium"
                 >
                   <Code2 className="w-3.5 h-3.5" />
                   <span>Setup Snippet & Guide</span>
@@ -177,42 +177,42 @@ export function ToolsExplorerView() {
             </button>
 
             <div className="space-y-1">
-              <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 uppercase">{selectedTool.category}</span>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">{selectedTool.name}</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300">{selectedTool.description}</p>
+              <span className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] uppercase">{selectedTool.category}</span>
+              <h3 className="text-xl font-bold text-[#211A29] dark:text-[#F8F5F0]">{selectedTool.name}</h3>
+              <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">{selectedTool.description}</p>
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase">Quick Setup Instructions</span>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed bg-slate-50 dark:bg-slate-950 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+              <span className="text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] uppercase">Quick Setup Instructions</span>
+              <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed bg-[#F8F5F0] dark:bg-[#211A29] p-3 rounded-lg border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
                 {selectedTool.quickSetupGuide}
               </p>
             </div>
 
             {selectedTool.codeSnippet && (
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#6E5C8A] dark:text-[#B9A1E8]">
                   <span>Code Snippet</span>
                   <button
                     onClick={() => handleCopyCode(selectedTool.codeSnippet!)}
-                    className="flex items-center gap-1 text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                    className="flex items-center gap-1 text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                   >
                     {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                     <span>{copied ? 'Copied!' : 'Copy Code'}</span>
                   </button>
                 </div>
-                <pre className="p-3 bg-slate-950 text-cyan-300 font-mono text-xs rounded-lg border border-slate-800 overflow-x-auto">
+                <pre className="p-3 bg-[#211A29] text-[#D5FF72] font-mono text-xs rounded-lg border border-[#B9A1E8]/25 overflow-x-auto">
                   {selectedTool.codeSnippet}
                 </pre>
               </div>
             )}
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+            <div className="pt-3 border-t border-[#E2D9EC] dark:border-[#B9A1E8]/20 flex justify-end">
               <a
                 href={selectedTool.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 text-xs font-semibold text-white bg-cyan-600 dark:bg-cyan-500 hover:opacity-90 rounded-lg flex items-center gap-1"
+                className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-lg flex items-center gap-1"
               >
                 <span>Visit Official Docs</span>
                 <ExternalLink className="w-3.5 h-3.5" />

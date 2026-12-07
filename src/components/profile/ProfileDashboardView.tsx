@@ -285,7 +285,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
               className="w-16 h-16 rounded-2xl object-cover border border-slate-200 dark:border-slate-700"
             />
           ) : (
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 text-white flex items-center justify-center text-xl font-extrabold shadow-lg shadow-purple-500/20">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#D5FF72] to-[#B9A1E8] text-[#211A29] flex items-center justify-center text-xl font-extrabold shadow-lg shadow-[#B9A1E8]/20">
               {(profile?.fullName || 'HB').slice(0, 2).toUpperCase()}
             </div>
           )}
@@ -480,7 +480,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
             <button
               type="submit"
               disabled={savingProfile}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center gap-2 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>{savingProfile ? 'Saving Profile...' : 'Save Profile Changes'}</span>
@@ -637,7 +637,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                   </button>
                 </div>
                 {idea.techStack && (
-                  <div className="text-[11px] font-mono text-purple-600 dark:text-cyan-400">{idea.techStack}</div>
+                  <div className="text-[11px] font-mono text-[#6D4DA8] dark:text-[#D5FF72]">{idea.techStack}</div>
                 )}
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{idea.description}</p>
               </div>

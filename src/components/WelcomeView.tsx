@@ -18,9 +18,10 @@ import {
   Sparkles,
   Terminal,
   Trophy,
+  Zap,
 } from 'lucide-react';
-import heroLaptopUniverse from '../assets/images/hero_laptop_universe_1796654448950.jpg';
-import { CosmicBackdrop, ScrollReveal, TiltCard } from './ui/MotionPrimitives';
+import creativeLaptopPlum from '../assets/images/creative_laptop_plum_1796655284029.jpg';
+import { CosmicBackdrop, MagneticButton, ScrollReveal, TiltCard } from './ui/MotionPrimitives';
 import { BuddyMascot } from './ui/BuddyMascot';
 
 interface WelcomeViewProps {
@@ -37,8 +38,8 @@ const TOOLKIT_CARDS = [
       'Turn fuzzy interests into clear problem statements, target audiences, and feasible 24-hour MVP concepts powered by AI.',
     targetTab: 'idea-lab',
     icon: Lightbulb,
-    accent: 'from-violet-500/20 via-indigo-500/5 to-transparent',
-    iconColor: 'text-violet-300',
+    accent: 'from-[#B9A1E8]/20 via-[#8E7AAE]/5 to-transparent',
+    iconColor: 'text-[#D5FF72]',
   },
   {
     id: 'tech-explorer',
@@ -48,8 +49,8 @@ const TOOLKIT_CARDS = [
       'Learn what React, Node.js, Python, Firebase, MongoDB, and Gemini API do — and see visually how they connect together.',
     targetTab: 'tech-explorer',
     icon: Layers,
-    accent: 'from-cyan-500/20 via-blue-500/5 to-transparent',
-    iconColor: 'text-cyan-300',
+    accent: 'from-[#D5FF72]/15 via-[#B9A1E8]/5 to-transparent',
+    iconColor: 'text-[#B9A1E8]',
   },
   {
     id: 'uiux-studio',
@@ -59,8 +60,8 @@ const TOOLKIT_CARDS = [
       'Experiment interactively with wireframes, responsive layouts, typography pairings, color palettes, and user journeys.',
     targetTab: 'uiux-studio',
     icon: Palette,
-    accent: 'from-blue-500/20 via-violet-500/5 to-transparent',
-    iconColor: 'text-blue-300',
+    accent: 'from-[#B9A1E8]/20 via-[#D5FF72]/5 to-transparent',
+    iconColor: 'text-[#D5FF72]',
   },
   {
     id: 'code-companion',
@@ -70,8 +71,8 @@ const TOOLKIT_CARDS = [
       'Generate beginner code, debug errors in plain English, and run HTML, CSS, JavaScript, Python, or C++ live in-browser.',
     targetTab: 'code-companion',
     icon: Code2,
-    accent: 'from-emerald-500/20 via-cyan-500/5 to-transparent',
-    iconColor: 'text-emerald-300',
+    accent: 'from-[#D5FF72]/18 via-[#8E7AAE]/5 to-transparent',
+    iconColor: 'text-[#D5FF72]',
   },
   {
     id: 'api-github',
@@ -81,8 +82,8 @@ const TOOLKIT_CARDS = [
       'Send real GET/POST requests, inspect JSON responses, and practice Git commits, branches, and pull requests visually.',
     targetTab: 'api-playground',
     icon: GitBranch,
-    accent: 'from-indigo-500/20 via-cyan-500/5 to-transparent',
-    iconColor: 'text-cyan-300',
+    accent: 'from-[#B9A1E8]/20 via-[#30253A]/30 to-transparent',
+    iconColor: 'text-[#B9A1E8]',
   },
   {
     id: 'pitch-builder',
@@ -92,8 +93,8 @@ const TOOLKIT_CARDS = [
       'Assemble an 8-section hackathon presentation deck, polish your 2-minute demo script, and rehearse with AI Buddy.',
     targetTab: 'pitch-builder',
     icon: Presentation,
-    accent: 'from-purple-500/20 via-emerald-500/5 to-transparent',
-    iconColor: 'text-purple-300',
+    accent: 'from-[#8E7AAE]/25 via-[#D5FF72]/5 to-transparent',
+    iconColor: 'text-[#D5FF72]',
   },
 ];
 
@@ -133,6 +134,15 @@ const HOW_IT_WORKS_STEPS = [
   },
 ];
 
+const ORBITING_TECH_ICONS = [
+  { label: 'React', angle: 18 },
+  { label: 'Node', angle: 78 },
+  { label: 'Python', angle: 142 },
+  { label: 'APIs', angle: 210 },
+  { label: 'Git', angle: 280 },
+  { label: 'AI', angle: 332 },
+];
+
 export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
   const prefersReduced = useReducedMotion();
   const [isEntering, setIsEntering] = useState(false);
@@ -156,199 +166,270 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
 
   return (
     <div
-      className={`dark min-h-screen relative overflow-x-hidden bg-[#060919] text-slate-100 flex flex-col justify-between transition-all duration-200 ease-out ${
+      className={`dark min-h-screen relative overflow-x-hidden bg-[#211A29] text-[#F8F5F0] flex flex-col justify-between transition-all duration-200 ease-out ${
         isEntering ? 'opacity-0 scale-[0.985]' : 'opacity-100 scale-100'
       }`}
     >
       <CosmicBackdrop intense />
 
       {/* Minimal Sticky Top Navigation */}
-      <header className="relative z-20 w-full border-b border-white/10 bg-[#060919]/75 backdrop-blur-xl">
+      <header className="relative z-20 w-full border-b border-[#B9A1E8]/15 bg-[#211A29]/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-violet-600/30">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-lg shadow-[#211A29]/50 border border-[#B9A1E8]/40">
               <Rocket className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-base font-extrabold tracking-tight text-white">
-                HACKATHON <span className="text-cyan-400">BUDDY</span>
+              <span className="text-base font-extrabold tracking-tight text-[#F8F5F0] font-display">
+                HACKATHON <span className="text-[#D5FF72]">BUDDY</span>
               </span>
-              <span className="hidden sm:inline-block ml-2.5 text-[11px] font-mono text-slate-400">
-                Your Personal Hackathon Universe
+              <span className="hidden sm:inline-block ml-2.5 text-[11px] font-mono text-[#B9A1E8]/80">
+                The Creative Hackathon Universe
               </span>
             </div>
           </div>
 
           <nav
             aria-label="Landing navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#B9A1E8]"
           >
             <button
               type="button"
               onClick={() => scrollToSection('confusion-to-creation')}
-              className="hover:text-cyan-300 transition-colors cursor-pointer"
+              className="hover:text-[#D5FF72] transition-colors cursor-pointer"
             >
               Why Buddy
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('toolkit-showcase')}
-              className="hover:text-cyan-300 transition-colors cursor-pointer"
+              className="hover:text-[#D5FF72] transition-colors cursor-pointer"
             >
               Toolkit
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('learn-while-building')}
-              className="hover:text-cyan-300 transition-colors cursor-pointer"
+              className="hover:text-[#D5FF72] transition-colors cursor-pointer"
             >
               9 Missions
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('how-it-works')}
-              className="hover:text-cyan-300 transition-colors cursor-pointer"
+              className="hover:text-[#D5FF72] transition-colors cursor-pointer"
             >
               How It Works
             </button>
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
+            <MagneticButton
               onClick={() => handleEnter()}
-              className="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 hover:border-cyan-400/50 text-xs font-semibold text-white transition-all cursor-pointer whitespace-nowrap"
+              className="px-4 py-2 rounded-xl bg-[#30253A] hover:bg-[#3B2E47] border border-[#B9A1E8]/30 hover:border-[#D5FF72]/60 text-xs font-semibold text-[#F8F5F0] transition-all cursor-pointer whitespace-nowrap"
             >
               {isAuthenticated ? 'Enter Dashboard' : 'Sign In'}
-            </button>
+            </MagneticButton>
           </div>
         </div>
       </header>
 
       <main className="relative z-10 flex-1">
-        {/* 1. Above-the-Fold Futuristic Playground Hero */}
+        {/* 1. Above-the-Fold Creative Technology Playground Hero */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Hero Headline, Subtitle & Primary CTAs */}
+            {/* Hero Headline, Handwritten Annotations, Subtitle & Primary CTAs */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 space-y-6"
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 space-y-6 relative"
             >
-              <div className="inline-flex items-center gap-3 pr-4 pl-2 py-1.5 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/12 shadow-lg shadow-indigo-950/50">
+              <div className="inline-flex items-center gap-3 pr-4 pl-2 py-1.5 rounded-2xl bg-[#30253A]/85 backdrop-blur-xl border border-[#B9A1E8]/25 shadow-lg shadow-[#211A29]/60">
                 <BuddyMascot size="xs" mood="friendly" />
-                <span className="text-xs font-mono uppercase tracking-widest text-cyan-300">
-                  Your Personal Hackathon Universe
+                <span className="text-xs font-mono uppercase tracking-widest text-[#D5FF72]">
+                  The Creative Hackathon Universe
                 </span>
               </div>
 
-              <h1
-                className="font-extrabold tracking-tight leading-[1.05] text-white text-balance"
-                style={{ fontSize: 'clamp(2.35rem, 4.5vw, 3.95rem)' }}
-              >
-                Got a hackathon idea?{' '}
-                <span className="text-gradient-animated">Let&apos;s build it.</span>
-              </h1>
+              <div className="relative">
+                <motion.h1
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-display font-extrabold tracking-tight leading-[1.03] text-[#F8F5F0] text-balance"
+                  style={{ fontSize: 'clamp(2.4rem, 4.6vw, 4rem)' }}
+                >
+                  Got a crazy idea?{' '}
+                  <span className="relative inline-block">
+                    <span className="text-gradient-animated">Let&apos;s make it real.</span>
+                    {/* Animated Handwritten Underline Annotation */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 260 18"
+                      fill="none"
+                      className="w-full h-3.5 -mt-1 pointer-events-none"
+                    >
+                      <motion.path
+                        d="M4 12C58 4 156 3 256 11"
+                        stroke="#D5FF72"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    </svg>
+                  </span>
+                </motion.h1>
+              </div>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                From confusing ideas to working projects. Your AI-powered companion makes every step easier.
+              <p className="text-base sm:text-lg text-[#B9A1E8] leading-relaxed max-w-xl">
+                Turn bold student sparks into real working prototypes. Explore creative stacks, test live APIs, and build your first hackathon project side-by-side with Buddy.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <motion.button
-                  type="button"
+              <div className="pt-2 flex flex-wrap items-center gap-4 relative">
+                <MagneticButton
                   onClick={() => handleEnter()}
-                  whileHover={prefersReduced ? undefined : { scale: 1.02, y: -2 }}
-                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-2xl shadow-cyan-500/25 hover:brightness-110 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                  className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-[#D5FF72] text-[#211A29] font-extrabold text-sm sm:text-base shadow-2xl shadow-[#D5FF72]/20 hover:brightness-105 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF72]"
                 >
                   <Rocket className="w-4 h-4" />
                   <span>Start My Journey</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </motion.button>
+                </MagneticButton>
 
-                <motion.button
-                  type="button"
+                <MagneticButton
                   onClick={() => scrollToSection('toolkit-showcase')}
-                  whileHover={prefersReduced ? undefined : { scale: 1.02, y: -2 }}
-                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 hover:border-cyan-400/45 text-white font-semibold text-sm sm:text-base backdrop-blur-xl transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-[#30253A]/85 hover:bg-[#3D2F4A] border border-[#B9A1E8]/30 hover:border-[#D5FF72]/50 text-[#F8F5F0] font-semibold text-sm sm:text-base backdrop-blur-xl transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Sparkles className="w-4 h-4 text-cyan-300" />
+                  <Sparkles className="w-4 h-4 text-[#D5FF72]" />
                   <span>Explore Features</span>
-                </motion.button>
+                </MagneticButton>
+
+                {/* Animated Handwritten Margin Note */}
+                <div
+                  aria-hidden="true"
+                  className="hidden xl:flex items-center gap-1.5 text-[#D5FF72]/90 font-mono text-[11px] -rotate-3 select-none"
+                >
+                  <svg viewBox="0 0 38 22" fill="none" className="w-8 h-5">
+                    <motion.path
+                      d="M34 6C24 2 14 7 6 16M6 16L14 17M6 16L7 8"
+                      stroke="#D5FF72"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={prefersReduced ? false : { pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.7, delay: 0.55 }}
+                    />
+                  </svg>
+                  <span>Start in 60s!</span>
+                </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-400">
-                <span className="flex items-center gap-1.5">
-                  <Lightbulb className="w-3.5 h-3.5 text-violet-400" />
+              <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[#8E7AAE]">
+                <span className="flex items-center gap-1.5 text-[#F8F5F0]/85">
+                  <Lightbulb className="w-3.5 h-3.5 text-[#D5FF72]" />
                   Idea Lab
                 </span>
-                <span className="text-slate-600">·</span>
-                <span className="flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+                <span>✦</span>
+                <span className="flex items-center gap-1.5 text-[#F8F5F0]/85">
+                  <Terminal className="w-3.5 h-3.5 text-[#B9A1E8]" />
                   Live Code Sandbox
                 </span>
-                <span className="text-slate-600">·</span>
-                <span className="flex items-center gap-1.5">
-                  <Bot className="w-3.5 h-3.5 text-emerald-400" />
+                <span>✦</span>
+                <span className="flex items-center gap-1.5 text-[#F8F5F0]/85">
+                  <Bot className="w-3.5 h-3.5 text-[#D5FF72]" />
                   Buddy AI Mentor
                 </span>
               </div>
             </motion.div>
 
-            {/* Right Interactive 3D Laptop + Buddy AI Mascot Stage */}
+            {/* Right Interactive 3D Laptop + Orbiting Elements + Buddy AI Mascot Stage */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 relative flex items-center justify-center"
             >
+              {/* Soft Plum / Lavender / Acid Lime Ambient Glow */}
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-3xl bg-gradient-to-tr from-cyan-500/20 via-violet-600/25 to-emerald-400/15 blur-3xl pointer-events-none"
+                className="absolute inset-2 rounded-full bg-gradient-to-tr from-[#B9A1E8]/25 via-[#8E7AAE]/20 to-[#D5FF72]/15 blur-3xl pointer-events-none"
               />
+
+              {/* Subtle Orbiting Decorative Ring & Tech Badges */}
+              <motion.div
+                aria-hidden="true"
+                animate={prefersReduced ? undefined : { rotate: 360 }}
+                transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
+                className="hidden sm:block absolute -inset-5 rounded-full border border-dashed border-[#B9A1E8]/20 pointer-events-none"
+              >
+                {ORBITING_TECH_ICONS.map((item, idx) => {
+                  const rad = (item.angle * Math.PI) / 180;
+                  const top = `${50 + 48 * Math.sin(rad)}%`;
+                  const left = `${50 + 48 * Math.cos(rad)}%`;
+                  return (
+                    <span
+                      key={item.label}
+                      style={{ top, left, transform: 'translate(-50%, -50%)' }}
+                      className={`absolute px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border shadow-md backdrop-blur-md ${
+                        idx % 2 === 0
+                          ? 'bg-[#30253A]/95 border-[#D5FF72]/45 text-[#D5FF72]'
+                          : 'bg-[#211A29]/95 border-[#B9A1E8]/45 text-[#B9A1E8]'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  );
+                })}
+              </motion.div>
 
               <div className="relative w-full max-w-xl">
                 <TiltCard
                   maxTilt={6}
-                  className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0b1124]/90 backdrop-blur-2xl shadow-2xl shadow-indigo-950/70"
+                  className="relative rounded-3xl overflow-hidden border border-[#B9A1E8]/25 bg-[#30253A]/90 backdrop-blur-2xl shadow-2xl shadow-[#211A29]/80"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
                     {!heroImageFailed ? (
-                      <img
-                        src={heroLaptopUniverse}
-                        alt="3D developer laptop workspace surrounded by glowing code and UI components"
+                      <motion.img
+                        src={creativeLaptopPlum}
+                        alt="3D developer laptop floating in deep plum universe with glowing lavender and acid lime code cards"
                         referrerPolicy="no-referrer"
                         onError={() => setHeroImageFailed(true)}
+                        animate={prefersReduced ? undefined : { scale: [1, 1.025, 1] }}
+                        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#0f1738] via-[#1b1445] to-[#081026] flex flex-col items-center justify-center p-8 text-center gap-3">
-                        <Code2 className="w-12 h-12 text-cyan-400" />
-                        <p className="text-sm font-semibold text-slate-200">
-                          Interactive Hackathon Builder Universe
+                      <div className="w-full h-full bg-gradient-to-br from-[#30253A] via-[#211A29] to-[#3B2D49] flex flex-col items-center justify-center p-8 text-center gap-3">
+                        <Code2 className="w-12 h-12 text-[#D5FF72]" />
+                        <p className="text-sm font-semibold text-[#F8F5F0]">
+                          The Creative Hackathon Universe
                         </p>
                       </div>
                     )}
 
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#060919] via-[#060919]/35 to-transparent pointer-events-none"
+                      className="absolute inset-0 bg-gradient-to-t from-[#211A29] via-[#211A29]/35 to-transparent pointer-events-none"
                     />
 
                     {/* Interactive Buddy + Mission Rail Overlay */}
-                    <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#070b1e]/90 backdrop-blur-xl border border-white/15 p-3.5 space-y-2.5">
+                    <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#211A29]/92 backdrop-blur-xl border border-[#B9A1E8]/25 p-3.5 space-y-2.5">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <BuddyMascot size="sm" mood="friendly" />
+                          <BuddyMascot
+                            size="sm"
+                            mood="friendly"
+                            speechText="Pick a mission dot!"
+                          />
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-white truncate">
+                            <div className="text-xs font-bold text-[#F8F5F0] truncate">
                               Mission {JOURNEY_MISSIONS[selectedMissionIdx].num}:{' '}
                               {JOURNEY_MISSIONS[selectedMissionIdx].name}
                             </div>
-                            <div className="text-[11px] text-cyan-200/85 truncate">
+                            <div className="text-[11px] text-[#B9A1E8] truncate">
                               Buddy guides you step by step — click any mission dot
                             </div>
                           </div>
@@ -359,7 +440,7 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
                             e.stopPropagation();
                             handleEnter(JOURNEY_MISSIONS[selectedMissionIdx].tab);
                           }}
-                          className="px-3 py-1.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-[11px] font-bold text-cyan-200 whitespace-nowrap shrink-0 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-[#D5FF72] hover:brightness-105 text-[11px] font-extrabold text-[#211A29] whitespace-nowrap shrink-0 cursor-pointer shadow-md shadow-[#D5FF72]/15"
                         >
                           Open Step
                         </button>
@@ -377,10 +458,10 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
                             title={`Mission ${m.num}: ${m.name}`}
                             className={`h-1.5 rounded-full transition-all cursor-pointer ${
                               idx === selectedMissionIdx
-                                ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 scale-y-125'
+                                ? 'bg-[#D5FF72] scale-y-125 shadow-[0_0_8px_#D5FF72]'
                                 : idx < selectedMissionIdx
-                                ? 'bg-cyan-400/55'
-                                : 'bg-white/15 hover:bg-white/30'
+                                ? 'bg-[#B9A1E8]/80'
+                                : 'bg-[#8E7AAE]/30 hover:bg-[#B9A1E8]/60'
                             }`}
                           />
                         ))}
@@ -389,57 +470,61 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
                   </div>
                 </TiltCard>
 
-                {/* Ambient Floating Coding Doodles (Pure Decorative Motion) */}
+                {/* Floating Code Snippets & Tech Icons */}
                 <div
                   aria-hidden="true"
-                  className="animate-welcome-float hidden sm:flex absolute -top-4 -left-4 px-3.5 py-2 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-cyan-400/30 shadow-xl items-center gap-2"
+                  className="animate-welcome-float hidden sm:flex absolute -top-4 -left-4 px-3.5 py-2 rounded-2xl bg-[#30253A]/95 backdrop-blur-xl border border-[#D5FF72]/40 shadow-xl items-center gap-2"
                 >
-                  <Braces className="w-4 h-4 text-cyan-400" />
-                  <span className="font-mono text-xs font-semibold text-cyan-200">{'{ build: "MVP" }'}</span>
+                  <Braces className="w-4 h-4 text-[#D5FF72]" />
+                  <span className="font-mono text-xs font-semibold text-[#F8F5F0]">
+                    {'{ build: "MVP" }'}
+                  </span>
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="animate-welcome-float-slow hidden sm:flex absolute -top-5 right-6 px-3.5 py-2 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-violet-400/35 shadow-xl items-center gap-2"
+                  className="animate-welcome-float-slow hidden sm:flex absolute -top-5 right-6 px-3.5 py-2 rounded-2xl bg-[#30253A]/95 backdrop-blur-xl border border-[#B9A1E8]/40 shadow-xl items-center gap-2"
                   style={{ animationDelay: '-1.4s' }}
                 >
-                  <Cpu className="w-4 h-4 text-violet-300" />
-                  <span className="font-mono text-xs font-semibold text-violet-200">&lt;AI_Buddy /&gt;</span>
+                  <Cpu className="w-4 h-4 text-[#B9A1E8]" />
+                  <span className="font-mono text-xs font-semibold text-[#B9A1E8]">
+                    &lt;BuddyAI /&gt;
+                  </span>
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="animate-welcome-float hidden sm:flex absolute top-1/3 -right-5 p-3 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-emerald-400/30 shadow-xl"
+                  className="animate-welcome-float hidden sm:flex absolute top-1/3 -right-5 p-3 rounded-2xl bg-[#30253A]/95 backdrop-blur-xl border border-[#D5FF72]/35 shadow-xl"
                   style={{ animationDelay: '-2.5s' }}
                 >
-                  <GitBranch className="w-5 h-5 text-emerald-300" />
+                  <GitBranch className="w-5 h-5 text-[#D5FF72]" />
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="animate-welcome-float-slow hidden sm:flex absolute bottom-24 -left-5 p-3 rounded-2xl bg-[#0e1535]/90 backdrop-blur-xl border border-blue-400/30 shadow-xl"
+                  className="animate-welcome-float-slow hidden sm:flex absolute bottom-24 -left-5 p-3 rounded-2xl bg-[#30253A]/95 backdrop-blur-xl border border-[#B9A1E8]/35 shadow-xl"
                   style={{ animationDelay: '-0.8s' }}
                 >
-                  <Database className="w-5 h-5 text-blue-300" />
+                  <Database className="w-5 h-5 text-[#B9A1E8]" />
                 </div>
               </div>
             </motion.div>
           </div>
 
           {/* Scroll Prompt */}
-          <div className="mt-10 flex justify-center">
+          <div className="mt-12 flex justify-center">
             <button
               type="button"
               onClick={() => scrollToSection('confusion-to-creation')}
               aria-label="Scroll to explore how Hackathon Buddy works"
-              className="flex flex-col items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+              className="flex flex-col items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-[#8E7AAE] hover:text-[#D5FF72] transition-colors cursor-pointer"
             >
               <span>Scroll to Explore</span>
               <motion.span
                 animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <ChevronDown className="w-4 h-4 text-cyan-400" />
+                <ChevronDown className="w-4 h-4 text-[#D5FF72]" />
               </motion.span>
             </button>
           </div>
@@ -448,45 +533,48 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
         {/* 2. Section: From Confusion to Creation. */}
         <section
           id="confusion-to-creation"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#B9A1E8]/15"
         >
           <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#D5FF72]">
                 Why Beginners Stall
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F8F5F0] tracking-tight font-display">
                 From Confusion to Creation.
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Most first-time participants freeze at hour zero because nobody translates big hackathon buzzwords into clear, bite-sized actions. Hackathon Buddy turns overwhelm into momentum.
+              <p className="text-sm sm:text-base text-[#B9A1E8] leading-relaxed">
+                Most first-time participants freeze at hour zero because nobody translates big hackathon buzzwords into clear, bite-sized actions. Hackathon Buddy turns overwhelm into creative momentum.
               </p>
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl p-6 bg-[#0b1124]/80 border border-white/10 space-y-3">
-                <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
+              <TiltCard maxTilt={4} className="rounded-2xl p-6 bg-[#30253A]/70 border border-[#8E7AAE]/25 space-y-3">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#8E7AAE]">
                   Without Guidance
                 </div>
-                <ul className="space-y-2.5 text-sm text-slate-300">
+                <ul className="space-y-2.5 text-sm text-[#B9A1E8]/90">
                   <li>· Staring at a blank screen unsure what to build</li>
                   <li>· Picking overly complex tools you cannot finish in time</li>
                   <li>· Getting stuck for hours on unfamiliar API &amp; Git errors</li>
                   <li>· Rushing slides five minutes before judging starts</li>
                 </ul>
-              </div>
+              </TiltCard>
 
-              <div className="rounded-2xl p-6 bg-gradient-to-br from-cyan-500/10 via-violet-600/10 to-emerald-500/10 border border-cyan-400/30 space-y-3">
-                <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">
-                  With Hackathon Buddy
+              <TiltCard maxTilt={4} className="rounded-2xl p-6 bg-gradient-to-br from-[#30253A] via-[#3A2B48] to-[#211A29] border border-[#D5FF72]/40 space-y-3 shadow-lg shadow-[#D5FF72]/5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#D5FF72] font-bold">
+                    With Hackathon Buddy
+                  </span>
+                  <Zap className="w-4 h-4 text-[#D5FF72]" />
                 </div>
-                <ul className="space-y-2.5 text-sm text-white">
+                <ul className="space-y-2.5 text-sm text-[#F8F5F0]">
                   <li>· AI Idea Lab scopes a crisp 24-hour MVP in seconds</li>
                   <li>· Visual Tech Stack &amp; UI/UX Studio pick the right setup</li>
                   <li>· Code Companion &amp; API Playground solve bugs fast</li>
                   <li>· Pitch Builder turns your demo into an 8-slide winner</li>
                 </ul>
-              </div>
+              </TiltCard>
             </div>
           </ScrollReveal>
         </section>
@@ -495,21 +583,21 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
         <section
           id="toolkit-showcase"
           aria-label="Your Complete Hackathon Toolkit"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10 space-y-10"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#B9A1E8]/15 space-y-10"
         >
           <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="text-xs font-mono uppercase tracking-widest text-violet-300">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#B9A1E8]">
                 Interactive Workspaces
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F8F5F0] tracking-tight font-display">
                 Your Complete Hackathon Toolkit.
               </h2>
             </div>
             <button
               type="button"
               onClick={() => handleEnter()}
-              className="inline-flex items-center gap-2 text-xs font-bold text-cyan-300 hover:text-cyan-200 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#D5FF72] hover:underline cursor-pointer whitespace-nowrap"
             >
               <span>Launch Workspace</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -521,11 +609,11 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
               const Icon = card.icon;
               return (
                 <ScrollReveal key={card.id} delay={idx * 0.05}>
-                  <TiltCard maxTilt={5} className="h-full">
+                  <TiltCard maxTilt={5} className="h-full rounded-2xl">
                     <button
                       type="button"
                       onClick={() => handleEnter(card.targetTab)}
-                      className="w-full h-full text-left p-6 rounded-2xl bg-[#0b1124]/85 hover:bg-[#101833]/95 border border-white/10 hover:border-cyan-400/40 transition-colors cursor-pointer flex flex-col justify-between gap-6 relative overflow-hidden group"
+                      className="w-full h-full text-left p-6 rounded-2xl bg-[#30253A]/85 hover:bg-[#3A2D46] border border-[#B9A1E8]/20 hover:border-[#D5FF72]/50 transition-all cursor-pointer flex flex-col justify-between gap-6 relative overflow-hidden group"
                     >
                       <div
                         aria-hidden="true"
@@ -533,23 +621,26 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
                       />
                       <div className="relative space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-mono font-bold text-slate-400">
+                          <span className="text-xs font-mono font-bold text-[#8E7AAE] group-hover:text-[#D5FF72] transition-colors">
                             {card.num}
                           </span>
-                          <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                          <motion.div
+                            whileHover={prefersReduced ? undefined : { rotate: 8, scale: 1.08 }}
+                            className="w-10 h-10 rounded-xl bg-[#211A29]/80 border border-[#B9A1E8]/25 flex items-center justify-center"
+                          >
                             <Icon className={`w-5 h-5 ${card.iconColor}`} />
-                          </div>
+                          </motion.div>
                         </div>
                         <div className="space-y-2">
-                          <h3 className="text-lg font-bold text-white group-hover:text-cyan-200 transition-colors">
+                          <h3 className="text-lg font-bold text-[#F8F5F0] group-hover:text-[#D5FF72] transition-colors font-display">
                             {card.title}
                           </h3>
-                          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#B9A1E8] leading-relaxed">
                             {card.description}
                           </p>
                         </div>
                       </div>
-                      <div className="relative flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+                      <div className="relative flex items-center gap-1.5 text-xs font-semibold text-[#D5FF72]">
                         <span>Explore Module</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                       </div>
@@ -564,44 +655,44 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
         {/* 4. Section: Learn While Building. (9 Interactive Missions) */}
         <section
           id="learn-while-building"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10 space-y-8"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#B9A1E8]/15 space-y-8"
         >
-          <ScrollReveal className="rounded-3xl border border-white/10 bg-[#0b1124]/85 backdrop-blur-xl p-6 sm:p-9 space-y-6">
+          <ScrollReveal className="rounded-3xl border border-[#B9A1E8]/25 bg-[#30253A]/80 backdrop-blur-xl p-6 sm:p-9 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2">
-                <p className="text-xs font-mono uppercase tracking-widest text-emerald-300">
-                  Gamified Build Journey
+                <p className="text-xs font-mono uppercase tracking-widest text-[#D5FF72]">
+                  Gamified Adventure Path
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F8F5F0] tracking-tight font-display">
                   Learn While Building.
                 </h2>
-                <p className="text-sm text-slate-300 max-w-2xl">
+                <p className="text-sm text-[#B9A1E8] max-w-2xl">
                   No endless theory walls. Follow 9 hands-on missions where every step unlocks the exact tool and practical checklist you need right now.
                 </p>
               </div>
-              <button
-                type="button"
+              <MagneticButton
                 onClick={() => handleEnter('academy')}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold shadow-lg shadow-violet-600/25 hover:brightness-110 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap self-start md:self-auto"
+                className="px-5 py-3 rounded-xl bg-[#D5FF72] text-[#211A29] text-xs font-extrabold shadow-lg shadow-[#D5FF72]/15 hover:brightness-105 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap self-start md:self-auto"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Open 9-Mission Roadmap</span>
-              </button>
+              </MagneticButton>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
               {JOURNEY_MISSIONS.map((m) => (
-                <button
+                <motion.button
                   key={m.num}
                   type="button"
+                  whileHover={prefersReduced ? undefined : { y: -3 }}
                   onClick={() => handleEnter('academy')}
-                  className="text-left p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-cyan-400/45 transition-all cursor-pointer group"
+                  className="text-left p-3.5 rounded-2xl bg-[#211A29]/75 hover:bg-[#211A29] border border-[#B9A1E8]/20 hover:border-[#D5FF72]/60 transition-all cursor-pointer group"
                 >
-                  <div className="text-[11px] font-mono font-bold text-cyan-400">{m.num}</div>
-                  <div className="text-xs font-bold text-white mt-1 group-hover:text-cyan-200">
+                  <div className="text-[11px] font-mono font-bold text-[#D5FF72]">{m.num}</div>
+                  <div className="text-xs font-bold text-[#F8F5F0] mt-1 group-hover:text-[#D5FF72]">
                     {m.name}
                   </div>
-                </button>
+                </motion.button>
               ))}
             </div>
           </ScrollReveal>
@@ -610,13 +701,13 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
         {/* 5. Section: How Hackathon Buddy Works. */}
         <section
           id="how-it-works"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10 space-y-10"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#B9A1E8]/15 space-y-10"
         >
           <ScrollReveal className="space-y-2 max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#D5FF72]">
               Simple 3-Step Flow
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F8F5F0] tracking-tight font-display">
               How Hackathon Buddy Works.
             </h2>
           </ScrollReveal>
@@ -626,20 +717,20 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
               const Icon = item.icon;
               return (
                 <ScrollReveal key={item.step} delay={idx * 0.08}>
-                  <div className="h-full rounded-2xl p-6 bg-[#0b1124]/80 border border-white/10 space-y-4">
+                  <TiltCard maxTilt={4} className="h-full rounded-2xl p-6 bg-[#30253A]/80 border border-[#B9A1E8]/20 space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-2xl font-extrabold font-mono text-cyan-400">
+                      <span className="text-2xl font-extrabold font-mono text-[#D5FF72]">
                         {item.step}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-violet-300" />
+                      <div className="w-10 h-10 rounded-xl bg-[#211A29]/80 border border-[#B9A1E8]/25 flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-[#B9A1E8]" />
                       </div>
                     </div>
-                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <h3 className="text-lg font-bold text-[#F8F5F0] font-display">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#B9A1E8] leading-relaxed">
                       {item.detail}
                     </p>
-                  </div>
+                  </TiltCard>
                 </ScrollReveal>
               );
             })}
@@ -647,40 +738,39 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
 
           {/* Closing Conversion Banner */}
           <ScrollReveal>
-            <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-[#12163b] via-[#151c48] to-[#0b1936] border border-cyan-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-[#30253A] via-[#3A2B48] to-[#211A29] border border-[#D5FF72]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-center gap-4">
                 <BuddyMascot size="md" mood="celebrating" />
                 <div className="space-y-1">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#F8F5F0] font-display">
                     Ready to launch your first hackathon build?
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300">
-                    Step inside your workspace with Buddy and turn that spark into a live demo.
+                  <p className="text-xs sm:text-sm text-[#B9A1E8]">
+                    Step inside your workspace with Buddy and turn that crazy idea into a live demo.
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
+              <MagneticButton
                 onClick={() => handleEnter()}
-                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 text-slate-950 font-extrabold text-sm shadow-xl shadow-cyan-500/25 hover:brightness-110 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
+                className="px-6 py-3.5 rounded-2xl bg-[#D5FF72] text-[#211A29] font-extrabold text-sm shadow-xl shadow-[#D5FF72]/20 hover:brightness-105 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap"
               >
                 <span>Start My Journey</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </MagneticButton>
             </div>
           </ScrollReveal>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-[#060919]/85 backdrop-blur-md py-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <footer className="relative z-10 border-t border-[#B9A1E8]/15 bg-[#211A29]/90 backdrop-blur-md py-6 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8E7AAE]">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-200">HACKATHON BUDDY</span>
-            <span aria-hidden="true">·</span>
-            <span>Your Personal Hackathon Universe</span>
+            <span className="font-bold text-[#F8F5F0]">HACKATHON BUDDY</span>
+            <span aria-hidden="true">✦</span>
+            <span>The Creative Hackathon Universe</span>
           </div>
-          <span>AI-Powered Platform for Student Builders</span>
+          <span>AI-Powered Creative Playground for Student Builders</span>
         </div>
       </footer>
     </div>

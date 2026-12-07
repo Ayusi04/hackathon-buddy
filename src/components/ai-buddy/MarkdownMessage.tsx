@@ -30,14 +30,14 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`ic-${keyIdx++}`}
-          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-slate-200/90 dark:bg-white/10 text-purple-700 dark:text-cyan-300 font-mono text-[11px]"
+          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#E2D9EC]/80 dark:bg-[#30253A] text-[#6D4DA8] dark:text-[#D5FF72] font-mono text-[11px]"
         >
           {token.slice(1, -1)}
         </code>
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
       parts.push(
-        <strong key={`b-${keyIdx++}`} className="font-bold text-slate-900 dark:text-white">
+        <strong key={`b-${keyIdx++}`} className="font-bold text-[#211A29] dark:text-[#F8F5F0]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -56,7 +56,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
             href={mdLink[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-cyan-600 dark:text-cyan-400 underline hover:opacity-80 break-all"
+            className="text-[#6D4DA8] dark:text-[#D5FF72] underline hover:opacity-80 break-all"
           >
             {mdLink[1]}
           </a>
@@ -71,7 +71,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
           href={token}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cyan-600 dark:text-cyan-400 underline hover:opacity-80 break-all"
+          className="text-[#6D4DA8] dark:text-[#D5FF72] underline hover:opacity-80 break-all"
         >
           {token}
         </a>
@@ -99,19 +99,19 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
   };
 
   return (
-    <div className="my-2.5 rounded-2xl overflow-hidden border border-slate-700/70 dark:border-cyan-500/25 bg-[#050816] text-slate-100 shadow-lg">
-      <div className="flex items-center justify-between px-3.5 py-2 bg-[#0a1026] border-b border-white/10 text-[10px] font-mono text-slate-400">
+    <div className="my-2.5 rounded-2xl overflow-hidden border border-[#8E7AAE]/40 dark:border-[#B9A1E8]/25 bg-[#211A29] text-[#F8F5F0] shadow-lg">
+      <div className="flex items-center justify-between px-3.5 py-2 bg-[#30253A] border-b border-[#B9A1E8]/15 text-[10px] font-mono text-[#B9A1E8]">
         <div className="flex items-center gap-2">
-          <Terminal className="w-3 h-3 text-cyan-400" />
-          <span className="uppercase text-cyan-300 font-bold tracking-wider">
+          <Terminal className="w-3 h-3 text-[#D5FF72]" />
+          <span className="uppercase text-[#D5FF72] font-bold tracking-wider">
             {language || 'code'}
           </span>
-          <span className="text-slate-500">· {lines.length} line{lines.length === 1 ? '' : 's'}</span>
+          <span className="text-[#8E7AAE]">· {lines.length} line{lines.length === 1 ? '' : 's'}</span>
         </div>
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] text-slate-200 transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#B9A1E8]/15 hover:bg-[#B9A1E8]/25 text-[#F8F5F0] transition-colors cursor-pointer"
         >
           {copied ? (
             <>
@@ -162,7 +162,7 @@ export function MarkdownMessage({ content }: { content: string }) {
 
               if (trimmed.startsWith('### ')) {
                 return (
-                  <h4 key={lineIdx} className="text-xs font-bold text-slate-900 dark:text-cyan-300 pt-1">
+                  <h4 key={lineIdx} className="text-xs font-bold text-[#211A29] dark:text-[#D5FF72] pt-1">
                     {renderInlineFormatting(trimmed.slice(4))}
                   </h4>
                 );
@@ -170,7 +170,7 @@ export function MarkdownMessage({ content }: { content: string }) {
               if (trimmed.startsWith('## ') || trimmed.startsWith('# ')) {
                 const body = trimmed.replace(/^#{1,2}\s+/, '');
                 return (
-                  <h3 key={lineIdx} className="text-[13px] font-extrabold text-slate-900 dark:text-white pt-1">
+                  <h3 key={lineIdx} className="text-[13px] font-extrabold text-[#211A29] dark:text-[#F8F5F0] pt-1">
                     {renderInlineFormatting(body)}
                   </h3>
                 );
@@ -178,7 +178,7 @@ export function MarkdownMessage({ content }: { content: string }) {
               if (/^[-*]\s+/.test(trimmed)) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2 pl-1">
-                    <span className="text-cyan-500 mt-0.5">•</span>
+                    <span className="text-[#6D4DA8] dark:text-[#D5FF72] mt-0.5">•</span>
                     <div className="flex-1">{renderInlineFormatting(trimmed.replace(/^[-*]\s+/, ''))}</div>
                   </div>
                 );
@@ -187,7 +187,7 @@ export function MarkdownMessage({ content }: { content: string }) {
               if (orderedMatch) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2 pl-1">
-                    <span className="text-purple-500 dark:text-purple-400 font-semibold shrink-0">
+                    <span className="text-[#6D4DA8] dark:text-[#B9A1E8] font-semibold shrink-0">
                       {orderedMatch[1]}
                     </span>
                     <div className="flex-1">{renderInlineFormatting(orderedMatch[2])}</div>

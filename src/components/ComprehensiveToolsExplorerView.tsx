@@ -96,14 +96,14 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
       {/* Header */}
       <div className="glass-panel-elevated rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-cyan-500/10 border border-purple-500/30 text-xs font-semibold text-purple-600 dark:text-cyan-300">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B9A1E8]/15 border border-[#B9A1E8]/35 text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72]">
             <Wrench className="w-3.5 h-3.5" />
             <span>Developer Tools & Platform Explorer</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
             The Complete Modern Developer Ecosystem
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] max-w-2xl">
             Where to build, what to use, why to use it, and how to use it. Explore step-by-step setup guides, AI coding agents, frameworks, databases, and deployment cloud hosts.
           </p>
         </div>
@@ -113,7 +113,7 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
           {compareTools.length > 0 && (
             <button
               onClick={() => setShowCompareModal(true)}
-              className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:opacity-90 rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
+              className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               <Scale className="w-4 h-4" />
               <span>Compare Tools ({compareTools.length}/2)</span>
@@ -132,8 +132,8 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isSelected
-                  ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-sm'
-                  : 'glass-panel text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] font-bold shadow-sm'
+                  : 'glass-panel text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
               }`}
             >
               {cat}
@@ -145,13 +145,13 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
       {/* Search Input Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8E7AAE]" />
           <input
             type="text"
             placeholder="Search AI agents, databases, frameworks, free tiers..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full glass-panel rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500"
+            className="w-full glass-panel rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#B9A1E8]"
           />
         </div>
 
@@ -173,7 +173,7 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-purple-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
+                  <span className="text-[11px] font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold uppercase tracking-wider">
                     {tool.category}
                   </span>
                   <div className="flex items-center gap-1">
@@ -239,7 +239,7 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
                 <button
                   onClick={() => setActiveGuideTool(tool)}
-                  className="px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:opacity-90 rounded-xl flex items-center gap-1 cursor-pointer shadow-sm"
+                  className="px-3 py-1.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl flex items-center gap-1 cursor-pointer shadow-sm"
                 >
                   <span>Explore Guide</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -274,18 +274,18 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
             {/* 1. Header Banner */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 text-white flex items-center justify-center font-extrabold text-2xl shadow-lg">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#D5FF72] to-[#B9A1E8] text-[#211A29] flex items-center justify-center font-extrabold text-2xl shadow-lg">
                   {activeGuideTool.name[0]}
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs font-mono text-purple-600 dark:text-cyan-400 font-bold uppercase">
+                  <div className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold uppercase">
                     {activeGuideTool.category}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
                     {activeGuideTool.name}
                   </h2>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    Developed by <strong className="text-slate-800 dark:text-slate-200">{activeGuideTool.guide.developedBy}</strong>
+                  <div className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">
+                    Developed by <strong className="text-[#211A29] dark:text-[#F8F5F0]">{activeGuideTool.guide.developedBy}</strong>
                   </div>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
                 href={activeGuideTool.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 text-xs font-bold text-white bg-cyan-600 dark:bg-cyan-500 hover:opacity-90 rounded-xl flex items-center gap-1.5 shrink-0 shadow-md"
+                className="px-4 py-2.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl flex items-center gap-1.5 shrink-0 shadow-md"
               >
                 <span>Visit Official Website</span>
                 <ExternalLink className="w-4 h-4" />
@@ -362,9 +362,9 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
                   <div key={idx} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
                     <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white">
                       <span>{plan.planName}</span>
-                      <span className="text-cyan-600 dark:text-cyan-400 font-mono">{plan.price}</span>
+                      <span className="text-[#6D4DA8] dark:text-[#D5FF72] font-mono">{plan.price}</span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">{plan.details}</p>
+                    <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">{plan.details}</p>
                   </div>
                 ))}
               </div>
@@ -372,14 +372,14 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
 
             {/* 5. Complete Step-by-Step Setup Tutorial */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1.5">
-                <PlayCircle className="w-4 h-4 text-cyan-500" />
+              <h4 className="text-xs font-bold uppercase text-[#6E5C8A] dark:text-[#B9A1E8] font-mono flex items-center gap-1.5">
+                <PlayCircle className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
                 <span>Step-by-Step Installation & Setup Tutorial</span>
               </h4>
-              <ol className="space-y-2 text-xs text-slate-700 dark:text-slate-300 font-mono">
+              <ol className="space-y-2 text-xs text-[#211A29] dark:text-[#F8F5F0] font-mono">
                 {activeGuideTool.guide.setupTutorial.map((step, idx) => (
-                  <li key={idx} className="bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-bold flex items-center justify-center shrink-0 text-[11px]">
+                  <li key={idx} className="bg-[#F8F5F0] dark:bg-[#211A29] p-3 rounded-xl border border-[#E2D9EC] dark:border-[#B9A1E8]/20 flex items-start gap-3">
+                    <span className="w-5 h-5 rounded-full bg-[#B9A1E8]/20 text-[#6D4DA8] dark:text-[#D5FF72] font-bold flex items-center justify-center shrink-0 text-[11px]">
                       {idx + 1}
                     </span>
                     <span className="pt-0.5">{step}</span>
@@ -391,24 +391,24 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
             {/* 6. How to Use & Code Examples */}
             {activeGuideTool.codeSnippet && (
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between text-xs font-mono text-[#6E5C8A] dark:text-[#B9A1E8]">
                   <span className="font-bold">Practical Code Snippet / Commands</span>
                   <button
                     onClick={() => handleCopy(activeGuideTool.codeSnippet!)}
-                    className="flex items-center gap-1 text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                    className="flex items-center gap-1 text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                   >
                     {copiedSnippet ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedSnippet ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <pre className="p-4 bg-slate-950 text-cyan-300 font-mono text-xs rounded-2xl border border-slate-800 overflow-x-auto">
+                <pre className="p-4 bg-[#211A29] text-[#D5FF72] font-mono text-xs rounded-2xl border border-[#B9A1E8]/25 overflow-x-auto">
                   {activeGuideTool.codeSnippet}
                 </pre>
               </div>
             )}
 
             {/* 7. Beginner-Friendly Project Tutorial */}
-            <div className="bg-gradient-to-br from-purple-900/40 via-slate-900 to-indigo-950 border border-purple-500/30 p-6 rounded-3xl text-white space-y-4">
+            <div className="bg-gradient-to-br from-[#30253A] via-[#211A29] to-[#30253A] border border-[#B9A1E8]/30 p-6 rounded-3xl text-[#F8F5F0] space-y-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono text-purple-300 bg-purple-500/20 px-2 py-0.5 rounded font-bold uppercase">
                   Beginner Project Hands-on
@@ -458,7 +458,7 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
                 <span className="font-bold text-slate-700 dark:text-slate-300">Alternative Platforms: </span>
                 <span>{activeGuideTool.guide.alternatives.join(', ')}</span>
               </div>
-              <div className="font-mono text-purple-600 dark:text-cyan-400">
+              <div className="font-mono text-[#6D4DA8] dark:text-[#D5FF72]">
                 News: {activeGuideTool.guide.latestUpdates}
               </div>
             </div>
@@ -486,7 +486,7 @@ export function ComprehensiveToolsExplorerView({ onOpenAiBuddyWithContext }: Com
               {compareTools.map((t) => (
                 <div key={t.id} className="space-y-4 bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
                   <h4 className="text-lg font-bold text-slate-900 dark:text-white">{t.name}</h4>
-                  <div className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400">{t.category}</div>
+                  <div className="text-[11px] font-mono text-[#6D4DA8] dark:text-[#D5FF72]">{t.category}</div>
                   
                   <div className="space-y-1">
                     <span className="font-bold text-slate-700 dark:text-slate-300">Free Tier:</span>

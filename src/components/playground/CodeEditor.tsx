@@ -147,14 +147,14 @@ export function CodeEditor({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-[380px] rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
+    <div className="flex flex-col h-full min-h-[380px] rounded-xl border border-[#B9A1E8]/20 bg-[#211A29] overflow-hidden">
       {/* Editor Sub-toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-900/90 border-b border-slate-800 text-xs font-mono text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#30253A]/90 border-b border-[#B9A1E8]/20 text-xs font-mono text-[#B9A1E8]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] uppercase">
+          <span className="px-2 py-0.5 rounded bg-[#D5FF72]/15 text-[#D5FF72] border border-[#D5FF72]/35 text-[11px] uppercase">
             {language}
           </span>
-          <span className="truncate text-slate-300 font-semibold">{filename}</span>
+          <span className="truncate text-[#F8F5F0] font-semibold">{filename}</span>
           {errorLineSet.size > 0 && (
             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 text-[10px]">
               <AlertCircle className="w-3 h-3" />
@@ -168,7 +168,7 @@ export function CodeEditor({
             type="button"
             onClick={handleFormat}
             title="Auto-format indentation"
-            className="px-2 py-1 rounded hover:bg-slate-800 text-slate-300 hover:text-cyan-300 flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-2 py-1 rounded hover:bg-[#211A29] text-[#B9A1E8] hover:text-[#D5FF72] flex items-center gap-1 transition-colors cursor-pointer"
           >
             <Wand2 className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Format</span>
@@ -209,12 +209,12 @@ export function CodeEditor({
       </div>
 
       {/* Editor Body with Line Gutter + Highlight Layer + Transparent Textarea */}
-      <div className="relative flex-1 flex min-h-[340px] max-h-[540px] overflow-hidden bg-slate-950">
+      <div className="relative flex-1 flex min-h-[340px] max-h-[540px] overflow-hidden bg-[#211A29]">
         {/* Line Number Gutter */}
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="w-12 shrink-0 select-none overflow-hidden py-4 pr-2 text-right font-mono text-[12px] leading-6 text-slate-500 bg-slate-900/50 border-r border-slate-800/80"
+          className="w-12 shrink-0 select-none overflow-hidden py-4 pr-2 text-right font-mono text-[12px] leading-6 text-[#8E7AAE] bg-[#30253A]/50 border-r border-[#B9A1E8]/20"
         >
           {lines.map((_, idx) => {
             const lineNum = idx + 1;
@@ -278,17 +278,17 @@ export function CodeEditor({
             autoComplete="off"
             autoCorrect="off"
             aria-label={`Code editor for ${filename}`}
-            className="relative z-10 w-full h-full p-4 font-mono text-[13px] leading-6 bg-transparent text-transparent caret-cyan-400 resize-none focus:outline-none whitespace-pre overflow-auto selection:bg-cyan-500/30"
+            className="relative z-10 w-full h-full p-4 font-mono text-[13px] leading-6 bg-transparent text-transparent caret-[#D5FF72] resize-none focus:outline-none whitespace-pre overflow-auto selection:bg-[#B9A1E8]/30"
           />
         </div>
       </div>
 
       {/* Bottom Status Bar */}
-      <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900/80 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+      <div className="flex items-center justify-between px-3 py-1.5 bg-[#30253A]/85 border-t border-[#B9A1E8]/20 text-[11px] font-mono text-[#B9A1E8]">
         <span>
           Ln {cursorInfo.line}, Col {cursorInfo.col} · {lines.length} lines · {code.length} chars
         </span>
-        <span className="text-slate-500">Tab = indent · Shift+Tab = outdent</span>
+        <span className="text-[#8E7AAE]">Tab = indent · Shift+Tab = outdent</span>
       </div>
     </div>
   );

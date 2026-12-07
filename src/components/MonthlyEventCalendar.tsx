@@ -401,7 +401,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
     if (lower.includes('workshop')) return 'text-amber-600 dark:text-amber-300 bg-amber-500/10 border-amber-500/30';
     if (lower.includes('conference') || lower.includes('summit') || lower.includes('academic'))
       return 'text-purple-600 dark:text-purple-300 bg-purple-500/10 border-purple-500/30';
-    if (lower.includes('fest')) return 'text-cyan-600 dark:text-cyan-300 bg-cyan-500/10 border-cyan-500/30';
+    if (lower.includes('fest')) return 'text-[#6D4DA8] dark:text-[#D5FF72] bg-[#B9A1E8]/15 border-[#B9A1E8]/35';
     return 'text-pink-600 dark:text-pink-300 bg-pink-500/10 border-pink-500/30';
   };
 
@@ -409,8 +409,8 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
     const lower = eventType.toLowerCase();
     if (lower.includes('workshop')) return <Wrench className="w-3.5 h-3.5 text-amber-500" />;
     if (lower.includes('conference') || lower.includes('summit') || lower.includes('academic'))
-      return <Building2 className="w-3.5 h-3.5 text-purple-500" />;
-    if (lower.includes('fest')) return <PartyPopper className="w-3.5 h-3.5 text-cyan-500" />;
+      return <Building2 className="w-3.5 h-3.5 text-[#8E7AAE]" />;
+    if (lower.includes('fest')) return <PartyPopper className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />;
     return <Trophy className="w-3.5 h-3.5 text-pink-500" />;
   };
 
@@ -425,8 +425,8 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
       <div className="glass-panel-elevated p-5 sm:p-6 rounded-3xl space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-bold text-cyan-600 dark:text-cyan-300">
-              <CalendarIcon className="w-4 h-4 text-cyan-500" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B9A1E8]/15 border border-[#B9A1E8]/35 text-xs font-bold text-[#6D4DA8] dark:text-[#D5FF72]">
+              <CalendarIcon className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
               <span>TECH EVENT CALENDAR & DEADLINE PLANNER</span>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -451,7 +451,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
                 setCustomDeadline(selectedYMD);
                 setShowAddModal(true);
               }}
-              className="px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:opacity-90 rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Event / Date</span>
@@ -523,7 +523,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
                 placeholder="Filter calendar events..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-slate-200 focus:outline-none focus:border-cyan-500 w-44 sm:w-52"
+                className="bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#B9A1E8] w-44 sm:w-52"
               />
             </div>
 
@@ -597,20 +597,20 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
                   onClick={() => setSelectedDate(dateObj)}
                   className={`min-h-[115px] p-1.5 flex flex-col justify-between transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-purple-500/10 ring-2 ring-inset ring-purple-500'
+                      ? 'bg-[#B9A1E8]/15 ring-2 ring-inset ring-[#B9A1E8]'
                       : isToday
-                      ? 'bg-cyan-500/5 ring-1 ring-inset ring-cyan-500/50'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-950/60'
+                      ? 'bg-[#D5FF72]/10 ring-1 ring-inset ring-[#D5FF72]/60'
+                      : 'hover:bg-[#F8F5F0] dark:hover:bg-[#211A29]/60'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span
                       className={`text-xs font-bold font-mono px-1.5 py-0.5 rounded ${
                         isToday
-                          ? 'bg-cyan-500 text-white font-extrabold'
+                          ? 'bg-[#D5FF72] text-[#211A29] font-extrabold'
                           : isSelected
-                          ? 'bg-purple-600 text-white font-extrabold'
-                          : 'text-slate-700 dark:text-slate-300'
+                          ? 'bg-[#B9A1E8] text-[#211A29] font-extrabold'
+                          : 'text-[#211A29] dark:text-[#F8F5F0]'
                       }`}
                     >
                       {dateObj.getDate()}
@@ -649,7 +649,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
                     })}
 
                     {dayMatches.length > 3 && (
-                      <span className="text-[9px] font-mono text-cyan-600 dark:text-cyan-400 font-bold block pl-1">
+                      <span className="text-[9px] font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold block pl-1">
                         +{dayMatches.length - 3} more on {dateObj.getDate()} {dateObj.toLocaleDateString('en-US', { month: 'short' })}
                       </span>
                     )}
@@ -674,25 +674,25 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
               <div
                 key={cellYMD}
                 onClick={() => setSelectedDate(dateObj)}
-                className={`bg-white dark:bg-slate-900 border rounded-2xl p-3 flex flex-col space-y-3 min-h-[260px] cursor-pointer transition-all ${
+                className={`bg-white dark:bg-[#30253A] border rounded-2xl p-3 flex flex-col space-y-3 min-h-[260px] cursor-pointer transition-all ${
                   isSelected
-                    ? 'border-purple-500 ring-2 ring-purple-500/30'
+                    ? 'border-[#B9A1E8] ring-2 ring-[#B9A1E8]/30'
                     : isToday
-                    ? 'border-cyan-500/60'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'border-[#D5FF72]/70'
+                    : 'border-[#E2D9EC] dark:border-[#B9A1E8]/20 hover:border-[#B9A1E8]/40'
                 }`}
               >
-                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                <div className="flex items-center justify-between border-b border-[#E2D9EC] dark:border-[#B9A1E8]/20 pb-2">
                   <div>
-                    <div className="text-[11px] font-mono uppercase text-slate-500 dark:text-slate-400">
+                    <div className="text-[11px] font-mono uppercase text-[#6E5C8A] dark:text-[#B9A1E8]">
                       {dateObj.toLocaleDateString('en-US', { weekday: 'short' })}
                     </div>
-                    <div className={`text-lg font-extrabold font-mono ${isToday ? 'text-cyan-500' : 'text-slate-900 dark:text-white'}`}>
+                    <div className={`text-lg font-extrabold font-mono ${isToday ? 'text-[#6D4DA8] dark:text-[#D5FF72]' : 'text-[#211A29] dark:text-[#F8F5F0]'}`}>
                       {dateObj.getDate()} {dateObj.toLocaleDateString('en-US', { month: 'short' })}
                     </div>
                   </div>
                   {isToday && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D5FF72] text-[#211A29]">
                       Today
                     </span>
                   )}
@@ -812,7 +812,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
                         </div>
                         {ev.eventTiming && (
                           <div className="flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
+                            <Clock className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72] shrink-0" />
                             <span>{ev.eventTiming}</span>
                           </div>
                         )}
@@ -875,8 +875,8 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
       {/* VIEW MODE 3: AGENDA LIST VIEW */}
       {viewMode === 'agenda' && (
         <div className="space-y-4">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="w-4 h-4 text-cyan-500" />
+          <h3 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-2">
+            <Clock className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
             <span>Chronological Event Schedule & Deadlines ({sortedAgendaEvents.length})</span>
           </h3>
 
@@ -894,7 +894,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
               return (
                 <div
                   key={ev.id}
-                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm hover:border-cyan-500/50 transition-all"
+                  className="bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm hover:border-[#B9A1E8]/50 transition-all"
                 >
                   <div className="space-y-2 flex-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -983,8 +983,8 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
             </button>
 
             <div className="space-y-1.5 pr-6">
-              <div className="flex items-center gap-2 text-xs font-bold text-cyan-600 dark:text-cyan-400">
-                <CalendarIcon className="w-4 h-4 text-cyan-500" />
+              <div className="flex items-center gap-2 text-xs font-bold text-[#6D4DA8] dark:text-[#D5FF72]">
+                <CalendarIcon className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
                 <span>COMPLETE EVENT SCHEDULE & TIMELINE</span>
               </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">{selectedCalendarEvent.title}</h3>
@@ -1096,7 +1096,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
                   href={selectedCalendarEvent.officialLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 rounded-xl hover:opacity-90 flex items-center gap-1 cursor-pointer shadow-md"
+                  className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] rounded-xl hover:opacity-90 flex items-center gap-1 cursor-pointer shadow-md"
                 >
                   <span>Go to Official Page</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -1112,18 +1112,18 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleAddCustomEvent}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-2xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl max-h-[90vh] overflow-y-auto"
           >
             <button
               type="button"
               onClick={() => setShowAddModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+              className="absolute top-4 right-4 text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-cyan-500 font-bold text-xs">
+              <div className="flex items-center gap-2 text-[#6D4DA8] dark:text-[#D5FF72] font-bold text-xs">
                 <CalendarIcon className="w-4 h-4" />
                 <span>ADD EVENT TO CALENDAR</span>
               </div>
@@ -1250,7 +1250,7 @@ export function MonthlyEventCalendar({ techEvents, wbEvents }: MonthlyEventCalen
 
             <button
               type="submit"
-              className="w-full py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:opacity-90 rounded-xl cursor-pointer shadow-md"
+              className="w-full py-2.5 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl cursor-pointer shadow-md"
             >
               Add Event to Calendar
             </button>

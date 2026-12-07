@@ -1,9 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
   CheckCircle, Play, Code2, AlertTriangle, BookOpen, Download, 
   Terminal, ExternalLink, ChevronRight, CheckCircle2, RotateCcw, Sparkles,
-  Zap, Copy, Check, ShieldAlert, Lightbulb, FileText, Video, Search, X, Lock, Unlock, Award, ArrowRight, Wrench, CheckSquare, Square
+  Zap, Copy, Check, ShieldAlert, Lightbulb, FileText, Video, Search, X, Lock, Unlock, Award, ArrowRight, Wrench, CheckSquare, Square, Star
 } from 'lucide-react';
 import { LEARNING_PATHS } from '../data/learningPaths';
 import { LearningPath, Lesson, Level, ShortNote, VideoLecture } from '../types';
@@ -17,6 +17,18 @@ import {
   saveCompletedMissionTasks,
   saveManualStageIds,
 } from '../data/hackathonJourney';
+import { MagneticButton } from './ui/MotionPrimitives';
+
+const CELEBRATION_SPARKS = [
+  { x: -75, y: -42, color: '#D5FF72', size: 'w-2.5 h-2.5' },
+  { x: 68, y: -48, color: '#B9A1E8', size: 'w-2 h-2' },
+  { x: -38, y: -68, color: '#F8F5F0', size: 'w-2 h-2' },
+  { x: 34, y: -64, color: '#D5FF72', size: 'w-3 h-3' },
+  { x: 96, y: -18, color: '#B9A1E8', size: 'w-2 h-2' },
+  { x: -95, y: -12, color: '#D5FF72', size: 'w-2 h-2' },
+  { x: 0, y: -74, color: '#D5FF72', size: 'w-2.5 h-2.5' },
+  { x: 54, y: -22, color: '#8E7AAE', size: 'w-2 h-2' },
+];
 
 interface AcademyViewProps {
   initialPathId?: string;
@@ -25,6 +37,7 @@ interface AcademyViewProps {
 }
 
 export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigateTab }: AcademyViewProps) {
+  const prefersReduced = useReducedMotion();
   const { firebaseUser } = useAuth();
   const uid = firebaseUser?.uid || '';
   const [selectedPath, setSelectedPath] = useState<LearningPath>(
@@ -226,108 +239,155 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Academy Header */}
-      <div className="border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Gamified Build Journey &amp; Learning Roadmap</span>
+            <span>Gamified Adventure Map &amp; Learning Roadmap</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight font-display">
             From Confusion to Live Hackathon Launch
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            Complete the 9 step-by-step Missions below to earn XP and build your hackathon project, then dive into dedicated technology tracks.
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] max-w-2xl">
+            Complete the 9 step-by-step Missions on your adventure map to earn XP and build your hackathon project, then dive into dedicated technology tracks.
           </p>
         </div>
 
         <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-panel shrink-0">
-          <Award className="w-5 h-5 text-emerald-400" />
+          <Award className="w-5 h-5 text-[#6D4DA8] dark:text-[#D5FF72]" />
           <div>
-            <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">
+            <div className="text-sm font-extrabold font-mono text-[#211A29] dark:text-[#F8F5F0] tabular-nums">
               {totalXp} XP · {journeyPercent}%
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">
               {completedStagesSet.size}/{HACKATHON_STAGES.length} Missions Completed
             </div>
           </div>
         </div>
       </div>
 
-      {/* Gamified 9-Mission Hackathon Build Map */}
-      <section className="glass-panel-elevated rounded-3xl p-5 sm:p-7 space-y-6">
+      {/* Gamified 9-Mission Hackathon Adventure Map */}
+      <section className="glass-panel-elevated rounded-3xl p-5 sm:p-7 space-y-6 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              9-Mission Hackathon Build Journey
+            <h2 className="text-lg font-extrabold text-[#211A29] dark:text-[#F8F5F0] font-display">
+              9-Mission Hackathon Adventure Map
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">
               Select any mission node to inspect its beginner guide, recommended tools, practical checklist, and matching workspace.
             </p>
           </div>
-          <div className="w-full sm:w-56 bg-slate-200 dark:bg-white/10 h-2.5 rounded-full overflow-hidden">
+          <div className="w-full sm:w-56 bg-[#8E7AAE]/20 dark:bg-[#211A29] h-3 rounded-full overflow-hidden border border-[#B9A1E8]/20">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${journeyPercent}%` }}
-              transition={{ duration: 0.45 }}
-              className="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 rounded-full"
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] rounded-full"
             />
           </div>
         </div>
 
-        {/* Connected 9-Mission Node Rail */}
-        <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 relative">
-          {HACKATHON_STAGES.map((stage, idx) => {
-            const isDone = completedStagesSet.has(stage.id);
-            const isSelected = stage.id === selectedStage.id;
-            const prevDone = idx === 0 || completedStagesSet.has(HACKATHON_STAGES[idx - 1].id);
-            const isUnlocked = isDone || prevDone || idx <= 2;
+        {/* Connected 9-Mission Adventure Node Rail with Animated SVG Winding Path */}
+        <div className="relative pt-2">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 900 56"
+            preserveAspectRatio="none"
+            className="hidden lg:block absolute top-1/2 -translate-y-1/2 left-4 right-4 w-[calc(100%-2rem)] h-12 pointer-events-none z-0"
+          >
+            <path
+              d="M 20 28 C 110 8, 160 48, 250 28 C 340 8, 390 48, 480 28 C 570 8, 620 48, 710 28 C 780 12, 835 36, 880 28"
+              fill="none"
+              stroke="#8E7AAE"
+              strokeOpacity="0.3"
+              strokeWidth="3"
+              strokeDasharray="6 6"
+            />
+            <motion.path
+              d="M 20 28 C 110 8, 160 48, 250 28 C 340 8, 390 48, 480 28 C 570 8, 620 48, 710 28 C 780 12, 835 36, 880 28"
+              fill="none"
+              stroke="#D5FF72"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              initial={prefersReduced ? false : { pathLength: 0 }}
+              animate={{ pathLength: Math.max(0.08, journeyPercent / 100) }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            />
+          </svg>
 
-            return (
-              <motion.button
-                key={stage.id}
-                type="button"
-                whileHover={{ y: -2 }}
-                onClick={() => setSelectedStageId(stage.id)}
-                className={`relative p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
-                  isSelected
-                    ? 'bg-gradient-to-br from-violet-600/20 to-cyan-500/20 border-cyan-400 shadow-lg shadow-cyan-500/15 ring-1 ring-cyan-400/40'
-                    : isDone
-                    ? 'bg-emerald-500/12 border-emerald-500/40'
-                    : isUnlocked
-                    ? 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 hover:border-cyan-400/40'
-                    : 'bg-slate-100/80 dark:bg-white/[0.02] border-slate-200/70 dark:border-white/5 opacity-60'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400">
-                    0{stage.order}
-                  </span>
-                  {isDone ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : isUnlocked ? (
-                    <Unlock className="w-3 h-3 text-violet-400" />
-                  ) : (
-                    <Lock className="w-3 h-3 text-slate-400" />
-                  )}
-                </div>
-                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                  {stage.shortTitle}
-                </div>
-                <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                  {isDone ? 'Completed' : isUnlocked ? `+${stage.xp} XP` : 'Locked'}
-                </div>
-              </motion.button>
-            );
-          })}
+          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 relative z-10">
+            {HACKATHON_STAGES.map((stage, idx) => {
+              const isDone = completedStagesSet.has(stage.id);
+              const isSelected = stage.id === selectedStage.id;
+              const prevDone = idx === 0 || completedStagesSet.has(HACKATHON_STAGES[idx - 1].id);
+              const isUnlocked = isDone || prevDone || idx <= 2;
+
+              return (
+                <motion.button
+                  key={stage.id}
+                  type="button"
+                  whileHover={prefersReduced ? undefined : { y: -3 }}
+                  onClick={() => setSelectedStageId(stage.id)}
+                  className={`relative p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 backdrop-blur-md ${
+                    isSelected
+                      ? 'bg-[#30253A] text-[#F8F5F0] border-[#D5FF72] shadow-lg shadow-[#D5FF72]/20 ring-2 ring-[#D5FF72]/45'
+                      : isDone
+                      ? 'bg-[#D5FF72]/20 border-[#D5FF72]/60 text-[#211A29] dark:text-[#D5FF72]'
+                      : isUnlocked
+                      ? 'bg-[#F8F5F0]/90 dark:bg-[#211A29]/85 border-[#8E7AAE]/30 dark:border-[#B9A1E8]/20 hover:border-[#D5FF72]/50 text-[#211A29] dark:text-[#F8F5F0]'
+                      : 'bg-[#F8F5F0]/60 dark:bg-[#211A29]/45 border-[#8E7AAE]/20 dark:border-[#B9A1E8]/10 opacity-60 text-[#6E5C8A] dark:text-[#8E7AAE]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`text-[10px] font-mono font-bold ${
+                        isSelected
+                          ? 'text-[#D5FF72]'
+                          : isDone
+                          ? 'text-[#211A29] dark:text-[#D5FF72]'
+                          : 'text-[#6D4DA8] dark:text-[#B9A1E8]'
+                      }`}
+                    >
+                      0{stage.order}
+                    </span>
+                    <motion.span
+                      animate={
+                        isSelected && !prefersReduced
+                          ? { y: [0, -3, 0] }
+                          : undefined
+                      }
+                      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                    >
+                      {isDone ? (
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#30253A] dark:text-[#D5FF72]" />
+                      ) : isUnlocked ? (
+                        <Unlock className={`w-3 h-3 ${isSelected ? 'text-[#D5FF72]' : 'text-[#8E7AAE]'}`} />
+                      ) : (
+                        <Lock className="w-3 h-3 text-[#8E7AAE]" />
+                      )}
+                    </motion.span>
+                  </div>
+                  <div className="text-xs font-bold truncate">{stage.shortTitle}</div>
+                  <div
+                    className={`text-[10px] font-mono ${
+                      isSelected ? 'text-[#B9A1E8]' : 'text-[#6E5C8A] dark:text-[#8E7AAE]'
+                    }`}
+                  >
+                    {isDone ? 'Badge Earned' : isUnlocked ? `+${stage.xp} XP` : 'Locked'}
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Rich Mission Inspector Card */}
         <motion.div
           key={selectedStage.id}
-          initial={{ opacity: 0, y: 6 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="rounded-2xl bg-slate-50/90 dark:bg-[#080d22]/90 border border-slate-200 dark:border-white/10 p-6 space-y-6 relative overflow-hidden"
+          className="rounded-2xl bg-[#F8F5F0]/90 dark:bg-[#211A29]/90 border border-[#8E7AAE]/30 dark:border-[#B9A1E8]/20 p-6 space-y-6 relative overflow-hidden"
         >
           <AnimatePresence>
             {justCompletedStageId === selectedStage.id && (
@@ -335,19 +395,35 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                 initial={{ opacity: 0, y: -10, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-cyan-500/15 to-violet-500/20 border border-emerald-400/40 flex items-center justify-between gap-3"
+                className="relative p-4 rounded-2xl bg-gradient-to-r from-[#D5FF72]/25 via-[#B9A1E8]/20 to-[#30253A]/30 border border-[#D5FF72]/60 flex items-center justify-between gap-3 overflow-visible"
               >
-                <div className="flex items-center gap-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-200">
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
+                {/* Acid Lime + Lavender Celebration Particle Burst */}
+                {!prefersReduced && (
+                  <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2">
+                    {CELEBRATION_SPARKS.map((spark, i) => (
+                      <motion.span
+                        key={i}
+                        initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                        animate={{ x: spark.x, y: spark.y, scale: [0, 1.3, 0], opacity: [1, 1, 0] }}
+                        transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: i * 0.03 }}
+                        style={{ backgroundColor: spark.color }}
+                        className={`absolute rounded-full ${spark.size}`}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex items-center gap-2.5 text-xs font-bold text-[#211A29] dark:text-[#D5FF72]">
+                  <Star className="w-4 h-4 fill-current shrink-0" />
                   <span>
-                    Mission 0{selectedStage.order} completed! +{selectedStage.xp} XP unlocked.
+                    Mission 0{selectedStage.order} completed! +{selectedStage.xp} XP &amp; badge unlocked.
                   </span>
                 </div>
                 {selectedStageIdx < HACKATHON_STAGES.length - 1 && (
                   <button
                     type="button"
                     onClick={() => setSelectedStageId(HACKATHON_STAGES[selectedStageIdx + 1].id)}
-                    className="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-[11px] font-bold cursor-pointer whitespace-nowrap"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#D5FF72] text-[#211A29] text-[11px] font-extrabold cursor-pointer whitespace-nowrap shadow-md"
                   >
                     Next Mission →
                   </button>
@@ -359,69 +435,68 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
             <div className="space-y-3 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-                <span className="text-cyan-600 dark:text-cyan-400 font-bold">
+                <span className="text-[#6D4DA8] dark:text-[#D5FF72] font-bold">
                   MISSION 0{selectedStage.order}
                 </span>
-                <span className="text-slate-400">·</span>
-                <span className="text-violet-600 dark:text-violet-300">
+                <span className="text-[#8E7AAE]">✦</span>
+                <span className="text-[#6D4DA8] dark:text-[#B9A1E8]">
                   +{selectedStage.xp} XP
                 </span>
-                <span className="text-slate-400">·</span>
-                <span className={selectedStageDone ? 'text-emerald-500 font-semibold' : selectedStageUnlocked ? 'text-cyan-500 font-semibold' : 'text-slate-400'}>
-                  {selectedStageDone ? 'Completed' : selectedStageUnlocked ? 'Active / Unlocked' : 'Upcoming (Complete earlier mission to unlock)'}
+                <span className="text-[#8E7AAE]">✦</span>
+                <span className={selectedStageDone ? 'text-[#4D7C0F] dark:text-[#D5FF72] font-semibold' : selectedStageUnlocked ? 'text-[#6D4DA8] dark:text-[#B9A1E8] font-semibold' : 'text-[#8E7AAE]'}>
+                  {selectedStageDone ? 'Badge Unlocked' : selectedStageUnlocked ? 'Active / Unlocked' : 'Upcoming (Complete earlier mission to unlock)'}
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight font-display">
                 {selectedStage.order.toString().padStart(2, '0')}. {selectedStage.title}{' '}
-                <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
+                <span className="text-base font-semibold text-[#6E5C8A] dark:text-[#B9A1E8]">
                   — {selectedStage.subtitle}
                 </span>
               </h3>
 
-              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <p className="text-sm text-[#30253A] dark:text-[#F8F5F0]/90 leading-relaxed">
                 {selectedStage.intro}
               </p>
 
-              <div className="p-4 rounded-2xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 space-y-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#30253A]/75 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 space-y-1">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#6D4DA8] dark:text-[#D5FF72]">
                   Beginner Explanation
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#30253A] dark:text-[#B9A1E8] leading-relaxed">
                   {selectedStage.beginnerExplanation}
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap lg:flex-col items-stretch gap-2.5 shrink-0 lg:w-56">
-              <button
-                type="button"
+              <MagneticButton
                 onClick={() => toggleStageComplete(selectedStage.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+                className={`px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
                   selectedStageDone
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
-                    : 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:brightness-110'
+                    ? 'bg-[#D5FF72]/25 text-[#211A29] dark:text-[#D5FF72] border border-[#D5FF72]/60'
+                    : 'bg-[#D5FF72] text-[#211A29] hover:brightness-105 shadow-md shadow-[#D5FF72]/15'
                 }`}
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{selectedStageDone ? 'Mission Completed' : 'Mark as Complete'}</span>
-              </button>
+              </MagneticButton>
 
               {onNavigateTab && (
                 <button
                   type="button"
                   onClick={() => onNavigateTab(selectedStage.recommendedTab)}
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap hover:brightness-110"
+                  className="px-4 py-2.5 rounded-xl bg-[#30253A] hover:bg-[#3E304B] border border-[#B9A1E8]/30 text-[#F8F5F0] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <span>Open Workspace</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#D5FF72]" />
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => onOpenAiBuddyWithContext(selectedStage.aiPrompt)}
-                className="px-4 py-2.5 rounded-xl bg-violet-500/10 border border-violet-400/30 text-violet-700 dark:text-violet-300 text-xs font-semibold hover:bg-violet-500/20 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="px-4 py-2.5 rounded-xl bg-[#B9A1E8]/15 border border-[#B9A1E8]/35 text-[#30253A] dark:text-[#B9A1E8] text-xs font-semibold hover:bg-[#B9A1E8]/25 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Ask AI Buddy</span>
@@ -430,19 +505,19 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
           </div>
 
           {/* Step-by-step instructions, Interactive Tasks, Tools & Resources */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2 border-t border-slate-200 dark:border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2 border-t border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15">
             {/* Step-by-Step Instructions */}
             <div className="lg:col-span-5 space-y-2.5">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE]">
                 Step-by-Step Instructions
               </div>
               <ol className="space-y-2">
                 {selectedStage.steps.map((stepText, idx) => (
                   <li
                     key={stepText}
-                    className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
+                    className="flex items-start gap-2.5 text-xs text-[#30253A] dark:text-[#F8F5F0]/90 leading-relaxed"
                   >
-                    <span className="w-5 h-5 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 font-mono font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-lg bg-[#B9A1E8]/25 text-[#30253A] dark:text-[#D5FF72] font-mono font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
                     <span>{stepText}</span>
@@ -453,7 +528,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
 
             {/* Interactive Practical Tasks */}
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE]">
                 Practical Tasks Checklist
               </div>
               <div className="space-y-2">
@@ -466,14 +541,14 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                       onClick={() => toggleTaskComplete(task.id)}
                       className={`w-full text-left p-3 rounded-xl border text-xs flex items-start gap-2.5 cursor-pointer transition-colors ${
                         checked
-                          ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-800 dark:text-emerald-200'
-                          : 'bg-white dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-cyan-400/40'
+                          ? 'bg-[#D5FF72]/20 border-[#D5FF72]/60 text-[#211A29] dark:text-[#D5FF72]'
+                          : 'bg-white dark:bg-[#30253A]/60 border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 text-[#30253A] dark:text-[#B9A1E8] hover:border-[#D5FF72]/50'
                       }`}
                     >
                       {checked ? (
-                        <CheckSquare className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckSquare className="w-4 h-4 text-[#30253A] dark:text-[#D5FF72] shrink-0 mt-0.5" />
                       ) : (
-                        <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                        <Square className="w-4 h-4 text-[#8E7AAE] shrink-0 mt-0.5" />
                       )}
                       <span className={checked ? 'line-through opacity-85' : ''}>{task.label}</span>
                     </button>
@@ -485,16 +560,16 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
             {/* Recommended Tools & Learning Resources */}
             <div className="lg:col-span-3 space-y-3">
               <div>
-                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE] mb-2">
                   Recommended Tools
                 </div>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-[#30253A] dark:text-[#F8F5F0]">
                   {selectedStage.recommendedTools.map((tool) => (
                     <span
                       key={tool}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-white/[0.06] border border-slate-300/60 dark:border-white/10"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#30253A] border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20"
                     >
-                      <Wrench className="w-3 h-3 text-cyan-400" />
+                      <Wrench className="w-3 h-3 text-[#6D4DA8] dark:text-[#D5FF72]" />
                       {tool}
                     </span>
                   ))}
@@ -502,7 +577,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
               </div>
 
               <div>
-                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE] mb-2">
                   Learning Resources
                 </div>
                 <div className="space-y-1.5">
@@ -521,7 +596,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                           onNavigateTab(res.tab);
                         }
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/10 text-xs font-semibold text-cyan-700 dark:text-cyan-300 flex items-center justify-between gap-2 cursor-pointer"
+                      className="w-full text-left px-3 py-2 rounded-xl bg-white dark:bg-[#30253A]/80 hover:border-[#D5FF72]/50 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] flex items-center justify-between gap-2 cursor-pointer"
                     >
                       <span className="truncate">{res.label}</span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -547,12 +622,12 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
               }}
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-gradient-to-br from-purple-600 to-cyan-600 text-white border-cyan-400 shadow-lg shadow-cyan-500/15'
-                  : 'glass-panel text-slate-700 dark:text-slate-300 hover:border-cyan-400/40'
+                  ? 'bg-[#D5FF72] text-[#211A29] border-[#D5FF72] shadow-lg shadow-[#D5FF72]/20'
+                  : 'glass-panel text-[#211A29] dark:text-[#F8F5F0] hover:border-[#D5FF72]/50'
               }`}
             >
               <span className="text-xs font-bold line-clamp-1">{path.title}</span>
-              <span className={`text-[10px] font-mono mt-1 ${isSelected ? 'text-cyan-100' : 'text-slate-500 dark:text-slate-400'}`}>
+              <span className={`text-[10px] font-mono mt-1 ${isSelected ? 'text-[#211A29]/80 font-bold' : 'text-[#6E5C8A] dark:text-[#8E7AAE]'}`}>
                 {path.lessons.length} Lessons
               </span>
             </button>
@@ -565,36 +640,36 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{selectedPath.title}</h2>
-              <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 rounded">
+              <h2 className="text-2xl font-bold text-[#211A29] dark:text-[#F8F5F0] font-display">{selectedPath.title}</h2>
+              <span className="text-xs font-mono text-[#6D4DA8] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15 border border-[#D5FF72]/50 px-2.5 py-0.5 rounded">
                 Path Track
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#6E5C8A] dark:text-[#B9A1E8] max-w-3xl leading-relaxed">
               {selectedPath.fullIntro}
             </p>
           </div>
 
           {/* Progress gauge */}
-          <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-4 rounded-xl min-w-[200px] space-y-2 text-right">
+          <div className="bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 p-4 rounded-xl min-w-[200px] space-y-2 text-right">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-500 dark:text-slate-400">Path Progress</span>
-              <span className="font-mono text-cyan-600 dark:text-cyan-400 font-bold">{pathProgressPercent}%</span>
+              <span className="text-[#6E5C8A] dark:text-[#8E7AAE]">Path Progress</span>
+              <span className="font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold">{pathProgressPercent}%</span>
             </div>
-            <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-[#8E7AAE]/20 dark:bg-[#30253A] h-2 rounded-full overflow-hidden">
               <div
-                className="bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 h-full transition-all duration-500 rounded-full"
+                className="bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] h-full transition-all duration-500 rounded-full"
                 style={{ width: `${pathProgressPercent}%` }}
               />
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] font-mono">
               {selectedPath.lessons.filter((l) => completedLessons.includes(l.id)).length} / {selectedPath.lessons.length} Lessons Finished
             </div>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
+        <div className="flex items-center gap-2 border-b border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 pb-2 overflow-x-auto">
           {[
             { id: 'lessons', label: 'Lessons & Exercises' },
             { id: 'youtube', label: '🎥 YouTube Video Lectures' },
@@ -609,8 +684,8 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-[#D5FF72] text-[#211A29] font-extrabold'
+                  : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0] hover:bg-[#B9A1E8]/15'
               }`}
             >
               {tab.label}
@@ -625,15 +700,15 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span>Modules</span>
-                <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-lg border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-1 bg-[#F8F5F0] dark:bg-[#211A29] p-1 rounded-lg border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20">
                   {['All', 'Beginner', 'Intermediate', 'Advanced'].map((lvl) => (
                     <button
                       key={lvl}
                       onClick={() => setLevelFilter(lvl as any)}
                       className={`px-2 py-0.5 text-[10px] rounded transition-colors ${
                         levelFilter === lvl
-                          ? 'bg-cyan-500/20 text-cyan-700 dark:text-cyan-300'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          ? 'bg-[#D5FF72] text-[#211A29] font-bold'
+                          : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
                       }`}
                     >
                       {lvl}
@@ -653,8 +728,8 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                       onClick={() => setSelectedLesson(lesson)}
                       className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-start gap-3 ${
                         isSelected
-                          ? 'bg-slate-100 dark:bg-slate-800/90 border-cyan-500 text-slate-900 dark:text-white shadow-sm'
-                          : 'bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50'
+                          ? 'bg-[#B9A1E8]/20 dark:bg-[#30253A] border-[#D5FF72] text-[#211A29] dark:text-[#F8F5F0] shadow-sm'
+                          : 'bg-[#F8F5F0] dark:bg-[#211A29]/60 border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 text-[#30253A] dark:text-[#B9A1E8] hover:border-[#D5FF72]/50'
                       }`}
                     >
                       <button
@@ -663,18 +738,18 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                           toggleLessonComplete(lesson.id);
                         }}
                         className={`mt-0.5 shrink-0 ${
-                          isDone ? 'text-emerald-500' : 'text-slate-400 dark:text-slate-600 hover:text-slate-600'
+                          isDone ? 'text-[#4D7C0F] dark:text-[#D5FF72]' : 'text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#D5FF72]'
                         }`}
                       >
                         <CheckCircle2 className="w-4 h-4" />
                       </button>
 
                       <div className="space-y-1 flex-1">
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="flex items-center justify-between text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">
                           <span>{lesson.level}</span>
                           <span className="font-mono">{lesson.duration}</span>
                         </div>
-                        <h4 className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">{lesson.title}</h4>
+                        <h4 className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] line-clamp-1">{lesson.title}</h4>
                       </div>
                     </div>
                   );
@@ -683,19 +758,19 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
             </div>
 
             {/* Main Lesson Viewer */}
-            <div className="lg:col-span-8 space-y-6 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div className="lg:col-span-8 space-y-6 bg-[#F8F5F0] dark:bg-[#211A29]/85 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 rounded-xl p-6">
+              <div className="flex items-center justify-between border-b border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 pb-4">
                 <div>
-                  <div className="text-xs text-cyan-600 dark:text-cyan-400 font-mono">
+                  <div className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] font-mono">
                     {selectedLesson.level} Level · {selectedLesson.duration}
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1">{selectedLesson.title}</h3>
+                  <h3 className="text-xl font-bold text-[#211A29] dark:text-[#F8F5F0] mt-1 font-display">{selectedLesson.title}</h3>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setActiveTab('youtube')}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-600/10 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-600/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#B9A1E8]/20 text-[#30253A] dark:text-[#B9A1E8] border border-[#B9A1E8]/40 hover:bg-[#B9A1E8]/30 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Video className="w-3.5 h-3.5" />
                     <span>Watch Video Lectures</span>
@@ -705,8 +780,8 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                     onClick={() => toggleLessonComplete(selectedLesson.id)}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all flex items-center gap-1.5 cursor-pointer ${
                       completedLessons.includes(selectedLesson.id)
-                        ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+                        ? 'bg-[#D5FF72]/25 text-[#211A29] dark:text-[#D5FF72] border-[#D5FF72]/60'
+                        : 'bg-white dark:bg-[#30253A] text-[#30253A] dark:text-[#F8F5F0] border-[#8E7AAE]/30 dark:border-[#B9A1E8]/20'
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -717,22 +792,22 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                 </div>
               </div>
 
-              <div className="prose prose-xs sm:prose-sm max-w-none text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line font-sans">
+              <div className="prose prose-xs sm:prose-sm max-w-none text-[#30253A] dark:text-[#F8F5F0]/90 leading-relaxed whitespace-pre-line font-sans">
                 {selectedLesson.contentMarkdown}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4 rounded-lg text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white dark:bg-[#30253A]/70 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 p-4 rounded-lg text-xs">
                 <div>
-                  <span className="text-slate-500 dark:text-slate-400 font-semibold">Prerequisites:</span>
-                  <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 mt-1 space-y-0.5">
+                  <span className="text-[#6E5C8A] dark:text-[#B9A1E8] font-semibold">Prerequisites:</span>
+                  <ul className="list-disc list-inside text-[#30253A] dark:text-[#F8F5F0] mt-1 space-y-0.5">
                     {selectedLesson.prerequisites.map((p, i) => (
                       <li key={i}>{p}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <span className="text-slate-500 dark:text-slate-400 font-semibold">Required Tools:</span>
-                  <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 mt-1 space-y-0.5">
+                  <span className="text-[#6E5C8A] dark:text-[#B9A1E8] font-semibold">Required Tools:</span>
+                  <ul className="list-disc list-inside text-[#30253A] dark:text-[#F8F5F0] mt-1 space-y-0.5">
                     {selectedLesson.requiredTools.map((t, i) => (
                       <li key={i}>{t}</li>
                     ))}
@@ -741,31 +816,31 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
               </div>
 
               {selectedLesson.exercise && (
-                <div className="border border-cyan-500/30 rounded-xl p-5 bg-white dark:bg-slate-900/90 space-y-4">
+                <div className="border border-[#B9A1E8]/40 rounded-xl p-5 bg-white dark:bg-[#30253A]/85 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Code2 className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <Code2 className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
+                      <h4 className="text-sm font-bold text-[#211A29] dark:text-[#F8F5F0]">
                         Practical Exercise: {selectedLesson.exercise.title}
                       </h4>
                     </div>
                     <button
                       onClick={() => onOpenAiBuddyWithContext(`Lesson: ${selectedLesson.title}, Exercise: ${selectedLesson.exercise?.title}`)}
-                      className="text-xs text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Ask AI for Help</span>
                     </button>
                   </div>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-300">{selectedLesson.exercise.description}</p>
+                  <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">{selectedLesson.exercise.description}</p>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-950 px-3 py-1.5 rounded-t-lg border border-slate-200 dark:border-slate-800">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#6E5C8A] dark:text-[#B9A1E8] bg-[#F8F5F0] dark:bg-[#211A29] px-3 py-1.5 rounded-t-lg border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20">
                       <span>Interactive Code Sandbox</span>
                       <button
                         onClick={() => setUserCode(selectedLesson.exercise?.initialCode || '')}
-                        className="hover:text-slate-900 dark:hover:text-slate-200 flex items-center gap-1"
+                        className="hover:text-[#211A29] dark:hover:text-[#D5FF72] flex items-center gap-1"
                       >
                         <RotateCcw className="w-3 h-3" />
                         <span>Reset</span>
@@ -775,23 +850,23 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                       value={userCode}
                       onChange={(e) => setUserCode(e.target.value)}
                       rows={6}
-                      className="w-full font-mono text-xs p-3 bg-slate-950 text-cyan-300 border border-slate-800 rounded-b-lg focus:outline-none focus:border-cyan-500 resize-y"
+                      className="w-full font-mono text-xs p-3 bg-[#211A29] text-[#D5FF72] border border-[#B9A1E8]/25 rounded-b-lg focus:outline-none focus:border-[#D5FF72] resize-y"
                     />
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
                     <button
                       onClick={() => setShowHint(!showHint)}
-                      className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                      className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]"
                     >
                       {showHint ? 'Hide Hint' : '💡 Show Hint'}
                     </button>
 
                     <button
                       onClick={runCodeExercise}
-                      className="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 rounded-lg flex items-center gap-1.5 cursor-pointer shadow-md"
+                      className="px-4 py-2 text-xs font-extrabold text-[#211A29] bg-[#D5FF72] hover:brightness-105 rounded-lg flex items-center gap-1.5 cursor-pointer shadow-md"
                     >
-                      <Play className="w-3.5 h-3.5 fill-white" />
+                      <Play className="w-3.5 h-3.5 fill-current" />
                       <span>Run & Test Code</span>
                     </button>
                   </div>
@@ -996,32 +1071,32 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                     className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4 shadow-sm relative"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <FileText className="w-4 h-4 text-cyan-500" />
+                      <span className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1.5">
+                        <FileText className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
                         <span>{note.topic}</span>
                       </span>
-                      <span className="text-[10px] font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/30 font-semibold">
+                      <span className="text-[10px] font-mono bg-[#B9A1E8]/20 text-[#30253A] dark:text-[#D5FF72] px-2 py-0.5 rounded border border-[#B9A1E8]/40 font-semibold">
                         Topic Note #{idx + 1}
                       </span>
                     </div>
 
-                    <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs space-y-1">
-                      <span className="font-bold text-slate-500 dark:text-slate-400 text-[10px] uppercase font-mono">Key Takeaway</span>
-                      <p className="text-slate-800 dark:text-slate-200 leading-relaxed">{note.keyTakeaway}</p>
+                    <div className="p-3 bg-white dark:bg-[#30253A] rounded-xl border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 text-xs space-y-1">
+                      <span className="font-bold text-[#6E5C8A] dark:text-[#B9A1E8] text-[10px] uppercase font-mono">Key Takeaway</span>
+                      <p className="text-[#211A29] dark:text-[#F8F5F0] leading-relaxed">{note.keyTakeaway}</p>
                     </div>
 
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">
                         <span>Essential Syntax / Snippet</span>
                         <button
                           onClick={() => handleCopyNoteCode(note.essentialCodeOrCommand, idx)}
-                          className="flex items-center gap-1 text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                          className="flex items-center gap-1 text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                         >
-                          {copiedNoteIndex === idx ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                          {copiedNoteIndex === idx ? <Check className="w-3 h-3 text-[#D5FF72]" /> : <Copy className="w-3 h-3" />}
                           <span>{copiedNoteIndex === idx ? 'Copied' : 'Copy'}</span>
                         </button>
                       </div>
-                      <pre className="p-3 bg-slate-950 text-cyan-300 font-mono text-xs rounded-xl border border-slate-800 overflow-x-auto">
+                      <pre className="p-3 bg-[#211A29] text-[#D5FF72] font-mono text-xs rounded-xl border border-[#B9A1E8]/25 overflow-x-auto">
                         {note.essentialCodeOrCommand}
                       </pre>
                     </div>
@@ -1080,11 +1155,11 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-                <h4 className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase font-mono">Step-by-Step Installation Instructions</h4>
-                <ol className="space-y-2 text-xs text-slate-800 dark:text-slate-300 list-decimal list-inside font-mono">
+              <div className="pt-4 border-t border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 space-y-3">
+                <h4 className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] uppercase font-mono">Step-by-Step Installation Instructions</h4>
+                <ol className="space-y-2 text-xs text-[#30253A] dark:text-[#F8F5F0] list-decimal list-inside font-mono">
                   {selectedPath.installationSteps.map((step, i) => (
-                    <li key={i} className="bg-white dark:bg-slate-900 p-2.5 rounded border border-slate-200 dark:border-slate-800">{step}</li>
+                    <li key={i} className="bg-white dark:bg-[#30253A] p-2.5 rounded border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20">{step}</li>
                   ))}
                 </ol>
               </div>
@@ -1095,21 +1170,21 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
         {/* Tab Content 3: Projects */}
         {activeTab === 'projects' && (
           <div className="space-y-6">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Mini & Real-World Capstone Projects</h3>
+            <h3 className="text-lg font-bold text-[#211A29] dark:text-[#F8F5F0]">Mini & Real-World Capstone Projects</h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {selectedPath.miniProjects.map((mp) => (
-                <div key={mp.id} className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+                <div key={mp.id} className="bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 rounded-xl p-5 space-y-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-cyan-600 dark:text-cyan-400">{mp.difficulty} Mini-Project</span>
-                    <span className="font-mono text-slate-500 dark:text-slate-400">{mp.estimatedTime}</span>
+                    <span className="font-semibold text-[#6D4DA8] dark:text-[#D5FF72]">{mp.difficulty} Mini-Project</span>
+                    <span className="font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">{mp.estimatedTime}</span>
                   </div>
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white">{mp.title}</h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">{mp.description}</p>
+                  <h4 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">{mp.title}</h4>
+                  <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]">{mp.description}</p>
                   
                   <div className="space-y-2 pt-2">
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase">Steps:</span>
-                    <ol className="list-decimal list-inside text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                    <span className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] font-semibold uppercase">Steps:</span>
+                    <ol className="list-decimal list-inside text-xs text-[#30253A] dark:text-[#F8F5F0]/90 space-y-1">
                       {mp.steps.map((s, idx) => (
                         <li key={idx}>{s}</li>
                       ))}
@@ -1119,13 +1194,13 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
               ))}
 
               {selectedPath.realWorldProjects.map((rp, idx) => (
-                <div key={idx} className="bg-purple-50 dark:bg-slate-950 border border-purple-200 dark:border-purple-500/30 rounded-xl p-5 space-y-4">
-                  <div className="text-xs font-semibold text-purple-600 dark:text-purple-400">Real-World Hackathon Project</div>
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white">{rp.title}</h4>
-                  <p className="text-xs text-slate-700 dark:text-slate-300">{rp.description}</p>
+                <div key={idx} className="bg-[#B9A1E8]/15 dark:bg-[#30253A]/85 border border-[#B9A1E8]/40 rounded-xl p-5 space-y-4">
+                  <div className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72]">Real-World Hackathon Project</div>
+                  <h4 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">{rp.title}</h4>
+                  <p className="text-xs text-[#30253A] dark:text-[#B9A1E8]">{rp.description}</p>
 
-                  <div className="p-3 bg-purple-100 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-500/20 rounded-lg text-xs text-purple-900 dark:text-purple-200 space-y-1">
-                    <span className="font-bold">💡 Hackathon Pitch Concept:</span>
+                  <div className="p-3 bg-white dark:bg-[#211A29]/80 border border-[#B9A1E8]/35 rounded-lg text-xs text-[#30253A] dark:text-[#F8F5F0] space-y-1">
+                    <span className="font-bold text-[#6D4DA8] dark:text-[#D5FF72]">💡 Hackathon Pitch Concept:</span>
                     <p>{rp.hackathonIdea}</p>
                   </div>
                 </div>
@@ -1137,30 +1212,30 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
         {/* Tab Content 4: Common Errors */}
         {activeTab === 'errors' && (
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Common Mistakes, Bugs & Fixes</h3>
+            <h3 className="text-lg font-bold text-[#211A29] dark:text-[#F8F5F0]">Common Mistakes, Bugs & Fixes</h3>
 
             <div className="space-y-4">
               {selectedPath.commonErrors.map((err, i) => (
-                <div key={i} className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 text-sm font-bold">
+                <div key={i} className="bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 rounded-xl p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-[#6D4DA8] dark:text-[#D5FF72] text-sm font-bold">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>{err.errorTitle}</span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-3 bg-white dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-800 space-y-1">
-                      <span className="text-slate-500 dark:text-slate-400 font-semibold">Symptom:</span>
-                      <p className="text-slate-700 dark:text-slate-300">{err.symptom}</p>
+                    <div className="p-3 bg-white dark:bg-[#30253A] rounded border border-[#8E7AAE]/20 space-y-1">
+                      <span className="text-[#6E5C8A] dark:text-[#B9A1E8] font-semibold">Symptom:</span>
+                      <p className="text-[#30253A] dark:text-[#F8F5F0]">{err.symptom}</p>
                     </div>
-                    <div className="p-3 bg-white dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-800 space-y-1">
-                      <span className="text-slate-500 dark:text-slate-400 font-semibold">Root Cause:</span>
-                      <p className="text-slate-700 dark:text-slate-300">{err.cause}</p>
+                    <div className="p-3 bg-white dark:bg-[#30253A] rounded border border-[#8E7AAE]/20 space-y-1">
+                      <span className="text-[#6E5C8A] dark:text-[#B9A1E8] font-semibold">Root Cause:</span>
+                      <p className="text-[#30253A] dark:text-[#F8F5F0]">{err.cause}</p>
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <span className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 uppercase">Corrected Solution Code</span>
-                    <pre className="p-3 bg-slate-950 text-cyan-300 font-mono text-xs rounded border border-slate-800 overflow-x-auto">
+                    <span className="text-[11px] font-mono text-[#6D4DA8] dark:text-[#D5FF72] uppercase">Corrected Solution Code</span>
+                    <pre className="p-3 bg-[#211A29] text-[#D5FF72] font-mono text-xs rounded border border-[#B9A1E8]/25 overflow-x-auto">
                       {err.solutionCode}
                     </pre>
                   </div>
@@ -1173,7 +1248,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
         {/* Tab Content 5: Resources */}
         {activeTab === 'resources' && (
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Recommended Resources</h3>
+            <h3 className="text-lg font-bold text-[#211A29] dark:text-[#F8F5F0]">Recommended Resources</h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {selectedPath.resources.map((res, idx) => (
@@ -1182,13 +1257,13 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 p-4 rounded-xl flex items-center justify-between text-xs text-slate-800 dark:text-slate-200 transition-colors group"
+                  className="bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 hover:border-[#D5FF72]/60 p-4 rounded-xl flex items-center justify-between text-xs text-[#211A29] dark:text-[#F8F5F0] transition-colors group"
                 >
                   <div>
-                    <div className="font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{res.name}</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">{res.type}</div>
+                    <div className="font-bold text-[#211A29] dark:text-[#F8F5F0] group-hover:text-[#6D4DA8] dark:group-hover:text-[#D5FF72] transition-colors">{res.name}</div>
+                    <div className="text-[10px] text-[#6E5C8A] dark:text-[#8E7AAE] mt-1">{res.type}</div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-cyan-500" />
+                  <ExternalLink className="w-4 h-4 text-[#8E7AAE] group-hover:text-[#D5FF72]" />
                 </a>
               ))}
             </div>
@@ -1198,22 +1273,22 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
 
       {/* Embedded YouTube Player Modal */}
       {activeVideo && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950">
+        <div className="fixed inset-0 z-50 bg-[#211A29]/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#30253A] border border-[#B9A1E8]/30 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#B9A1E8]/20 bg-[#211A29]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-red-600/20 text-red-500 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
                   <Video className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono text-red-400 uppercase font-semibold">{activeVideo.channelName} · {activeVideo.duration}</span>
-                  <h3 className="text-sm font-bold text-white line-clamp-1">{activeVideo.title}</h3>
+                  <span className="text-[10px] font-mono text-[#D5FF72] uppercase font-semibold">{activeVideo.channelName} · {activeVideo.duration}</span>
+                  <h3 className="text-sm font-bold text-[#F8F5F0] line-clamp-1">{activeVideo.title}</h3>
                 </div>
               </div>
 
               <button
                 onClick={() => setActiveVideo(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#B9A1E8] hover:text-[#F8F5F0] hover:bg-[#30253A] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1229,11 +1304,11 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
               />
             </div>
 
-            <div className="p-6 space-y-4 bg-slate-900 overflow-y-auto">
+            <div className="p-6 space-y-4 bg-[#30253A] overflow-y-auto">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h4 className="text-base font-bold text-white">{activeVideo.title}</h4>
-                  <p className="text-xs text-slate-400 mt-1">{activeVideo.description}</p>
+                  <h4 className="text-base font-bold text-[#F8F5F0]">{activeVideo.title}</h4>
+                  <p className="text-xs text-[#B9A1E8] mt-1">{activeVideo.description}</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -1241,8 +1316,8 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                     onClick={() => toggleVideoWatched(activeVideo.id)}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all flex items-center gap-1.5 cursor-pointer ${
                       watchedVideos.includes(activeVideo.id)
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
+                        ? 'bg-[#D5FF72]/25 text-[#D5FF72] border-[#D5FF72]/60'
+                        : 'bg-[#211A29] text-[#B9A1E8] border-[#B9A1E8]/25 hover:text-[#F8F5F0]'
                     }`}
                   >
                     <CheckCircle2 className="w-4 h-4" />
@@ -1253,7 +1328,7 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                     href={activeVideo.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>YouTube.com</span>
@@ -1261,8 +1336,8 @@ export function AcademyView({ initialPathId, onOpenAiBuddyWithContext, onNavigat
                 </div>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-slate-800">
-                <span className="text-xs font-mono text-cyan-400 font-semibold uppercase">Topics & Key Concepts Covered:</span>
+              <div className="space-y-2 pt-2 border-t border-[#B9A1E8]/20">
+                <span className="text-xs font-mono text-[#D5FF72] font-semibold uppercase">Topics & Key Concepts Covered:</span>
                 <div className="flex flex-wrap gap-2">
                   {activeVideo.topicsCovered.map((topic, idx) => (
                     <span key={idx} className="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700 font-mono">

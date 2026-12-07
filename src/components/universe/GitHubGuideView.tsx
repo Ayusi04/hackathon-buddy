@@ -161,16 +161,16 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Header */}
-      <div className="border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <GitBranch className="w-3.5 h-3.5" />
             <span>Mission 08 · Visual GitHub &amp; Deployment Guide</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
             Master Commits, Branches &amp; Shipping Without Fear
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8]/85 max-w-2xl">
             Walk through the 7 essential GitHub steps visually, practice commits and pull requests in the interactive simulator, and generate a judge-ready README.
           </p>
         </div>
@@ -182,7 +182,7 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
               'Give me a quick emergency guide on fixing common GitHub push conflicts during a team hackathon.'
             )
           }
-          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shrink-0"
+          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-extrabold flex items-center gap-2 cursor-pointer shrink-0 shadow-md"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>Ask Buddy Git Help</span>
@@ -198,11 +198,11 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
             onClick={() => setActiveStepIdx(idx)}
             className={`p-3 rounded-2xl border text-left cursor-pointer transition-all space-y-1 ${
               activeStepIdx === idx
-                ? 'bg-gradient-to-br from-violet-600/20 to-cyan-500/20 border-cyan-400 text-slate-900 dark:text-white'
-                : 'glass-panel text-slate-600 dark:text-slate-300 hover:border-cyan-400/40'
+                ? 'bg-gradient-to-br from-[#B9A1E8]/25 to-[#D5FF72]/20 border-[#D5FF72] text-[#211A29] dark:text-[#F8F5F0]'
+                : 'glass-panel text-[#30253A] dark:text-[#B9A1E8] hover:border-[#D5FF72]/45'
             }`}
           >
-            <div className="text-[10px] font-mono font-bold text-cyan-500">{st.num}</div>
+            <div className="text-[10px] font-mono font-bold text-[#6D4DA8] dark:text-[#D5FF72]">{st.num}</div>
             <div className="text-xs font-bold leading-snug">{st.title}</div>
           </button>
         ))}
@@ -215,12 +215,12 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
         className="glass-panel-elevated rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
         <div className="space-y-1">
-          <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+          <div className="text-sm font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
             {activeStep.num}. {activeStep.title}
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-300">{activeStep.summary}</p>
+          <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8]/85">{activeStep.summary}</p>
         </div>
-        <div className="px-4 py-2.5 rounded-xl bg-[#060919] border border-white/10 font-mono text-xs text-cyan-300 shrink-0 overflow-x-auto">
+        <div className="px-4 py-2.5 rounded-xl bg-[#211A29] border border-[#B9A1E8]/20 font-mono text-xs text-[#D5FF72] shrink-0 overflow-x-auto">
           {activeStep.command}
         </div>
       </motion.div>
@@ -231,17 +231,17 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
         <div className="lg:col-span-7 glass-panel-elevated rounded-3xl p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+              <h2 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
                 Interactive Git Branch &amp; Commit Visualizer
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Active branch: <span className="font-mono font-bold text-cyan-500">{currentBranch}</span> · Synced to GitHub: {pushedCount}/{commits.length} commits
+              <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
+                Active branch: <span className="font-mono font-bold text-[#6D4DA8] dark:text-[#D5FF72]">{currentBranch}</span> · Synced to GitHub: {pushedCount}/{commits.length} commits
               </p>
             </div>
             <button
               type="button"
               onClick={simReset}
-              className="p-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-500 hover:text-white cursor-pointer"
+              className="p-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] text-[#6E5C8A] hover:text-[#D5FF72] cursor-pointer"
               title="Reset simulator"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -252,7 +252,7 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
             <button
               type="button"
               onClick={simCommit}
-              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#D5FF72] text-[#211A29] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
             >
               <GitCommit className="w-3.5 h-3.5" />
               <span>Commit on {currentBranch}</span>
@@ -261,7 +261,7 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
               type="button"
               onClick={simCreateBranch}
               disabled={featureCreated && currentBranch === 'feat/ui'}
-              className="px-3.5 py-2 rounded-xl bg-violet-500/15 border border-violet-400/35 text-violet-700 dark:text-violet-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3.5 py-2 rounded-xl bg-[#B9A1E8]/20 border border-[#B9A1E8]/40 text-[#211A29] dark:text-[#B9A1E8] text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <GitBranch className="w-3.5 h-3.5" />
               <span>Branch feat/ui</span>
@@ -270,7 +270,7 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
               type="button"
               onClick={simMergePr}
               disabled={!featureCreated}
-              className="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
+              className="px-3.5 py-2 rounded-xl bg-[#D5FF72]/20 border border-[#D5FF72]/45 text-[#211A29] dark:text-[#D5FF72] text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
             >
               <GitPullRequest className="w-3.5 h-3.5" />
               <span>Merge Pull Request</span>
@@ -278,15 +278,15 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
             <button
               type="button"
               onClick={simPush}
-              className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/30 text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1.5 cursor-pointer"
             >
-              <UploadCloud className="w-3.5 h-3.5 text-cyan-400" />
+              <UploadCloud className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
               <span>Push</span>
             </button>
           </div>
 
           {/* Commit Visual Timeline */}
-          <div className="p-4 rounded-2xl bg-[#060919] border border-white/10 space-y-2.5 max-h-64 overflow-y-auto">
+          <div className="p-4 rounded-2xl bg-[#211A29] border border-[#B9A1E8]/20 space-y-2.5 max-h-64 overflow-y-auto">
             {commits.map((c, idx) => (
               <motion.div
                 key={c.id}
@@ -294,37 +294,37 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
                 animate={{ opacity: 1, x: 0 }}
                 className={`flex items-center justify-between gap-3 p-2.5 rounded-xl border ${
                   c.branch === 'feat/ui'
-                    ? 'ml-6 bg-violet-500/10 border-violet-400/30'
-                    : 'bg-white/[0.04] border-white/10'
+                    ? 'ml-6 bg-[#B9A1E8]/15 border-[#B9A1E8]/35'
+                    : 'bg-[#30253A]/70 border-[#B9A1E8]/15'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span
                     className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                      c.branch === 'feat/ui' ? 'bg-violet-400' : 'bg-cyan-400'
+                      c.branch === 'feat/ui' ? 'bg-[#B9A1E8]' : 'bg-[#D5FF72]'
                     }`}
                   />
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-white truncate">{c.message}</div>
-                    <div className="text-[10px] font-mono text-slate-400">
+                    <div className="text-xs font-semibold text-[#F8F5F0] truncate">{c.message}</div>
+                    <div className="text-[10px] font-mono text-[#8E7AAE]">
                       {c.branch} · #{c.hash}
                     </div>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 shrink-0">
+                <span className="text-[10px] font-mono text-[#D5FF72] shrink-0">
                   {idx < pushedCount ? 'On GitHub' : 'Local'}
                 </span>
               </motion.div>
             ))}
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 flex items-center gap-2 font-mono text-xs text-cyan-600 dark:text-cyan-300">
+          <div className="p-3 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15 flex items-center gap-2 font-mono text-xs text-[#6D4DA8] dark:text-[#D5FF72]">
             <Terminal className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">$ {lastCommand}</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-200">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="p-3 rounded-xl bg-[#D5FF72]/15 border border-[#D5FF72]/35 flex items-center gap-2 text-xs text-[#211A29] dark:text-[#D5FF72]">
+            <ShieldCheck className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72] shrink-0" />
             <span>Always ensure `.env` and `node_modules` are listed in `.gitignore` before running `git push`.</span>
           </div>
         </div>
@@ -332,10 +332,10 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
         {/* AI README Generator */}
         <div className="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+            <h2 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
               AI README.md Generator
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
               Generate a clean project README judges love reading in seconds.
             </p>
           </div>
@@ -346,27 +346,27 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
               value={projName}
               onChange={(e) => setProjName(e.target.value)}
               placeholder="Project Title"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1124] border border-slate-200 dark:border-white/15 text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/35 dark:border-[#B9A1E8]/20 text-[#211A29] dark:text-[#F8F5F0]"
             />
             <input
               type="text"
               value={projSummary}
               onChange={(e) => setProjSummary(e.target.value)}
               placeholder="1-sentence project summary"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1124] border border-slate-200 dark:border-white/15 text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/35 dark:border-[#B9A1E8]/20 text-[#211A29] dark:text-[#F8F5F0]"
             />
             <input
               type="text"
               value={projStack}
               onChange={(e) => setProjStack(e.target.value)}
               placeholder="Tech stack"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1124] border border-slate-200 dark:border-white/15 text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/35 dark:border-[#B9A1E8]/20 text-[#211A29] dark:text-[#F8F5F0]"
             />
             <button
               type="button"
               onClick={() => void handleGenerateReadme()}
               disabled={readmeLoading}
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {readmeLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               <span>{readmeLoading ? 'Writing README...' : 'Generate README.md'}</span>
@@ -383,13 +383,13 @@ export function GitHubGuideView({ onOpenAiBuddyWithContext }: GitHubGuideViewPro
                     setCopiedReadme(true);
                     window.setTimeout(() => setCopiedReadme(false), 1800);
                   }}
-                  className="text-xs font-semibold text-cyan-500 flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] flex items-center gap-1 cursor-pointer"
                 >
-                  {copiedReadme ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedReadme ? <Check className="w-3.5 h-3.5 text-[#D5FF72]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedReadme ? 'Copied Markdown' : 'Copy README'}</span>
                 </button>
               </div>
-              <pre className="max-h-56 overflow-y-auto p-3.5 rounded-2xl bg-[#060919] border border-white/10 font-mono text-[11px] text-slate-200 whitespace-pre-wrap">
+              <pre className="max-h-56 overflow-y-auto p-3.5 rounded-2xl bg-[#211A29] border border-[#B9A1E8]/20 font-mono text-[11px] text-[#F8F5F0] whitespace-pre-wrap">
                 {readmeOutput}
               </pre>
             </div>

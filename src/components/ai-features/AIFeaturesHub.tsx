@@ -242,14 +242,14 @@ export function AIFeaturesHub() {
       {/* Hero Banner */}
       <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 relative overflow-hidden">
         <div className="relative z-10 max-w-2xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Advanced AI Developer Suite</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#211A29] dark:text-[#F8F5F0]">
             AI-Powered Tools &amp; Accelerators
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">
             Evaluate your hackathon readiness, analyze your GitHub portfolio, generate documentation, debug code, and match with ideal opportunities.
           </p>
         </div>
@@ -282,8 +282,8 @@ export function AIFeaturesHub() {
               onClick={() => setActiveTool(tab.id)}
               className={`px-4 py-3 rounded-2xl text-xs font-bold transition-all flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white shadow-lg shadow-purple-500/25'
-                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-purple-500/50'
+                  ? 'bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] shadow-lg shadow-[#B9A1E8]/25'
+                  : 'bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#B9A1E8] hover:border-[#B9A1E8]/50'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -340,7 +340,7 @@ export function AIFeaturesHub() {
               <button
                 type="submit"
                 disabled={readinessLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {readinessLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 <span>{readinessLoading ? 'Analyzing Readiness...' : 'Calculate AI Readiness Score'}</span>
@@ -410,7 +410,7 @@ export function AIFeaturesHub() {
               <button
                 type="submit"
                 disabled={githubLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {githubLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Github className="w-4 h-4" />}
                 <span>{githubLoading ? 'Analyzing GitHub Profile...' : 'Analyze GitHub Profile'}</span>
@@ -418,17 +418,17 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Portfolio Insights &amp; Recommendations</h3>
+          <div className="lg:col-span-7 bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Portfolio Insights &amp; Recommendations</h3>
             {githubResult ? (
               <div className="space-y-6">
-                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20">
-                  <div className="w-16 h-16 rounded-2xl bg-cyan-500 text-white font-extrabold text-xl flex items-center justify-center">
+                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-[#B9A1E8]/15 to-[#D5FF72]/15 border border-[#B9A1E8]/30">
+                  <div className="w-16 h-16 rounded-2xl bg-[#D5FF72] text-[#211A29] font-extrabold text-xl flex items-center justify-center">
                     {githubResult.portfolioScore}/100
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">GitHub Quality Score</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Evaluation for user @{githubUsername}</p>
+                    <h4 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">GitHub Quality Score</h4>
+                    <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] mt-0.5">Evaluation for user @{githubUsername}</p>
                   </div>
                 </div>
 
@@ -511,7 +511,7 @@ export function AIFeaturesHub() {
               <button
                 type="submit"
                 disabled={evalLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {evalLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 <span>{evalLoading ? 'Evaluating Project...' : 'Evaluate Project with AI'}</span>
@@ -597,7 +597,7 @@ export function AIFeaturesHub() {
               <button
                 type="submit"
                 disabled={docLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {docLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
                 <span>{docLoading ? 'Generating Documentation...' : 'Generate Project README'}</span>
@@ -669,7 +669,7 @@ export function AIFeaturesHub() {
               <button
                 type="submit"
                 disabled={arenaLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {arenaLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlayCircle className="w-4 h-4" />}
                 <span>{arenaLoading ? 'Evaluating Submission...' : 'Submit to Mock Arena'}</span>
@@ -677,11 +677,11 @@ export function AIFeaturesHub() {
             </form>
           </div>
 
-          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Arena Performance Report</h3>
+          <div className="lg:col-span-6 bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <h3 className="text-xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Arena Performance Report</h3>
             {arenaResult ? (
               <div className="space-y-6">
-                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-emerald-500/20">
+                <div className="flex items-center gap-5 p-6 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-[#D5FF72]/15 border border-emerald-500/20">
                   <div className="w-16 h-16 rounded-2xl bg-emerald-500 text-white font-extrabold text-xl flex items-center justify-center">
                     {arenaResult.score}%
                   </div>
@@ -720,7 +720,7 @@ export function AIFeaturesHub() {
             <button
               onClick={runMatcher}
               disabled={matcherLoading}
-              className="py-3 px-6 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center gap-2 cursor-pointer shrink-0"
+              className="py-3 px-6 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center gap-2 cursor-pointer shrink-0"
             >
               {matcherLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Briefcase className="w-4 h-4" />}
               <span>{matcherLoading ? 'Matching Opportunities...' : 'Find Matching Opportunities'}</span>
@@ -730,15 +730,15 @@ export function AIFeaturesHub() {
           {matcherResult ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {matcherResult.recommendations?.map((rec: any, idx: number) => (
-                <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+                <div key={idx} className="bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-3xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-base font-bold text-slate-900 dark:text-white">{rec.title}</h4>
+                      <h4 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">{rec.title}</h4>
                       <span className="text-[10px] font-mono bg-emerald-500/10 text-emerald-500 px-2.5 py-1 rounded-full font-bold">
                         {rec.matchScore}% Match
                       </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-purple-600 dark:text-cyan-400 inline-block">{rec.type}</span>
+                    <span className="text-[11px] font-semibold text-[#6D4DA8] dark:text-[#D5FF72] inline-block">{rec.type}</span>
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{rec.description}</p>
                   </div>
                   <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -797,7 +797,7 @@ export function AIFeaturesHub() {
               <button
                 type="submit"
                 disabled={troubleLoading}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {troubleLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wrench className="w-4 h-4" />}
                 <span>{troubleLoading ? 'Debugging Code...' : 'Diagnose &amp; Fix with AI'}</span>

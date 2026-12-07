@@ -117,21 +117,21 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
       {/* Hero Banner */}
       <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 relative overflow-hidden">
         <div className="relative z-10 max-w-2xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <Users className="w-3.5 h-3.5" />
             <span>Community &amp; Team Finder · Sample Directory</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#211A29] dark:text-[#F8F5F0]">
             Find Teammates &amp; Collaborate
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">
             Explore sample student developer roles, share your hackathon project idea, or ask AI Buddy for team collaboration advice.
           </p>
         </div>
       </div>
 
       {statusMessage && (
-        <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-xs text-cyan-800 dark:text-cyan-200 flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#B9A1E8]/15 border border-[#B9A1E8]/35 text-xs text-[#211A29] dark:text-[#D5FF72] flex items-center justify-between gap-3">
           <span>{statusMessage}</span>
           <button
             type="button"
@@ -145,13 +145,13 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
 
       {/* Navigation tabs & search */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 p-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full sm:w-auto">
+        <div className="flex items-center gap-2 p-1 bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-2xl w-full sm:w-auto">
           <button
             onClick={() => setActiveTab('teammates')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'teammates'
-                ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] shadow-md'
+                : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
             }`}
           >
             Find Teammates
@@ -160,8 +160,8 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
             onClick={() => setActiveTab('ideas')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'ideas'
-                ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] shadow-md'
+                : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
             }`}
           >
             Project Ideas Board
@@ -170,8 +170,8 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
             onClick={() => setActiveTab('mentors')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'mentors'
-                ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] shadow-md'
+                : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
             }`}
           >
             Expert Mentors
@@ -208,8 +208,8 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
                 <div className="space-y-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">{t.name}</h3>
-                      <p className="text-xs text-purple-600 dark:text-cyan-400 font-semibold">{t.role}</p>
+                      <h3 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">{t.name}</h3>
+                      <p className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] font-semibold">{t.role}</p>
                     </div>
                     <span className="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300">
                       {t.college}
@@ -241,7 +241,7 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
                     className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       isConnected
                         ? 'bg-emerald-500 text-white shadow-md'
-                        : 'bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-md hover:opacity-90'
+                        : 'bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] shadow-md hover:opacity-90'
                     }`}
                   >
                     <UserPlus className="w-3.5 h-3.5" />
@@ -308,7 +308,7 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
               </div>
               <button
                 type="submit"
-                className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 cursor-pointer"
+                className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 cursor-pointer"
               >
                 Publish Project Idea
               </button>
@@ -320,36 +320,36 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
             {ideas.map((idea) => (
               <div
                 key={idea.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4"
+                className="bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-3xl p-6 shadow-sm space-y-4"
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">{idea.title}</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Proposed by {idea.author}</p>
+                    <h4 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">{idea.title}</h4>
+                    <p className="text-xs text-[#8E7AAE] mt-0.5">Proposed by {idea.author}</p>
                   </div>
-                  <span className="text-[10px] font-mono bg-cyan-500/10 text-cyan-500 px-2.5 py-1 rounded-full font-semibold">
+                  <span className="text-[10px] font-mono bg-[#B9A1E8]/15 text-[#6D4DA8] dark:text-[#D5FF72] px-2.5 py-1 rounded-full font-semibold">
                     Needs {idea.teamSizeNeeded} Teammates
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{idea.description}</p>
+                <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">{idea.description}</p>
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {idea.techStack.map((tech, i) => (
                     <span
                       key={i}
-                      className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium"
+                      className="px-2 py-0.5 rounded-lg bg-[#F8F5F0] dark:bg-[#211A29] text-[#6E5C8A] dark:text-[#B9A1E8] text-[11px] font-medium"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div className="pt-3 border-t border-[#E2D9EC] dark:border-[#B9A1E8]/20 flex items-center justify-between">
                   {onOpenAiBuddyWithContext ? (
                     <button
                       onClick={() => onOpenAiBuddyWithContext(`Review this hackathon project idea and suggest enhancements: ${idea.title} - ${idea.description}`)}
-                      className="text-xs font-semibold text-purple-600 dark:text-cyan-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+                      className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline flex items-center gap-1.5 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Evaluate with AI Buddy</span>
@@ -382,23 +382,23 @@ export function TeamFinderCommunityView({ onOpenAiBuddyWithContext }: TeamFinder
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="glass-panel rounded-3xl p-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#D5FF72] to-[#B9A1E8] flex items-center justify-center text-[#211A29] font-bold text-lg">
                 DR
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">Dr. Rajesh Mukherjee</h3>
-                <p className="text-xs text-cyan-500 font-semibold">Sample Mentor · AI Research Lead</p>
+                <h3 className="text-base font-bold text-[#211A29] dark:text-[#F8F5F0]">Dr. Rajesh Mukherjee</h3>
+                <p className="text-xs text-[#6D4DA8] dark:text-[#D5FF72] font-semibold">Sample Mentor · AI Research Lead</p>
               </div>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">
               Specializes in Machine Learning, Computer Vision, and mentoring winning hackathon teams for Google Solutions Challenge and Smart India Hackathon.
             </p>
             {onOpenAiBuddyWithContext && (
               <button
                 onClick={() => onOpenAiBuddyWithContext('Give me senior mentor advice on AI system architecture for hackathons.')}
-                className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-white/[0.06] hover:bg-[#B9A1E8]/20 dark:hover:bg-white/10 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] flex items-center justify-center gap-2 cursor-pointer"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-cyan-500" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
                 <span>Simulate Mentor Q&amp;A with AI Buddy</span>
               </button>
             )}

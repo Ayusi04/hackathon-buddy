@@ -134,7 +134,7 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
 
   const handleStop = () => {
     setIsRunning(false);
-    setAppliedDoc('<!DOCTYPE html><html><body style="background:#0f172a;color:#94a3b8;font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;font-size:13px;">Preview stopped. Click Run to restart.</body></html>');
+    setAppliedDoc('<!DOCTYPE html><html><body style="background:#211A29;color:#B9A1E8;font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;font-size:13px;">Preview stopped. Click Run to restart.</body></html>');
   };
 
   const handleRefresh = () => {
@@ -183,7 +183,7 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
             type="button"
             onClick={handleRefresh}
             title="Refresh preview"
-            className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-cyan-400 cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#F8F5F0] dark:bg-[#30253A] text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#6D4DA8] dark:hover:text-[#D5FF72] cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
@@ -193,7 +193,7 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
               type="button"
               onClick={handleReset}
               title="Reset preview & project files"
-              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-amber-400 cursor-pointer"
+              className="p-1.5 rounded-lg bg-[#F8F5F0] dark:bg-[#30253A] text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-amber-400 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -202,25 +202,25 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
 
         {/* Responsive Viewport Size Switcher & Auto-Refresh */}
         <div className="flex items-center gap-2">
-          <label className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 cursor-pointer select-none">
+          <label className="flex items-center gap-1.5 text-[11px] text-[#6E5C8A] dark:text-[#B9A1E8] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={autoRefresh}
               onChange={(e) => setAutoRefresh(e.target.checked)}
-              className="accent-cyan-500 rounded"
+              className="accent-[#6D4DA8] dark:accent-[#D5FF72] rounded"
             />
             <span>Auto</span>
           </label>
 
-          <div className="flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5">
+          <div className="flex items-center bg-[#F8F5F0] dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-lg p-0.5">
             <button
               type="button"
               onClick={() => setViewport('mobile')}
               title="Mobile (375px)"
               className={`p-1.5 rounded cursor-pointer ${
                 viewport === 'mobile'
-                  ? 'bg-cyan-500/20 text-cyan-500'
-                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-[#D5FF72] text-[#211A29]'
+                  : 'text-[#6E5C8A] dark:text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -231,8 +231,8 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
               title="Tablet (768px)"
               className={`p-1.5 rounded cursor-pointer ${
                 viewport === 'tablet'
-                  ? 'bg-cyan-500/20 text-cyan-500'
-                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-[#D5FF72] text-[#211A29]'
+                  : 'text-[#6E5C8A] dark:text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
               }`}
             >
               <Tablet className="w-3.5 h-3.5" />
@@ -243,8 +243,8 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
               title="Desktop (100%)"
               className={`p-1.5 rounded cursor-pointer ${
                 viewport === 'desktop'
-                  ? 'bg-cyan-500/20 text-cyan-500'
-                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-[#D5FF72] text-[#211A29]'
+                  : 'text-[#6E5C8A] dark:text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
               }`}
             >
               <Monitor className="w-3.5 h-3.5" />
@@ -254,8 +254,8 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
       </div>
 
       {/* Sandboxed Iframe Container */}
-      <div className="flex-1 min-h-[260px] bg-slate-100 dark:bg-slate-900/70 rounded-xl border border-slate-200 dark:border-slate-800 p-2 flex justify-center overflow-auto">
-        <div className={`${frameWidthClass} h-full min-h-[240px] bg-white rounded-lg overflow-hidden shadow-inner border border-slate-200 dark:border-slate-700 transition-all duration-200`}>
+      <div className="flex-1 min-h-[260px] bg-[#F8F5F0] dark:bg-[#211A29]/80 rounded-xl border border-[#E2D9EC] dark:border-[#B9A1E8]/20 p-2 flex justify-center overflow-auto">
+        <div className={`${frameWidthClass} h-full min-h-[240px] bg-white rounded-lg overflow-hidden shadow-inner border border-[#E2D9EC] dark:border-[#B9A1E8]/25 transition-all duration-200`}>
           <iframe
             key={runCounter}
             srcDoc={appliedDoc}
@@ -267,10 +267,10 @@ export function LiveWebPreview({ files, onDebugRuntimeError, onResetPreview }: L
       </div>
 
       {/* Runtime Console Panel */}
-      <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
-        <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] font-mono">
-          <div className="flex items-center gap-2 text-slate-300">
-            <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+      <div className="bg-[#211A29] border border-[#B9A1E8]/20 rounded-xl overflow-hidden">
+        <div className="flex items-center justify-between px-3 py-1.5 bg-[#30253A] border-b border-[#B9A1E8]/20 text-[11px] font-mono">
+          <div className="flex items-center gap-2 text-[#F8F5F0]">
+            <Terminal className="w-3.5 h-3.5 text-[#D5FF72]" />
             <span>Preview Console ({consoleLogs.length})</span>
             {latestError && (
               <span className="inline-flex items-center gap-1 text-rose-400">

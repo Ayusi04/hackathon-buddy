@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { MotionConfig, AnimatePresence } from 'motion/react';
+import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { Terminal } from 'lucide-react';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -30,7 +30,7 @@ import { AuthPortalView } from './components/auth/AuthPortalView';
 import { ProfileDashboardView } from './components/profile/ProfileDashboardView';
 import { AdminDashboardView } from './components/admin/AdminDashboardView';
 import { WelcomeView } from './components/WelcomeView';
-import { CosmicBackdrop, GlowingOrb, PageTransition } from './components/ui/MotionPrimitives';
+import { CosmicBackdrop, CursorAura, GlowingOrb, PageTransition } from './components/ui/MotionPrimitives';
 import { BuddyMascot } from './components/ui/BuddyMascot';
 import { IdeaLabView } from './components/universe/IdeaLabView';
 import { TechStackExplorerView } from './components/universe/TechStackExplorerView';
@@ -258,12 +258,12 @@ export default function App() {
   if (!authReady) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#f5f7ff] dark:bg-[#060919] text-slate-900 dark:text-slate-100 flex items-center justify-center relative overflow-hidden">
+        <div className="min-h-screen bg-[#F8F5F0] dark:bg-[#211A29] text-[#211A29] dark:text-[#F8F5F0] flex items-center justify-center relative overflow-hidden">
           <CosmicBackdrop />
           <div className="relative z-10 flex flex-col items-center gap-4">
             <GlowingOrb size="md" active={true} />
-            <p className="text-xs font-mono tracking-widest uppercase text-slate-500 dark:text-cyan-300/80">
-              Restoring Hackathon Buddy session...
+            <p className="text-xs font-mono tracking-widest uppercase text-[#6D4DA8] dark:text-[#D5FF72]">
+              Restoring Creative Hackathon Universe...
             </p>
           </div>
         </div>
@@ -299,9 +299,10 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         key={firebaseUser?.uid || 'authenticated'}
-        className="min-h-screen relative bg-[#f5f7ff] dark:bg-[#060919] text-slate-900 dark:text-slate-100 flex flex-row selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors"
+        className="min-h-screen relative bg-[#F8F5F0] dark:bg-[#211A29] text-[#211A29] dark:text-[#F8F5F0] flex flex-row selection:bg-[#D5FF72]/35 selection:text-[#211A29] dark:selection:text-[#D5FF72] transition-colors"
       >
         <CosmicBackdrop />
+        <CursorAura />
 
         {/* Left Desktop Sidebar */}
         <Sidebar
@@ -448,15 +449,17 @@ export default function App() {
           </div>
 
           {/* Floating AI Companion Launcher */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.06, y: -2 }}
+            whileTap={{ scale: 0.96 }}
             onClick={() => setAiBuddyOpen(true)}
-            className="fixed bottom-6 right-6 z-40 pl-1.5 pr-4 py-1.5 glass-panel-elevated hover:border-cyan-400/50 text-slate-900 dark:text-white font-bold text-xs rounded-full shadow-2xl hover:scale-105 transition-all flex items-center gap-2.5 cursor-pointer glow-cyan"
+            className="fixed bottom-6 right-6 z-40 pl-1.5 pr-4 py-1.5 glass-panel-elevated border-[#B9A1E8]/40 hover:border-[#D5FF72] text-[#211A29] dark:text-[#F8F5F0] font-bold text-xs rounded-full shadow-2xl transition-colors flex items-center gap-2.5 cursor-pointer glow-lime"
             title="Open Buddy AI Mentor"
           >
-            <BuddyMascot size="xs" mood="friendly" />
+            <BuddyMascot size="xs" mood={aiBuddyOpen ? 'thinking' : 'friendly'} interactive={false} />
             <span>Ask Buddy</span>
-          </button>
+          </motion.button>
 
           {/* Modals & Drawers */}
           <AIBuddyDrawer
@@ -490,42 +493,42 @@ export default function App() {
           />
 
           {/* Footer */}
-          <footer className="border-t border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#060919]/80 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-14 text-xs text-slate-500 dark:text-slate-400">
+          <footer className="border-t border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 bg-white/85 dark:bg-[#211A29]/85 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-14 text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 flex items-center justify-center text-white text-xs font-bold">
+                <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] flex items-center justify-center text-[#211A29] text-xs font-bold">
                   <Terminal className="w-3.5 h-3.5" />
                 </div>
-                <span className="font-bold text-slate-900 dark:text-white tracking-tight">
+                <span className="font-bold text-[#211A29] dark:text-[#F8F5F0] tracking-tight font-display">
                   HACKATHON BUDDY
                 </span>
-                <span className="text-slate-400">·</span>
-                <span>Learn. Build. Compete. Launch.</span>
+                <span className="text-[#8E7AAE]">✦</span>
+                <span>The Creative Hackathon Universe</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-5">
-                <button type="button" onClick={() => navigateTab('academy')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                <button type="button" onClick={() => navigateTab('academy')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
                   Roadmap
                 </button>
-                <button type="button" onClick={() => navigateTab('playground')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                <button type="button" onClick={() => navigateTab('playground')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
                   Workspace
                 </button>
-                <button type="button" onClick={() => navigateTab('ai-features')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                <button type="button" onClick={() => navigateTab('ai-features')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
                   AI Suite
                 </button>
-                <button type="button" onClick={() => navigateTab('radar')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                <button type="button" onClick={() => navigateTab('radar')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
                   Hackathon Radar
                 </button>
-                <button type="button" onClick={() => navigateTab('community')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                <button type="button" onClick={() => navigateTab('community')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
                   Team Finder
                 </button>
-                <button type="button" onClick={() => navigateTab('prep')} className="hover:text-slate-900 dark:hover:text-cyan-300 cursor-pointer">
+                <button type="button" onClick={() => navigateTab('prep')} className="hover:text-[#211A29] dark:hover:text-[#D5FF72] cursor-pointer">
                   Prep Guide
                 </button>
               </div>
 
-              <div className="text-slate-400 font-mono text-[11px]">
-                Student Developer Platform
+              <div className="text-[#8E7AAE] font-mono text-[11px]">
+                Student Creative Playground
               </div>
             </div>
           </footer>

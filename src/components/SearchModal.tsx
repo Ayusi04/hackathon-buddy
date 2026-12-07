@@ -86,7 +86,7 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-20 p-4"
+          className="fixed inset-0 z-50 bg-[#211A29]/80 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-20 p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -8 }}
@@ -96,22 +96,22 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
             onClick={(e) => e.stopPropagation()}
             className="glass-panel-elevated rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl space-y-4 p-4"
           >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3 gap-3">
+            <div className="flex items-center justify-between border-b border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 pb-3 gap-3">
               <div className="flex items-center gap-2.5 flex-1">
-                <Search className="w-4 h-4 text-cyan-500 shrink-0" />
+                <Search className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72] shrink-0" />
                 <input
                   type="text"
                   autoFocus
                   placeholder="Search roadmaps, hackathons, tools, workspaces..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 focus:outline-none placeholder:text-slate-400"
+                  className="w-full bg-transparent text-sm text-[#211A29] dark:text-[#F8F5F0] focus:outline-none placeholder:text-[#8E7AAE]"
                 />
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white text-[11px] font-mono px-2 py-1 rounded-lg bg-slate-100 dark:bg-white/10 cursor-pointer"
+                className="text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#D5FF72] text-[11px] font-mono px-2 py-1 rounded-lg bg-[#F8F5F0] dark:bg-[#211A29] cursor-pointer"
               >
                 ESC
               </button>
@@ -120,7 +120,7 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
             <div className="max-h-96 overflow-y-auto space-y-4 text-xs pr-1">
               {matchedWorkspaces.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                  <div className="text-[10px] font-mono font-semibold text-[#8E7AAE] uppercase tracking-wider">
                     Workspaces
                   </div>
                   {matchedWorkspaces.map((w) => {
@@ -133,13 +133,13 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
                           onSelectResult(w.tab);
                           onClose();
                         }}
-                        className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                        className="w-full p-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/65 hover:border-[#D5FF72]/50 border border-transparent cursor-pointer flex items-center justify-between text-[#211A29] dark:text-[#F8F5F0] transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
-                          <Icon className="w-3.5 h-3.5 text-purple-400" />
+                          <Icon className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#B9A1E8]" />
                           <span className="font-semibold">{w.label}</span>
                         </div>
-                        <span className="text-[10px] font-mono text-cyan-500">{w.tag}</span>
+                        <span className="text-[10px] font-mono text-[#6D4DA8] dark:text-[#D5FF72] font-bold">{w.tag}</span>
                       </button>
                     );
                   })}
@@ -148,7 +148,7 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
 
               {matchedPaths.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                  <div className="text-[10px] font-mono font-semibold text-[#8E7AAE] uppercase tracking-wider">
                     Learning Paths
                   </div>
                   {matchedPaths.slice(0, 3).map((p) => (
@@ -159,13 +159,13 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
                         onSelectResult('academy', p.id);
                         onClose();
                       }}
-                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                      className="w-full p-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/65 hover:border-[#D5FF72]/50 border border-transparent cursor-pointer flex items-center justify-between text-[#211A29] dark:text-[#F8F5F0] transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
-                        <BookOpen className="w-3.5 h-3.5 text-cyan-500" />
+                        <BookOpen className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
                         <span className="font-semibold">{p.title}</span>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#8E7AAE]" />
                     </button>
                   ))}
                 </div>
@@ -173,7 +173,7 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
 
               {matchedHackathons.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                  <div className="text-[10px] font-mono font-semibold text-[#8E7AAE] uppercase tracking-wider">
                     Hackathons
                   </div>
                   {matchedHackathons.slice(0, 3).map((h) => (
@@ -184,13 +184,13 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
                         onSelectResult('radar');
                         onClose();
                       }}
-                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                      className="w-full p-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/65 hover:border-[#D5FF72]/50 border border-transparent cursor-pointer flex items-center justify-between text-[#211A29] dark:text-[#F8F5F0] transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
-                        <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                        <Trophy className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
                         <span className="font-semibold truncate">{h.title}</span>
                       </div>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px] shrink-0">
+                      <span className="text-[#6D4DA8] dark:text-[#D5FF72] font-mono text-[11px] shrink-0">
                         {h.prizePool}
                       </span>
                     </button>
@@ -200,7 +200,7 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
 
               {matchedTools.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                  <div className="text-[10px] font-mono font-semibold text-[#8E7AAE] uppercase tracking-wider">
                     Developer Tools
                   </div>
                   {matchedTools.slice(0, 3).map((t) => (
@@ -211,13 +211,13 @@ export function SearchModal({ isOpen, onClose, onSelectResult }: SearchModalProp
                         onSelectResult('tools');
                         onClose();
                       }}
-                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer flex items-center justify-between text-slate-900 dark:text-white transition-colors"
+                      className="w-full p-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/65 hover:border-[#D5FF72]/50 border border-transparent cursor-pointer flex items-center justify-between text-[#211A29] dark:text-[#F8F5F0] transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
-                        <Wrench className="w-3.5 h-3.5 text-pink-400" />
+                        <Wrench className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#B9A1E8]" />
                         <span className="font-semibold">{t.name}</span>
                       </div>
-                      <span className="text-slate-500 dark:text-slate-400 text-[11px] font-mono">
+                      <span className="text-[#6E5C8A] dark:text-[#8E7AAE] text-[11px] font-mono">
                         {t.category}
                       </span>
                     </button>

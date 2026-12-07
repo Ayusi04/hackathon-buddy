@@ -119,16 +119,16 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Header */}
-      <div className="border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <Globe className="w-3.5 h-3.5" />
             <span>Mission 07 · Interactive API Playground</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
             Learn &amp; Test Live REST APIs Safely
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8]/85 max-w-2xl">
             Send real GET, POST, PUT, and DELETE requests to your personal practice server endpoint, inspect status codes and JSON payloads, and understand how APIs connect everything.
           </p>
         </div>
@@ -140,7 +140,7 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
               'Explain REST APIs, GET vs POST, JSON payloads, and status codes 200, 201, 400, 404 for a hackathon beginner.'
             )
           }
-          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shrink-0"
+          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-extrabold flex items-center gap-2 cursor-pointer shrink-0 shadow-md"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>Ask Buddy About APIs</span>
@@ -149,37 +149,37 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
 
       {/* Visual Request-Response Flow Diagram */}
       <section className="glass-panel-elevated rounded-3xl p-6 space-y-4">
-        <div className="text-xs font-mono uppercase tracking-wider text-cyan-500 font-bold">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#6D4DA8] dark:text-[#D5FF72] font-bold">
           Visual Request-Response Lifecycle
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-cyan-400/35 space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-              <Monitor className="w-4 h-4 text-cyan-400" />
+          <div className="p-4 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/75 border border-[#D5FF72]/40 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">
+              <Monitor className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
               <span>1. Browser Client Sends Request</span>
             </div>
-            <div className="font-mono text-[11px] text-cyan-600 dark:text-cyan-300">
+            <div className="font-mono text-[11px] text-[#6D4DA8] dark:text-[#D5FF72]">
               {method} {endpoint}
             </div>
           </div>
 
           <div className="flex flex-col items-center justify-center gap-1 py-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-300">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#6E5C8A] dark:text-[#B9A1E8]">
               <span>HTTP Request</span>
-              <ArrowRight className="w-4 h-4 text-cyan-400" />
+              <ArrowRight className="w-4 h-4 text-[#6D4DA8] dark:text-[#B9A1E8]" />
             </div>
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-500">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#4A6B11] dark:text-[#D5FF72]">
               <ArrowRight className="w-4 h-4 rotate-180" />
               <span>{statusCode !== null ? `Status ${statusCode} JSON` : 'JSON Response'}</span>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-violet-400/35 space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-              <Server className="w-4 h-4 text-violet-400" />
+          <div className="p-4 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/75 border border-[#B9A1E8]/35 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">
+              <Server className="w-4 h-4 text-[#6D4DA8] dark:text-[#B9A1E8]" />
               <span>2. Express Server Processes</span>
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">
               Verifies auth, updates practice store, returns clean JSON
             </div>
           </div>
@@ -195,8 +195,8 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
             onClick={() => setSelectedGuide(g)}
             className={`p-3 rounded-2xl border text-left cursor-pointer transition-all ${
               selectedGuide.id === g.id
-                ? 'bg-cyan-500/15 border-cyan-400 text-slate-900 dark:text-white'
-                : 'glass-panel text-slate-600 dark:text-slate-300 hover:border-cyan-400/40'
+                ? 'bg-[#D5FF72]/20 border-[#D5FF72] text-[#211A29] dark:text-[#F8F5F0]'
+                : 'glass-panel text-[#30253A] dark:text-[#B9A1E8] hover:border-[#D5FF72]/45'
             }`}
           >
             <div className="text-xs font-bold leading-snug">{g.title}</div>
@@ -208,11 +208,11 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
         key={selectedGuide.id}
         initial={{ opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
-        className="p-4 rounded-2xl glass-panel text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex items-start gap-3"
+        className="p-4 rounded-2xl glass-panel text-xs sm:text-sm text-[#30253A] dark:text-[#F8F5F0]/90 flex items-start gap-3"
       >
-        <KeyRound className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+        <KeyRound className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72] shrink-0 mt-0.5" />
         <div>
-          <span className="font-bold text-slate-900 dark:text-white">{selectedGuide.title}: </span>
+          <span className="font-bold text-[#211A29] dark:text-[#F8F5F0]">{selectedGuide.title}: </span>
           {selectedGuide.body}
         </div>
       </motion.div>
@@ -221,10 +221,10 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 glass-panel-elevated rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+            <h2 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
               Live Request Builder
             </h2>
-            <span className="text-[11px] font-mono text-emerald-500">Real Server Endpoint</span>
+            <span className="text-[11px] font-mono text-[#4A6B11] dark:text-[#D5FF72]">Real Server Endpoint</span>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -242,8 +242,8 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
                 }}
                 className={`px-3.5 py-2 rounded-xl font-mono text-xs font-extrabold cursor-pointer ${
                   method === m
-                    ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950'
-                    : 'bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300'
+                    ? 'bg-[#D5FF72] text-[#211A29]'
+                    : 'bg-[#F8F5F0] dark:bg-[#211A29] text-[#30253A] dark:text-[#B9A1E8]'
                 }`}
               >
                 {m}
@@ -252,7 +252,7 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE]">
               Endpoint URL
             </label>
             <div className="flex gap-2">
@@ -260,13 +260,13 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
                 type="text"
                 value={endpoint}
                 onChange={(e) => setEndpoint(e.target.value)}
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060919] border border-slate-200 dark:border-white/15 font-mono text-xs text-slate-900 dark:text-cyan-200 focus:outline-none focus:border-cyan-400"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/35 dark:border-[#B9A1E8]/20 font-mono text-xs text-[#211A29] dark:text-[#D5FF72] focus:outline-none focus:border-[#D5FF72]"
               />
               <button
                 type="button"
                 onClick={() => void sendLiveRequest()}
                 disabled={loading}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-xs cursor-pointer flex items-center gap-1.5 shrink-0 disabled:opacity-60"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] font-extrabold text-xs cursor-pointer flex items-center gap-1.5 shrink-0 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
                 <span>Send</span>
@@ -279,7 +279,7 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
                   setMethod('GET');
                   setEndpoint('/api/sandbox/api-demo');
                 }}
-                className="text-cyan-500 hover:underline cursor-pointer"
+                className="text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
               >
                 GET /api/sandbox/api-demo
               </button>
@@ -289,7 +289,7 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
                   setMethod('GET');
                   setEndpoint('/api/health');
                 }}
-                className="text-violet-400 hover:underline cursor-pointer"
+                className="text-[#6D4DA8] dark:text-[#B9A1E8] hover:underline cursor-pointer"
               >
                 GET /api/health
               </button>
@@ -298,57 +298,57 @@ export function ApiPlaygroundView({ onOpenAiBuddyWithContext }: ApiPlaygroundVie
 
           {(method === 'POST' || method === 'PUT') && (
             <div className="space-y-1.5">
-              <label className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <label className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE]">
                 JSON Request Body
               </label>
               <textarea
                 rows={6}
                 value={bodyText}
                 onChange={(e) => setBodyText(e.target.value)}
-                className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#060919] border border-slate-200 dark:border-white/15 font-mono text-xs text-slate-900 dark:text-cyan-100 focus:outline-none focus:border-cyan-400"
+                className="w-full p-3.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/35 dark:border-[#B9A1E8]/20 font-mono text-xs text-[#211A29] dark:text-[#D5FF72] focus:outline-none focus:border-[#D5FF72]"
               />
             </div>
           )}
 
-          <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-white/10">
-            <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          <div className="space-y-1.5 pt-2 border-t border-[#B9A1E8]/20 dark:border-[#B9A1E8]/15">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">
               <span>Equivalent JavaScript fetch() Code</span>
               <button
                 type="button"
                 onClick={handleCopySnippet}
-                className="text-cyan-500 flex items-center gap-1 cursor-pointer"
+                className="text-[#6D4DA8] dark:text-[#D5FF72] flex items-center gap-1 cursor-pointer"
               >
-                {copiedCode ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedCode ? <Check className="w-3 h-3 text-[#6D4DA8] dark:text-[#D5FF72]" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedCode ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <pre className="p-3 rounded-xl bg-[#060919] border border-white/10 text-[11px] font-mono text-slate-200 overflow-x-auto">
+            <pre className="p-3 rounded-xl bg-[#211A29] border border-[#B9A1E8]/20 text-[11px] font-mono text-[#F8F5F0] overflow-x-auto">
               <code>{fetchSnippet}</code>
             </pre>
           </div>
         </div>
 
         <div className="lg:col-span-6 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
-            <div className="flex items-center gap-2 font-bold text-xs text-slate-900 dark:text-white">
-              <Braces className="w-4 h-4 text-cyan-400" />
+          <div className="flex items-center justify-between border-b border-[#B9A1E8]/20 dark:border-[#B9A1E8]/15 pb-3">
+            <div className="flex items-center gap-2 font-bold text-xs text-[#211A29] dark:text-[#F8F5F0]">
+              <Braces className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
               <span>Live JSON Response</span>
             </div>
             {statusCode !== null && (
               <div className="flex items-center gap-3 font-mono text-xs">
                 <span
                   className={`font-bold ${
-                    statusCode >= 200 && statusCode < 300 ? 'text-emerald-400' : 'text-rose-400'
+                    statusCode >= 200 && statusCode < 300 ? 'text-[#D5FF72]' : 'text-rose-400'
                   }`}
                 >
                   HTTP {statusCode}
                 </span>
-                {latencyMs !== null && <span className="text-slate-400">{latencyMs} ms</span>}
+                {latencyMs !== null && <span className="text-[#8E7AAE]">{latencyMs} ms</span>}
               </div>
             )}
           </div>
 
-          <pre className="flex-1 min-h-[280px] p-4 rounded-2xl bg-[#060919] border border-white/10 font-mono text-xs text-emerald-200 overflow-auto leading-relaxed">
+          <pre className="flex-1 min-h-[280px] p-4 rounded-2xl bg-[#211A29] border border-[#B9A1E8]/20 font-mono text-xs text-[#D5FF72] overflow-auto leading-relaxed">
             <code>
               {responseJson ||
                 '// Click "Send" on the left to execute a real HTTP request and inspect the live JSON response here.'}

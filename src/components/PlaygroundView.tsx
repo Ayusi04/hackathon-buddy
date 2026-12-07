@@ -603,16 +603,16 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pb-16">
       {/* Header Section */}
-      <div className="border-b border-slate-200 dark:border-white/10 pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15 pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <Code2 className="w-3.5 h-3.5" />
             <span>Project Workspace &amp; Live Sandbox</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
             Build, Debug &amp; Ship Your Hackathon MVP
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#6E5C8A] dark:text-[#B9A1E8]/80 max-w-2xl">
             Manage your project mission checklist, write multi-file Web, Python, JS, TS, C, or C++ code, preview live, and autofix bugs with Gemini AI.
           </p>
         </div>
@@ -622,9 +622,9 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
           <button
             type="button"
             onClick={() => setPlannerOpen((o) => !o)}
-            className="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] hover:border-[#6D4DA8]/50 dark:hover:border-[#D5FF72]/50 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Layers className="w-3.5 h-3.5 text-purple-400" />
+            <Layers className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#B9A1E8]" />
             <span>Mission Planner ({missionTaskPct}%)</span>
             {plannerOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
@@ -633,7 +633,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
             onChange={(e) => {
               if (e.target.value) handleLoadTemplate(e.target.value);
             }}
-            className="bg-white dark:bg-[#0d142d] border border-slate-200 dark:border-white/15 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-cyan-300 focus:outline-none cursor-pointer"
+            className="bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-xl px-3 py-2 text-xs text-[#211A29] dark:text-[#D5FF72] focus:outline-none cursor-pointer"
           >
             <option value="">New from template...</option>
             {STARTER_TEMPLATES.map((t) => (
@@ -648,16 +648,16 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
       {/* Collapsible Project Mission Planner */}
       {plannerOpen && (
         <section className="glass-panel-elevated rounded-2xl p-4 sm:p-5 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15 pb-4">
             <div className="space-y-1">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
                 Active Project Mission · {activeProject.files.length} file{activeProject.files.length === 1 ? '' : 's'}
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
                   {activeProject.name}
                 </h2>
-                <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                <span className="text-[11px] font-mono text-emerald-600 dark:text-[#D5FF72]">
                   {completedMissionTasks}/{missionState.tasks.length} tasks done ({missionTaskPct}%)
                 </span>
               </div>
@@ -674,8 +674,8 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                     onClick={() => updateMissionState((prev) => ({ ...prev, stage }))}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       isCurr
-                        ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                        ? 'bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] font-bold shadow-sm'
+                        : 'bg-[#F8F5F0] dark:bg-[#30253A]/70 text-[#6E5C8A] dark:text-[#B9A1E8] hover:bg-[#E2D9EC]/60 dark:hover:bg-[#30253A]'
                     }`}
                   >
                     {stage}
@@ -703,14 +703,14 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                     }
                     className={`p-2.5 rounded-xl border text-left text-xs flex items-center gap-2 transition-colors cursor-pointer ${
                       task.done
-                        ? 'bg-emerald-500/10 border-emerald-500/30 text-slate-600 dark:text-slate-300 line-through'
-                        : 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 text-slate-900 dark:text-white hover:border-cyan-400/40'
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-[#6E5C8A] dark:text-[#B9A1E8] line-through'
+                        : 'bg-[#F8F5F0] dark:bg-[#30253A]/60 border-[#E2D9EC] dark:border-[#B9A1E8]/15 text-[#211A29] dark:text-[#F8F5F0] hover:border-[#6D4DA8]/40 dark:hover:border-[#D5FF72]/40'
                     }`}
                   >
                     {task.done ? (
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     ) : (
-                      <Circle className="w-4 h-4 text-slate-400 shrink-0" />
+                      <Circle className="w-4 h-4 text-[#8E7AAE] shrink-0" />
                     )}
                     <span className="truncate">{task.text}</span>
                   </button>
@@ -737,11 +737,11 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                   value={newTaskText}
                   onChange={(e) => setNewTaskText(e.target.value)}
                   placeholder="Add milestone task (e.g. Connect API endpoint)..."
-                  className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400"
+                  className="flex-1 px-3 py-1.5 rounded-xl bg-[#F8F5F0] dark:bg-[#30253A]/60 border border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#6D4DA8] dark:focus:border-[#D5FF72]"
                 />
                 <button
                   type="submit"
-                  className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-slate-800 dark:hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  className="px-3 py-1.5 rounded-xl bg-[#211A29] dark:bg-[#30253A] hover:bg-[#30253A] dark:hover:bg-[#8E7AAE]/30 text-[#F8F5F0] text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Task</span>
@@ -788,7 +788,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                   <button
                     type="button"
                     onClick={() => onNavigateTab('ai-features')}
-                    className="px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-700 dark:text-cyan-300 text-[11px] font-semibold hover:bg-cyan-500/20 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-xl bg-[#D5FF72]/15 border border-[#6D4DA8]/30 dark:border-[#D5FF72]/40 text-[#211A29] dark:text-[#D5FF72] text-[11px] font-semibold hover:bg-[#D5FF72]/25 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub &amp; Doc Generator</span>
@@ -796,7 +796,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                   <button
                     type="button"
                     onClick={() => onNavigateTab('academy')}
-                    className="px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-400/30 text-purple-700 dark:text-purple-300 text-[11px] font-semibold hover:bg-purple-500/20 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-xl bg-[#B9A1E8]/15 border border-[#B9A1E8]/40 text-[#6D4DA8] dark:text-[#B9A1E8] text-[11px] font-semibold hover:bg-[#B9A1E8]/25 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     <Rocket className="w-3.5 h-3.5" />
                     <span>Deployment Guide</span>
@@ -810,8 +810,8 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-20 right-6 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-cyan-300 border border-cyan-500/40 shadow-xl text-xs font-medium flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-400" />
+        <div className="fixed bottom-20 right-6 z-50 px-4 py-2.5 rounded-xl bg-[#30253A] text-[#D5FF72] border border-[#B9A1E8]/40 shadow-xl text-xs font-medium flex items-center gap-2">
+          <Check className="w-4 h-4 text-[#D5FF72]" />
           <span>{toast}</span>
         </div>
       )}
@@ -825,7 +825,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                 value={activeProject.id}
                 onChange={(e) => handleSelectProject(e.target.value)}
                 aria-label="Select saved project"
-                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none"
+                className="bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] focus:outline-none"
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -841,7 +841,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                   setRenamingProject(true);
                 }}
                 title="Rename current project"
-                className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-cyan-400 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#E2D9EC]/50 dark:bg-[#30253A] text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#6D4DA8] dark:hover:text-[#D5FF72] cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5" />
               </button>
@@ -863,7 +863,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                 value={projectNameDraft}
                 onChange={(e) => setProjectNameDraft(e.target.value)}
                 autoFocus
-                className="bg-slate-950 border border-cyan-500 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none"
+                className="bg-[#211A29] border border-[#D5FF72] rounded-lg px-2.5 py-1 text-xs text-[#F8F5F0] focus:outline-none"
               />
               <button
                 type="submit"
@@ -874,7 +874,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
               <button
                 type="button"
                 onClick={() => setRenamingProject(false)}
-                className="p-1.5 rounded-lg bg-slate-800 text-slate-300 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#30253A] text-[#B9A1E8] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -886,7 +886,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
             value={activeProject.projectType}
             onChange={(e) => handleSwitchProjectLanguage(e.target.value as ProjectType)}
             aria-label="Runtime Environment"
-            className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-cyan-600 dark:text-cyan-300 font-mono focus:outline-none cursor-pointer"
+            className="bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-lg px-2.5 py-1.5 text-xs text-[#6D4DA8] dark:text-[#D5FF72] font-mono focus:outline-none cursor-pointer"
           >
             <option value="web">Web (HTML/CSS/JS)</option>
             <option value="javascript">JavaScript (Node)</option>
@@ -901,7 +901,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
           <button
             type="button"
             onClick={handleCreateBlankProject}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-[#E2D9EC]/50 dark:bg-[#30253A] hover:bg-[#E2D9EC] dark:hover:bg-[#8E7AAE]/30 text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1 cursor-pointer"
           >
             <FolderPlus className="w-3.5 h-3.5" />
             <span>New</span>
@@ -910,7 +910,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
           <button
             type="button"
             onClick={handleSaveProject}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-[#E2D9EC]/50 dark:bg-[#30253A] hover:bg-[#E2D9EC] dark:hover:bg-[#8E7AAE]/30 text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5 text-emerald-500" />
             <span>Save</span>
@@ -927,7 +927,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
           <button
             type="button"
             onClick={() => importInputRef.current?.click()}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-[#E2D9EC]/50 dark:bg-[#30253A] hover:bg-[#E2D9EC] dark:hover:bg-[#8E7AAE]/30 text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Import</span>
@@ -936,7 +936,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
           <button
             type="button"
             onClick={handleExportActiveFile}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-[#E2D9EC]/50 dark:bg-[#30253A] hover:bg-[#E2D9EC] dark:hover:bg-[#8E7AAE]/30 text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export</span>
@@ -946,7 +946,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
             type="button"
             onClick={handleDeleteProject}
             title="Delete current project"
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-600 hover:text-white text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer transition-colors"
+            className="px-2.5 py-1.5 rounded-lg bg-[#E2D9EC]/50 dark:bg-[#30253A] hover:bg-rose-600 hover:text-white text-[#6E5C8A] dark:text-[#B9A1E8] flex items-center gap-1 cursor-pointer transition-colors"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Delete</span>
@@ -962,11 +962,11 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
         {/* LEFT PANE: Multi-File Tabs + Code Editor + Primary Action Bar */}
         <div
           style={{ '--left-w': `${leftPanePercent}%` } as React.CSSProperties}
-          className="lg:w-[var(--left-w)] bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-3 shadow-sm flex flex-col justify-between min-w-0"
+          className="lg:w-[var(--left-w)] bg-white dark:bg-[#211A29]/95 border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-2xl p-3.5 space-y-3 shadow-sm flex flex-col justify-between min-w-0"
         >
           <div className="space-y-3 flex-1 flex flex-col">
             {/* Multi-file Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15">
               {activeProject.files.map((file) => {
                 const isSelected = file.id === activeFile.id;
                 return (
@@ -974,8 +974,8 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                     key={file.id}
                     className={`group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono shrink-0 border transition-colors ${
                       isSelected
-                        ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-600 dark:text-cyan-300 font-semibold'
-                        : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#D5FF72]/15 border-[#6D4DA8]/40 dark:border-[#D5FF72]/50 text-[#6D4DA8] dark:text-[#D5FF72] font-semibold'
+                        : 'bg-[#F8F5F0] dark:bg-[#30253A]/70 border-[#E2D9EC] dark:border-[#B9A1E8]/15 text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
                     }`}
                   >
                     <button
@@ -1006,7 +1006,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                   type="button"
                   onClick={() => setCreatingFile(true)}
                   title="Add file to project"
-                  className="px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1 shrink-0 cursor-pointer"
+                  className="px-2 py-1.5 rounded-lg text-xs text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#6D4DA8] dark:hover:text-[#D5FF72] hover:bg-[#E2D9EC]/50 dark:hover:bg-[#30253A] flex items-center gap-1 shrink-0 cursor-pointer"
                 >
                   <FilePlus className="w-3.5 h-3.5" />
                   <span>Add File</span>
@@ -1025,7 +1025,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                     onChange={(e) => setNewFileName(e.target.value)}
                     placeholder="utils.py / app.js"
                     autoFocus
-                    className="w-32 bg-slate-950 border border-cyan-500 rounded px-2 py-1 text-xs text-white font-mono focus:outline-none"
+                    className="w-32 bg-[#211A29] border border-[#D5FF72] rounded px-2 py-1 text-xs text-[#F8F5F0] font-mono focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -1039,7 +1039,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                       setCreatingFile(false);
                       setNewFileName('');
                     }}
-                    className="p-1 rounded bg-slate-800 text-slate-300 cursor-pointer"
+                    className="p-1 rounded bg-[#30253A] text-[#B9A1E8] cursor-pointer"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -1062,7 +1062,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
           </div>
 
           {/* Sandbox Action Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2D9EC] dark:border-[#B9A1E8]/15">
             <div className="flex items-center gap-2">
               {activeFile.language !== 'html' && activeFile.language !== 'css' && (
                 <>
@@ -1104,7 +1104,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
             <button
               type="button"
               onClick={() => handleAnalyseWithAI()}
-              className="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+              className="px-4 py-2 text-xs font-bold text-[#211A29] bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               <Bug className="w-3.5 h-3.5" />
               <span>Analyse with AI</span>
@@ -1122,23 +1122,23 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
           }}
           className="hidden lg:flex w-3 items-center justify-center cursor-col-resize group select-none"
         >
-          <div className="w-1 h-16 rounded-full bg-slate-300 dark:bg-slate-800 group-hover:bg-cyan-500 transition-colors" />
+          <div className="w-1 h-16 rounded-full bg-[#E2D9EC] dark:bg-[#30253A] group-hover:bg-[#6D4DA8] dark:group-hover:bg-[#D5FF72] transition-colors" />
         </div>
 
         {/* RIGHT PANE: Output / Live Preview OR AI Bug Troubleshooter */}
         <div
-          className="lg:flex-1 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col min-w-0 shadow-sm"
+          className="lg:flex-1 bg-white dark:bg-[#211A29]/95 border border-[#E2D9EC] dark:border-[#B9A1E8]/20 rounded-2xl p-3.5 flex flex-col min-w-0 shadow-sm"
         >
           {/* Right Pane Tab Switcher */}
-          <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15">
+            <div className="flex items-center gap-1.5 bg-[#F8F5F0] dark:bg-[#30253A]/70 p-1 rounded-xl border border-[#E2D9EC] dark:border-[#B9A1E8]/15">
               <button
                 type="button"
                 onClick={() => setRightTab('output')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   rightTab === 'output'
                     ? 'bg-emerald-600 text-white shadow'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
                 }`}
               >
                 {isWebPreviewMode ? <Eye className="w-3.5 h-3.5" /> : <Terminal className="w-3.5 h-3.5" />}
@@ -1150,8 +1150,8 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                 onClick={() => setRightTab('troubleshooter')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   rightTab === 'troubleshooter'
-                    ? 'bg-purple-600 text-white shadow'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#6D4DA8] text-[#F8F5F0] shadow'
+                    : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
                 }`}
               >
                 <Bug className="w-3.5 h-3.5" />
@@ -1180,13 +1180,13 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
               ) : (
                 <div className="flex flex-col h-full space-y-3">
                   {/* Stdin Input Box */}
-                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <div className="bg-[#211A29] border border-[#B9A1E8]/20 rounded-xl p-2.5 space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#B9A1E8]/80">
                       <span>Standard Input (stdin)</span>
                       <button
                         type="button"
                         onClick={handleResetOutput}
-                        className="text-slate-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+                        className="text-[#B9A1E8]/80 hover:text-[#D5FF72] flex items-center gap-1 cursor-pointer"
                       >
                         <RotateCcw className="w-3 h-3" /> Clear Output
                       </button>
@@ -1198,15 +1198,15 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                       }
                       rows={2}
                       placeholder="Optional program input lines (e.g., for input(), scanf, cin)..."
-                      className="w-full font-mono text-xs bg-slate-900 text-slate-200 border border-slate-800 rounded-lg p-2 focus:outline-none focus:border-cyan-500 resize-y"
+                      className="w-full font-mono text-xs bg-[#30253A] text-[#F8F5F0] border border-[#B9A1E8]/20 rounded-lg p-2 focus:outline-none focus:border-[#D5FF72] resize-y"
                     />
                   </div>
 
                   {/* Execution Result Panel */}
-                  <div className="flex-1 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
-                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <div className="flex-1 bg-[#211A29] border border-[#B9A1E8]/20 rounded-xl overflow-hidden flex flex-col">
+                    <div className="px-3 py-2 bg-[#30253A] border-b border-[#B9A1E8]/20 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                       <div className="flex items-center gap-2">
-                        <span className="text-slate-300 font-semibold">Sandbox Terminal</span>
+                        <span className="text-[#F8F5F0] font-semibold">Sandbox Terminal</span>
                         {executionOutput && (
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
@@ -1221,7 +1221,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                       </div>
 
                       {executionOutput && (
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-[10px] text-[#B9A1E8]/80">
                           {executionOutput.engine} · {executionOutput.executionTimeMs}ms · exit{' '}
                           {executionOutput.exitCode ?? '—'}
                         </span>
@@ -1230,14 +1230,14 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
 
                     <div className="flex-1 p-3 font-mono text-xs overflow-y-auto space-y-3">
                       {!executionOutput && !running && (
-                        <div className="text-slate-500 py-8 text-center space-y-2">
+                        <div className="text-[#B9A1E8]/80 py-8 text-center space-y-2">
                           <p>Click <strong>Run Code</strong> to execute {activeFile.name} inside an isolated backend sandbox.</p>
-                          <p className="text-[11px] text-slate-600">Time limit: 4s · Output cap: 64KB · No host access</p>
+                          <p className="text-[11px] text-[#8E7AAE]">Time limit: 4s · Output cap: 64KB · No host access</p>
                         </div>
                       )}
 
                       {running && (
-                        <div className="text-cyan-400 animate-pulse">
+                        <div className="text-[#D5FF72] animate-pulse">
                           Running {activeFile.name} in isolated sandbox...
                         </div>
                       )}
@@ -1249,7 +1249,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                               <div className="text-[10px] uppercase text-emerald-400 font-bold">
                                 stdout
                               </div>
-                              <pre className="p-2.5 rounded-lg bg-slate-900 text-slate-100 whitespace-pre-wrap break-words border border-slate-800">
+                              <pre className="p-2.5 rounded-lg bg-[#30253A] text-[#F8F5F0] whitespace-pre-wrap break-words border border-[#B9A1E8]/20">
                                 {executionOutput.stdout}
                               </pre>
                             </div>
@@ -1264,7 +1264,7 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                                 <button
                                   type="button"
                                   onClick={() => handleAnalyseWithAI(executionOutput.stderr)}
-                                  className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-sans font-semibold flex items-center gap-1 cursor-pointer shadow"
+                                  className="px-2.5 py-1 rounded-lg bg-[#6D4DA8] hover:bg-[#8E7AAE] text-[#F8F5F0] text-[11px] font-sans font-semibold flex items-center gap-1 cursor-pointer shadow"
                                 >
                                   <Sparkles className="w-3 h-3" />
                                   <span>Debug This Error</span>
@@ -1277,28 +1277,28 @@ export function PlaygroundView({ onNavigateTab }: PlaygroundViewProps) {
                           )}
 
                           {!executionOutput.stdout && !executionOutput.stderr && executionOutput.ok && (
-                            <div className="text-slate-400">
+                            <div className="text-[#B9A1E8]/80">
                               Program exited with code 0 and produced no output.
                             </div>
                           )}
 
                           {/* Original vs Corrected Output Comparison after AI Auto Fix */}
                           {awaitingPostFixComparison && previousOutputSnapshot && (
-                            <div className="pt-2 border-t border-slate-800 space-y-2">
-                              <div className="flex items-center gap-1.5 text-[11px] font-sans font-bold text-cyan-300">
+                            <div className="pt-2 border-t border-[#B9A1E8]/20 space-y-2">
+                              <div className="flex items-center gap-1.5 text-[11px] font-sans font-bold text-[#D5FF72]">
                                 <GitCompare className="w-3.5 h-3.5" />
                                 <span>Original vs Corrected Output Comparison</span>
                               </div>
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                                <div className="p-2 rounded-lg bg-slate-900 border border-rose-500/30 space-y-1">
+                                <div className="p-2 rounded-lg bg-[#30253A] border border-rose-500/30 space-y-1">
                                   <div className="text-[10px] uppercase text-rose-400 font-bold">
                                     Before AI Fix ({previousOutputSnapshot.status})
                                   </div>
-                                  <pre className="text-[11px] text-slate-300 whitespace-pre-wrap break-words max-h-28 overflow-y-auto">
+                                  <pre className="text-[11px] text-[#F8F5F0]/80 whitespace-pre-wrap break-words max-h-28 overflow-y-auto">
                                     {previousOutputSnapshot.stderr || previousOutputSnapshot.stdout || '(empty)'}
                                   </pre>
                                 </div>
-                                <div className="p-2 rounded-lg bg-slate-900 border border-emerald-500/30 space-y-1">
+                                <div className="p-2 rounded-lg bg-[#30253A] border border-emerald-500/30 space-y-1">
                                   <div className="text-[10px] uppercase text-emerald-400 font-bold">
                                     After AI Fix ({executionOutput.status})
                                   </div>

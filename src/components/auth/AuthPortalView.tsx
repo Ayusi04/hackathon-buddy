@@ -382,24 +382,24 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
   // Unverified logged-in user gate (blocks dashboard until email verified)
   if (isAuthenticated && !isVerified && firebaseUser) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between p-4 sm:p-8">
-        <div className="max-w-lg mx-auto w-full my-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+      <div className="min-h-screen bg-[#F8F5F0] dark:bg-[#211A29] text-[#211A29] dark:text-[#F8F5F0] flex flex-col justify-between p-4 sm:p-8">
+        <div className="max-w-lg mx-auto w-full my-auto bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#B9A1E8] to-[#D5FF72] flex items-center justify-center text-[#211A29]">
                 <Mail className="w-4 h-4" />
               </div>
               <div>
-                <h1 className="text-lg font-extrabold text-slate-900 dark:text-white">Verify Your Email</h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Account verification required</p>
+                <h1 className="text-lg font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Verify Your Email</h1>
+                <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">Account verification required</p>
               </div>
             </div>
             <button
               onClick={onToggleTheme}
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+              className="p-2 rounded-xl bg-[#E2D9EC]/60 dark:bg-[#211A29] text-[#6D4DA8] dark:text-[#B9A1E8] cursor-pointer"
               aria-label="Toggle theme"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-[#D5FF72]" /> : <Moon className="w-4 h-4 text-[#6D4DA8]" />}
             </button>
           </div>
 
@@ -429,7 +429,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
             <button
               onClick={handleCheckVerified}
               disabled={checkingVerify}
-              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${checkingVerify ? 'animate-spin' : ''}`} />
               <span>{checkingVerify ? 'Checking Verification Status...' : "I've Verified My Email — Continue"}</span>
@@ -438,7 +438,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
             <button
               onClick={handleResendVerification}
               disabled={resendingVerify || resendCooldown > 0}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#E2D9EC]/60 dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] hover:bg-[#B9A1E8]/20 disabled:opacity-50 cursor-pointer"
             >
               {resendingVerify
                 ? 'Sending Email...'
@@ -449,7 +449,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
 
             <button
               onClick={() => void logout()}
-              className="w-full py-2 px-4 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2 px-4 rounded-xl text-xs font-semibold text-[#6E5C8A] hover:text-[#211A29] dark:text-[#8E7AAE] dark:hover:text-[#F8F5F0] flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out / Use Different Account</span>
@@ -461,15 +461,15 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7ff] dark:bg-[#060919] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F8F5F0] dark:bg-[#211A29] text-[#211A29] dark:text-[#F8F5F0] flex flex-col">
       {/* Top Bar */}
-      <header className="border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#080d22]/80 backdrop-blur-xl">
+      <header className="border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15 bg-[#F8F5F0]/85 dark:bg-[#211A29]/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#B9A1E8] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-lg shadow-[#B9A1E8]/20">
               <Rocket className="w-4 h-4" />
             </div>
-            <span className="font-extrabold tracking-tight bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 bg-clip-text text-transparent">
+            <span className="font-extrabold tracking-tight bg-gradient-to-r from-[#6D4DA8] via-purple-600 to-fuchsia-600 dark:from-[#F8F5F0] dark:via-[#B9A1E8] dark:to-[#D5FF72] bg-clip-text text-transparent">
               HACKATHON BUDDY
             </span>
           </div>
@@ -477,16 +477,16 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
           <div className="flex items-center gap-3">
             <button
               onClick={() => switchMode(mode === 'register' ? 'login' : 'register')}
-              className="text-xs font-semibold px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-purple-500/40 cursor-pointer whitespace-nowrap"
+              className="text-xs font-semibold px-3.5 py-1.5 rounded-xl border border-[#E2D9EC] dark:border-[#B9A1E8]/25 bg-white dark:bg-[#30253A] text-[#211A29] dark:text-[#F8F5F0] hover:border-[#B9A1E8]/60 cursor-pointer whitespace-nowrap"
             >
               {mode === 'register' ? 'Already have an account? Log In' : 'Student Sign Up'}
             </button>
             <button
               onClick={onToggleTheme}
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              className="p-2 rounded-xl bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6D4DA8] dark:text-[#B9A1E8] hover:bg-[#E2D9EC]/50 dark:hover:bg-[#30253A]/80 cursor-pointer"
               aria-label="Toggle theme"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-[#D5FF72]" /> : <Moon className="w-4 h-4 text-[#6D4DA8]" />}
             </button>
           </div>
         </div>
@@ -495,35 +495,35 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
       {/* Main Split Workspace */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Branding Panel */}
-        <section className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#0d1330] via-[#13193f] to-[#1e1548] text-white p-7 sm:p-9 border border-purple-500/25 shadow-2xl space-y-6">
-          <div className="text-xs font-semibold text-pink-300 tracking-wide">
+        <section className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#211A29] via-[#30253A] to-[#422c54] text-[#F8F5F0] p-7 sm:p-9 border border-[#B9A1E8]/30 shadow-2xl space-y-6">
+          <div className="text-xs font-semibold text-[#D5FF72] tracking-wide">
             Student Developer Platform
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-balance">
             Your Personal Workspace to{' '}
-            <span className="bg-gradient-to-r from-pink-400 via-purple-300 to-cyan-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#B9A1E8] via-[#F8F5F0] to-[#D5FF72] bg-clip-text text-transparent">
               Learn, Build & Compete.
             </span>
           </h1>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#B9A1E8] leading-relaxed">
             Sign in to save your AI Buddy chats, custom Study Roadmaps, Code Sandbox projects, Bug Troubleshooter diagnostics, and West Bengal hackathon reminders across sessions.
           </p>
 
-          <div className="space-y-3 pt-2 text-xs text-slate-200">
-            <div className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
-              <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+          <div className="space-y-3 pt-2 text-xs text-[#F8F5F0]">
+            <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#211A29]/60 border border-[#B9A1E8]/20">
+              <ShieldCheck className="w-4 h-4 text-[#D5FF72] shrink-0 mt-0.5" />
               <div>
                 <div className="font-bold">Protected Per-Student Data</div>
-                <div className="text-slate-400 mt-0.5">
+                <div className="text-[#B9A1E8] mt-0.5">
                   Verified accounts, Firestore ownership rules, and server-verified sessions isolate every student workspace.
                 </div>
               </div>
             </div>
-            <div className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
-              <Sparkles className="w-4 h-4 text-pink-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 rounded-2xl bg-[#211A29]/60 border border-[#B9A1E8]/20">
+              <Sparkles className="w-4 h-4 text-[#B9A1E8] shrink-0 mt-0.5" />
               <div>
                 <div className="font-bold">Instant Cloud Sync</div>
-                <div className="text-slate-400 mt-0.5">
+                <div className="text-[#B9A1E8] mt-0.5">
                   Log out and return from any device—your saved projects, roadmaps, and event bookmarks restore automatically.
                 </div>
               </div>
@@ -581,8 +581,8 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
           {mode === 'login' && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Welcome Back</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <h2 className="text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Welcome Back</h2>
+                <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE] mt-1">
                   Sign in to access your Hackathon Buddy student dashboard.
                 </p>
               </div>
@@ -591,7 +591,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={submittingGoogle || submittingLogin}
-                className="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 hover:border-cyan-500/60 text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 transition-colors"
+                className="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/30 hover:border-[#B9A1E8] text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 transition-colors"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12S6.7 21.6 12 21.6c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z" />
@@ -599,15 +599,15 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                 <span>{submittingGoogle ? 'Connecting to Google...' : 'Continue with Google'}</span>
               </button>
 
-              <div className="flex items-center gap-3 text-[11px] text-slate-400">
-                <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+              <div className="flex items-center gap-3 text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">
+                <div className="h-px flex-1 bg-[#E2D9EC] dark:bg-[#B9A1E8]/20" />
                 <span>or sign in with email</span>
-                <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                <div className="h-px flex-1 bg-[#E2D9EC] dark:bg-[#B9A1E8]/20" />
               </div>
 
               <form onSubmit={handleLoginSubmit} className="space-y-4" noValidate>
                 <div className="space-y-1.5">
-                  <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="login-email" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                     Email Address
                   </label>
                   <input
@@ -618,19 +618,19 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="student@college.edu"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:ring-2 focus:ring-[#B9A1E8]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="login-password" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Password
                     </label>
                     <button
                       type="button"
                       onClick={() => switchMode('forgot')}
-                      className="text-xs font-semibold text-pink-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                     >
                       Forgot Password?
                     </button>
@@ -644,13 +644,13 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full px-3.5 py-2.5 pr-11 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3.5 py-2.5 pr-11 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:ring-2 focus:ring-[#B9A1E8]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowLoginPw(!showLoginPw)}
                       aria-label={showLoginPw ? 'Hide password' : 'Show password'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E5C8A] dark:text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0] cursor-pointer"
                     >
                       {showLoginPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -658,12 +658,12 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <label className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#6E5C8A] dark:text-[#B9A1E8] cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="rounded border-slate-300 dark:border-slate-700 text-purple-600 focus:ring-purple-500"
+                      className="rounded border-[#E2D9EC] dark:border-[#B9A1E8]/30 text-[#6D4DA8] focus:ring-[#B9A1E8]"
                     />
                     <span>Remember Me across browser restarts</span>
                   </label>
@@ -672,19 +672,19 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                 <button
                   type="submit"
                   disabled={submittingLogin || submittingGoogle}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] text-xs font-bold shadow-md hover:opacity-95 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Lock className="w-4 h-4" />
                   <span>{submittingLogin ? 'Signing In...' : 'Log In'}</span>
                 </button>
               </form>
 
-              <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-center text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
                 New to Hackathon Buddy?{' '}
                 <button
                   type="button"
                   onClick={() => switchMode('register')}
-                  className="font-bold text-pink-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                  className="font-bold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                 >
                   Create a Student Account
                 </button>
@@ -697,8 +697,8 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
             <div className="space-y-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Student Registration</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <h2 className="text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Student Registration</h2>
+                  <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE] mt-1">
                     Create your personal developer profile to sync projects and progress.
                   </p>
                 </div>
@@ -706,7 +706,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                   type="button"
                   onClick={handleGoogleSignIn}
                   disabled={submittingGoogle || submittingRegister}
-                  className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-semibold hover:border-cyan-500/60 flex items-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
+                  className="px-3 py-2 rounded-xl border border-[#E2D9EC] dark:border-[#B9A1E8]/30 bg-[#F8F5F0] dark:bg-[#211A29] text-xs font-semibold hover:border-[#B9A1E8] flex items-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   <span>Sign up with Google</span>
                 </button>
@@ -715,7 +715,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
               <form onSubmit={handleRegisterSubmit} className="space-y-4" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label htmlFor="reg-fullname" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-fullname" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Full Name <span className="text-pink-500">*</span>
                     </label>
                     <input
@@ -725,13 +725,13 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                       value={regFullName}
                       onChange={(e) => setRegFullName(e.target.value)}
                       placeholder="Aarav Roy"
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                     />
                     {regErrors.fullName && <p className="text-[11px] text-red-500">{regErrors.fullName}</p>}
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="reg-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-email" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Email Address <span className="text-pink-500">*</span>
                     </label>
                     <input
@@ -741,7 +741,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                       value={regEmail}
                       onChange={(e) => setRegEmail(e.target.value)}
                       placeholder="aarav@jadavpuruniversity.in"
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                     />
                     {regErrors.email && <p className="text-[11px] text-red-500">{regErrors.email}</p>}
                   </div>
@@ -749,7 +749,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label htmlFor="reg-password" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-password" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Password <span className="text-pink-500">*</span>
                     </label>
                     <div className="relative">
@@ -760,13 +760,13 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                         value={regPassword}
                         onChange={(e) => setRegPassword(e.target.value)}
                         placeholder="Min 8 chars, mixed + symbol"
-                        className="w-full px-3.5 py-2 pr-10 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                        className="w-full px-3.5 py-2 pr-10 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                       />
                       <button
                         type="button"
                         onClick={() => setShowRegPw(!showRegPw)}
                         aria-label={showRegPw ? 'Hide password' : 'Show password'}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E5C8A] dark:text-[#8E7AAE] cursor-pointer"
                       >
                         {showRegPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -782,21 +782,21 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                                   ? pwStrength.score <= 2
                                     ? 'bg-amber-500'
                                     : pwStrength.score === 3
-                                      ? 'bg-cyan-500'
+                                      ? 'bg-[#B9A1E8]'
                                       : 'bg-emerald-500'
-                                  : 'bg-slate-200 dark:bg-slate-800'
+                                  : 'bg-[#E2D9EC] dark:bg-[#211A29]'
                               }`}
                             />
                           ))}
                         </div>
-                        <p className="text-[11px] text-slate-500">Strength: {pwStrength.label}</p>
+                        <p className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">Strength: {pwStrength.label}</p>
                       </div>
                     )}
                     {regErrors.password && <p className="text-[11px] text-red-500">{regErrors.password}</p>}
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="reg-confirm-password" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-confirm-password" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Confirm Password <span className="text-pink-500">*</span>
                     </label>
                     <div className="relative">
@@ -807,13 +807,13 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                         value={regConfirmPassword}
                         onChange={(e) => setRegConfirmPassword(e.target.value)}
                         placeholder="Re-enter password"
-                        className="w-full px-3.5 py-2 pr-10 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                        className="w-full px-3.5 py-2 pr-10 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                       />
                       <button
                         type="button"
                         onClick={() => setShowRegConfirmPw(!showRegConfirmPw)}
                         aria-label={showRegConfirmPw ? 'Hide confirm password' : 'Show confirm password'}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E5C8A] dark:text-[#8E7AAE] cursor-pointer"
                       >
                         {showRegConfirmPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -824,7 +824,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="sm:col-span-2 space-y-1">
-                    <label htmlFor="reg-college" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-college" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       College / University Name <span className="text-pink-500">*</span>
                     </label>
                     <input
@@ -834,20 +834,20 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                       value={regCollege}
                       onChange={(e) => setRegCollege(e.target.value)}
                       placeholder="Jadavpur University / MAKAUT"
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                     />
                     {regErrors.college && <p className="text-[11px] text-red-500">{regErrors.college}</p>}
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="reg-year" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-year" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Academic Year <span className="text-pink-500">*</span>
                     </label>
                     <select
                       id="reg-year"
                       value={regYear}
                       onChange={(e) => setRegYear(e.target.value as AcademicYear)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                      className="w-full px-3 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                     >
                       {ACADEMIC_YEARS.map((yr) => (
                         <option key={yr} value={yr}>
@@ -859,7 +859,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="reg-course" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="reg-course" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                     Course / Department <span className="text-pink-500">*</span>
                   </label>
                   <input
@@ -869,14 +869,14 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                     value={regCourse}
                     onChange={(e) => setRegCourse(e.target.value)}
                     placeholder="B.Tech Computer Science & Engineering"
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                   />
                   {regErrors.course && <p className="text-[11px] text-red-500">{regErrors.course}</p>}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label htmlFor="reg-skills" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-skills" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Skills (optional, comma-separated)
                     </label>
                     <input
@@ -885,12 +885,12 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                       value={regSkills}
                       onChange={(e) => setRegSkills(e.target.value)}
                       placeholder="React, Python, TypeScript"
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="reg-interests" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label htmlFor="reg-interests" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                       Areas of Interest (optional)
                     </label>
                     <input
@@ -899,26 +899,26 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                       value={regInterests}
                       onChange={(e) => setRegInterests(e.target.value)}
                       placeholder="AI/ML, Web3, Smart India Hackathon"
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-between gap-4 p-3 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/20">
                   <div className="flex items-center gap-3">
                     {regAvatar ? (
                       <img src={regAvatar} alt="Avatar preview" className="w-10 h-10 rounded-full object-cover" />
                     ) : (
-                      <div className="w-10 h-10 rounded-full bg-purple-500/20 text-purple-500 flex items-center justify-center text-xs font-bold">
+                      <div className="w-10 h-10 rounded-full bg-[#B9A1E8]/20 text-[#6D4DA8] dark:text-[#B9A1E8] flex items-center justify-center text-xs font-bold">
                         {regFullName ? regFullName.slice(0, 2).toUpperCase() : 'HB'}
                       </div>
                     )}
                     <div className="text-xs">
-                      <div className="font-semibold text-slate-700 dark:text-slate-200">Profile Picture (optional)</div>
-                      <div className="text-[11px] text-slate-500">Square JPG or PNG image</div>
+                      <div className="font-semibold text-[#211A29] dark:text-[#F8F5F0]">Profile Picture (optional)</div>
+                      <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">Square JPG or PNG image</div>
                     </div>
                   </div>
-                  <label className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer hover:border-purple-500 flex items-center gap-1.5">
+                  <label className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#30253A] border border-[#E2D9EC] dark:border-[#B9A1E8]/30 text-xs font-semibold cursor-pointer hover:border-[#B9A1E8] flex items-center gap-1.5">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload</span>
                     <input type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
@@ -928,19 +928,19 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                 <button
                   type="submit"
                   disabled={submittingRegister}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] text-xs font-bold shadow-md hover:opacity-95 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>{submittingRegister ? 'Creating Student Account...' : 'Create Student Account'}</span>
                 </button>
               </form>
 
-              <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-center text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
                 Already registered?{' '}
                 <button
                   type="button"
                   onClick={() => switchMode('login')}
-                  className="font-bold text-pink-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                  className="font-bold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                 >
                   Sign In
                 </button>
@@ -954,22 +954,22 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6E5C8A] hover:text-[#211A29] dark:text-[#8E7AAE] dark:hover:text-[#F8F5F0] cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Log In</span>
               </button>
 
               <div>
-                <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Reset Your Password</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <h2 className="text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Reset Your Password</h2>
+                <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE] mt-1">
                   Enter your registered email address and we will send you a time-limited reset link.
                 </p>
               </div>
 
               <form onSubmit={handleForgotSubmit} className="space-y-4" noValidate>
                 <div className="space-y-1.5">
-                  <label htmlFor="forgot-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="forgot-email" className="block text-xs font-semibold text-[#211A29] dark:text-[#B9A1E8]">
                     Registered Email Address
                   </label>
                   <input
@@ -979,14 +979,14 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
                     placeholder="student@college.edu"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#E2D9EC] dark:border-[#B9A1E8]/25 text-sm"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submittingForgot}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] text-xs font-bold shadow-md hover:opacity-95 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>{submittingForgot ? 'Sending Reset Link...' : 'Send Password Reset Link'}</span>
@@ -1082,7 +1082,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                   <button
                     type="submit"
                     disabled={submittingReset}
-                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold shadow-md hover:opacity-90 disabled:opacity-60 cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] text-xs font-bold shadow-md hover:opacity-95 disabled:opacity-60 cursor-pointer"
                   >
                     {submittingReset ? 'Updating Password...' : 'Update Password'}
                   </button>
@@ -1094,9 +1094,9 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
           {/* MODE 5: EMAIL VERIFICATION ACTION LINK HANDLER */}
           {mode === 'verify-action' && (
             <div className="space-y-5">
-              <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Email Verification</h2>
+              <h2 className="text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0]">Email Verification</h2>
               {checkingActionCode ? (
-                <p className="text-xs text-slate-500">Verifying your email link...</p>
+                <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">Verifying your email link...</p>
               ) : (
                 <button
                   type="button"
@@ -1104,7 +1104,7 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
                     clearUrlActionParams();
                     switchMode('login');
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#B9A1E8] to-[#D5FF72] text-[#211A29] text-xs font-bold cursor-pointer"
                 >
                   Continue to Log In
                 </button>

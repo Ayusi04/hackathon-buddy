@@ -43,6 +43,7 @@ import {
   loadManualStageIds,
 } from '../data/hackathonJourney';
 import {
+  MagneticButton,
   StaggerContainer,
   StaggerItem,
   TiltCard,
@@ -296,25 +297,25 @@ export function HeroSection({
   );
 
   const quickUniverseModules = [
-    { id: 'idea-lab', label: 'Idea Lab', desc: 'Generate & refine MVPs', icon: Lightbulb, color: 'text-violet-400 bg-violet-500/10' },
-    { id: 'tech-explorer', label: 'Tech Stack Explorer', desc: 'Visual stack & diagrams', icon: Layers, color: 'text-cyan-400 bg-cyan-500/10' },
-    { id: 'uiux-studio', label: 'UI/UX Studio', desc: 'Layouts, colors & flows', icon: Palette, color: 'text-blue-400 bg-blue-500/10' },
-    { id: 'code-companion', label: 'Code Companion', desc: 'Explain, code & debug', icon: Terminal, color: 'text-emerald-400 bg-emerald-500/10' },
-    { id: 'api-playground', label: 'API Playground', desc: 'Live GET/POST tester', icon: Globe, color: 'text-cyan-300 bg-cyan-500/10' },
-    { id: 'github-guide', label: 'GitHub Guide', desc: 'Commits, branches & PRs', icon: GitBranch, color: 'text-indigo-400 bg-indigo-500/10' },
-    { id: 'pitch-builder', label: 'Pitch Builder', desc: '8-slide judge deck', icon: Presentation, color: 'text-purple-400 bg-purple-500/10' },
-    { id: 'playground', label: 'My Projects', desc: 'Multi-file code sandbox', icon: Code2, color: 'text-emerald-300 bg-emerald-500/10' },
+    { id: 'idea-lab', label: 'Idea Lab', desc: 'Generate & refine MVPs', icon: Lightbulb, color: 'text-[#30253A] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15' },
+    { id: 'tech-explorer', label: 'Tech Stack Explorer', desc: 'Visual stack & diagrams', icon: Layers, color: 'text-[#6D4DA8] dark:text-[#B9A1E8] bg-[#B9A1E8]/20 dark:bg-[#B9A1E8]/15' },
+    { id: 'uiux-studio', label: 'UI/UX Studio', desc: 'Layouts, colors & flows', icon: Palette, color: 'text-[#30253A] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15' },
+    { id: 'code-companion', label: 'Code Companion', desc: 'Explain, code & debug', icon: Terminal, color: 'text-[#6D4DA8] dark:text-[#B9A1E8] bg-[#B9A1E8]/20 dark:bg-[#B9A1E8]/15' },
+    { id: 'api-playground', label: 'API Playground', desc: 'Live GET/POST tester', icon: Globe, color: 'text-[#30253A] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15' },
+    { id: 'github-guide', label: 'GitHub Guide', desc: 'Commits, branches & PRs', icon: GitBranch, color: 'text-[#6D4DA8] dark:text-[#B9A1E8] bg-[#B9A1E8]/20 dark:bg-[#B9A1E8]/15' },
+    { id: 'pitch-builder', label: 'Pitch Builder', desc: '8-slide judge deck', icon: Presentation, color: 'text-[#30253A] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15' },
+    { id: 'playground', label: 'My Projects', desc: 'Multi-file code sandbox', icon: Code2, color: 'text-[#6D4DA8] dark:text-[#B9A1E8] bg-[#B9A1E8]/20 dark:bg-[#B9A1E8]/15' },
   ];
 
   const featuredHackathon = HACKATHONS[0];
 
   const heroCategoryGrid = [
-    { id: 'web-dev', title: 'Web Dev', icon: Globe, color: 'text-cyan-400 bg-cyan-500/10' },
-    { id: 'python-dev', title: 'Python', icon: Code2, color: 'text-amber-400 bg-amber-500/10' },
-    { id: 'ai-ml', title: 'AI & ML', icon: Cpu, color: 'text-purple-400 bg-purple-500/10' },
-    { id: 'app-dev', title: 'Apps', icon: Smartphone, color: 'text-emerald-400 bg-emerald-500/10' },
-    { id: 'game-dev', title: 'Games', icon: Layout, color: 'text-pink-400 bg-pink-500/10' },
-    { id: 'ui-ux', title: 'UI / UX', icon: Palette, color: 'text-blue-400 bg-blue-500/10' },
+    { id: 'web-dev', title: 'Web Dev', icon: Globe, color: 'text-[#30253A] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15' },
+    { id: 'python-dev', title: 'Python', icon: Code2, color: 'text-[#6D4DA8] dark:text-[#B9A1E8] bg-[#B9A1E8]/20 dark:bg-[#B9A1E8]/15' },
+    { id: 'ai-ml', title: 'AI & ML', icon: Cpu, color: 'text-[#30253A] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15' },
+    { id: 'app-dev', title: 'Apps', icon: Smartphone, color: 'text-[#6D4DA8] dark:text-[#B9A1E8] bg-[#B9A1E8]/20 dark:bg-[#B9A1E8]/15' },
+    { id: 'game-dev', title: 'Games', icon: Layout, color: 'text-[#30253A] dark:text-[#D5FF72] bg-[#D5FF72]/20 dark:bg-[#D5FF72]/15' },
+    { id: 'ui-ux', title: 'UI / UX', icon: Palette, color: 'text-[#6D4DA8] dark:text-[#B9A1E8] bg-[#B9A1E8]/20 dark:bg-[#B9A1E8]/15' },
   ];
 
   const radius = 26;
@@ -327,21 +328,21 @@ export function HeroSection({
       <section className="glass-panel-elevated rounded-3xl p-5 sm:p-7 relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-gradient-to-br from-cyan-500/15 via-violet-600/20 to-transparent blur-3xl pointer-events-none"
+          className="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-gradient-to-br from-[#B9A1E8]/20 via-[#8E7AAE]/20 to-[#D5FF72]/15 blur-3xl pointer-events-none"
         />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4 min-w-0">
-            <BuddyMascot size="md" mood="friendly" />
+            <BuddyMascot size="md" mood="friendly" onClick={onOpenAiBuddy} />
 
             <div className="min-w-0 space-y-1">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
-                Your Personal Hackathon Universe · {firstName}
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
+                The Creative Hackathon Universe · {firstName}
               </div>
-              <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Hey, Builder! Ready to create something amazing?
+              <h1 className="text-xl sm:text-3xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight font-display">
+                Hey, {firstName}! Ready to turn a wild idea into reality?
               </h1>
-              <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+              <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] truncate">
                 {profile?.college || 'Set your college in Profile'} · {sandboxProjects.length} active project{sandboxProjects.length === 1 ? '' : 's'} · {completedStagesSet.size}/{HACKATHON_STAGES.length} missions completed
               </p>
             </div>
@@ -349,7 +350,7 @@ export function HeroSection({
 
           {/* Progress Ring & Primary Continue Building Button */}
           <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10">
+            <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/30 dark:border-[#B9A1E8]/20">
               <svg className="w-14 h-14 -rotate-90" viewBox="0 0 64 64">
                 <circle
                   cx="32"
@@ -358,7 +359,7 @@ export function HeroSection({
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="5"
-                  className="text-slate-200 dark:text-white/10"
+                  className="text-[#8E7AAE]/25 dark:text-[#B9A1E8]/15"
                 />
                 <circle
                   cx="32"
@@ -373,29 +374,28 @@ export function HeroSection({
                 />
                 <defs>
                   <linearGradient id="missionProgressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#22d3ee" />
-                    <stop offset="100%" stopColor="#10b981" />
+                    <stop offset="0%" stopColor="#B9A1E8" />
+                    <stop offset="100%" stopColor="#D5FF72" />
                   </linearGradient>
                 </defs>
               </svg>
               <div>
-                <div className="text-lg font-extrabold font-mono text-slate-900 dark:text-white">
+                <div className="text-lg font-extrabold font-mono text-[#211A29] dark:text-[#F8F5F0] tabular-nums">
                   {stageProgressPercent}%
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">
                   {completedStagesSet.size}/{HACKATHON_STAGES.length} Missions
                 </div>
               </div>
             </div>
 
-            <button
-              type="button"
+            <MagneticButton
               onClick={continueTarget.onClick}
-              className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 text-slate-950 text-xs font-extrabold shadow-lg shadow-cyan-500/20 hover:brightness-110 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2"
+              className="px-5 py-3 rounded-xl bg-[#D5FF72] text-[#211A29] text-xs font-extrabold shadow-lg shadow-[#D5FF72]/20 hover:brightness-105 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2"
             >
               <Play className="w-3.5 h-3.5" />
               <span>Continue Building</span>
-            </button>
+            </MagneticButton>
           </div>
         </div>
       </section>
@@ -403,50 +403,49 @@ export function HeroSection({
       {/* 2. Continue Building Card + Daily Micro-Challenge */}
       <StaggerContainer className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <StaggerItem className="lg:col-span-7">
-          <TiltCard maxTilt={4} className="h-full">
+          <TiltCard maxTilt={4} className="h-full rounded-3xl">
             <div className="h-full glass-panel rounded-3xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-br from-violet-600/10 via-transparent to-cyan-500/10 pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-br from-[#B9A1E8]/15 via-transparent to-[#D5FF72]/10 pointer-events-none"
               />
               <div className="relative space-y-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72] font-semibold">
                     {continueTarget.eyebrow}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE] tabular-nums">
                     Current Progress: {stageProgressPercent}%
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight font-display">
                   {continueTarget.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                <p className="text-xs sm:text-sm text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed max-w-2xl">
                   {continueTarget.subtitle}
                 </p>
               </div>
 
               <div className="relative flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
+                <MagneticButton
                   onClick={continueTarget.onClick}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold text-xs hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-2 whitespace-nowrap"
+                  className="px-5 py-2.5 rounded-xl bg-[#211A29] dark:bg-[#D5FF72] text-[#F8F5F0] dark:text-[#211A29] font-extrabold text-xs hover:opacity-95 transition-opacity cursor-pointer flex items-center gap-2 whitespace-nowrap"
                 >
                   <Play className="w-3.5 h-3.5" />
                   <span>{continueTarget.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </MagneticButton>
                 <button
                   type="button"
                   onClick={() => onNavigateTab('idea-lab')}
-                  className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 hover:border-cyan-400/50 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/30 dark:border-[#B9A1E8]/25 hover:border-[#D5FF72]/60 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] cursor-pointer whitespace-nowrap"
                 >
                   Open Idea Lab
                 </button>
                 <button
                   type="button"
                   onClick={onOpenStudyPlan}
-                  className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 hover:border-violet-400/50 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/30 dark:border-[#B9A1E8]/25 hover:border-[#B9A1E8] text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] cursor-pointer whitespace-nowrap"
                 >
                   AI Study Plan
                 </button>
@@ -456,64 +455,66 @@ export function HeroSection({
         </StaggerItem>
 
         <StaggerItem className="lg:col-span-5">
-          <div className="h-full glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                  <Flame className="w-4 h-4 text-orange-400" />
-                  <span>Daily Builder Challenge</span>
+          <TiltCard maxTilt={4} className="h-full rounded-3xl">
+            <div className="h-full glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">
+                    <Flame className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
+                    <span>Daily Builder Challenge</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">
+                    {dailyChallenge.track} · {dailyChallenge.duration}
+                  </span>
                 </div>
-                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                  {dailyChallenge.track} · {dailyChallenge.duration}
-                </span>
+
+                <h3 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0] font-display">
+                  {dailyChallenge.title}
+                </h3>
+                <p className="text-xs text-[#6E5C8A] dark:text-[#B9A1E8] leading-relaxed">
+                  {dailyChallenge.prompt}
+                </p>
+
+                {showChallengeHint && (
+                  <div className="p-3 rounded-xl bg-[#B9A1E8]/15 border border-[#B9A1E8]/40 text-[11px] text-[#30253A] dark:text-[#F8F5F0]">
+                    Hint: {dailyChallenge.hint}
+                  </div>
+                )}
               </div>
 
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-                {dailyChallenge.title}
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                {dailyChallenge.prompt}
-              </p>
-
-              {showChallengeHint && (
-                <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-[11px] text-cyan-800 dark:text-cyan-200">
-                  Hint: {dailyChallenge.hint}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onNavigateTab(dailyChallenge.actionTab)}
+                    className="px-3.5 py-2 rounded-xl bg-[#D5FF72] text-[#211A29] text-xs font-extrabold hover:brightness-105 cursor-pointer whitespace-nowrap"
+                  >
+                    Try Now
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowChallengeHint((h) => !h)}
+                    className="px-3 py-2 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/80 border border-[#8E7AAE]/25 text-[#30253A] dark:text-[#B9A1E8] text-xs font-semibold hover:border-[#B9A1E8]/50 cursor-pointer whitespace-nowrap"
+                  >
+                    {showChallengeHint ? 'Hide Hint' : 'Hint'}
+                  </button>
                 </div>
-              )}
-            </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => onNavigateTab(dailyChallenge.actionTab)}
-                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold hover:opacity-95 cursor-pointer whitespace-nowrap"
+                  onClick={toggleDailyChallenge}
+                  className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+                    dailyDone
+                      ? 'bg-[#D5FF72]/25 text-[#211A29] dark:text-[#D5FF72] border border-[#D5FF72]/60'
+                      : 'bg-[#F8F5F0] dark:bg-[#211A29]/80 text-[#6E5C8A] dark:text-[#B9A1E8] border border-[#8E7AAE]/25 hover:border-[#B9A1E8]/50'
+                  }`}
                 >
-                  Try Now
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowChallengeHint((h) => !h)}
-                  className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/10 cursor-pointer whitespace-nowrap"
-                >
-                  {showChallengeHint ? 'Hide Hint' : 'Hint'}
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>{dailyDone ? 'Completed' : 'Mark Done'}</span>
                 </button>
               </div>
-
-              <button
-                type="button"
-                onClick={toggleDailyChallenge}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
-                  dailyDone
-                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30'
-                    : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-transparent hover:border-slate-300 dark:hover:border-white/15'
-                }`}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{dailyDone ? 'Completed' : 'Mark Done'}</span>
-              </button>
             </div>
-          </div>
+          </TiltCard>
         </StaggerItem>
       </StaggerContainer>
 
@@ -521,17 +522,17 @@ export function HeroSection({
       <section className="glass-panel rounded-3xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
-              9-Mission Guided Path
+            <div className="text-[10px] font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
+              9-Mission Guided Adventure
             </div>
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-extrabold text-[#211A29] dark:text-[#F8F5F0] font-display">
               Your Hackathon Journey
             </h2>
           </div>
           <button
             type="button"
             onClick={onStartLearning}
-            className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer self-start sm:self-auto"
+            className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline flex items-center gap-1 cursor-pointer self-start sm:self-auto"
           >
             <span>Open Full Mission Map</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -547,19 +548,19 @@ export function HeroSection({
                 key={stage.id}
                 type="button"
                 onClick={onStartLearning}
-                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 hover:-translate-y-0.5 ${
                   done
-                    ? 'bg-emerald-500/12 border-emerald-500/35 text-emerald-700 dark:text-emerald-300'
+                    ? 'bg-[#D5FF72]/20 border-[#D5FF72]/60 text-[#211A29] dark:text-[#D5FF72]'
                     : isNext
-                    ? 'bg-cyan-500/10 border-cyan-400/50 text-slate-900 dark:text-white ring-1 ring-cyan-400/30'
-                    : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-cyan-400/40'
+                    ? 'bg-[#B9A1E8]/20 border-[#D5FF72] text-[#211A29] dark:text-[#F8F5F0] ring-1 ring-[#D5FF72]/40 shadow-[0_0_16px_-4px_rgba(213,255,114,0.45)]'
+                    : 'bg-[#F8F5F0] dark:bg-[#211A29]/70 border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 text-[#6E5C8A] dark:text-[#B9A1E8] hover:border-[#D5FF72]/50'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono font-bold">
                     0{stage.order}
                   </span>
-                  {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
+                  {done && <CheckCircle2 className="w-3.5 h-3.5 text-[#30253A] dark:text-[#D5FF72]" />}
                 </div>
                 <div className="text-xs font-bold truncate">{stage.shortTitle}</div>
               </button>
@@ -571,13 +572,13 @@ export function HeroSection({
       {/* 4. Interactive Playground Modules Grid */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-extrabold uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400">
+          <h2 className="text-sm font-extrabold uppercase tracking-wider font-mono text-[#6E5C8A] dark:text-[#B9A1E8]">
             Interactive Builder Workspaces
           </h2>
           <button
             type="button"
             onClick={() => onNavigateTab('ai-features')}
-            className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
           >
             Open AI Suite →
           </button>
@@ -586,24 +587,25 @@ export function HeroSection({
           {quickUniverseModules.map((mod) => {
             const Icon = mod.icon;
             return (
-              <button
-                key={mod.id}
-                type="button"
-                onClick={() => onNavigateTab(mod.id)}
-                className="p-4 rounded-2xl glass-panel hover:border-cyan-400/45 text-left transition-all cursor-pointer flex items-start gap-3 group"
-              >
-                <div className={`p-2.5 rounded-xl shrink-0 ${mod.color} group-hover:scale-105 transition-transform`}>
-                  <Icon className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-cyan-400 transition-colors">
-                    {mod.label}
+              <TiltCard key={mod.id} maxTilt={4} className="rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab(mod.id)}
+                  className="w-full p-4 rounded-2xl glass-panel hover:border-[#D5FF72]/55 text-left transition-all cursor-pointer flex items-start gap-3 group"
+                >
+                  <div className={`p-2.5 rounded-xl shrink-0 ${mod.color} group-hover:scale-110 transition-transform`}>
+                    <Icon className="w-4 h-4" />
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                    {mod.desc}
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] truncate group-hover:text-[#6D4DA8] dark:group-hover:text-[#D5FF72] transition-colors">
+                      {mod.label}
+                    </div>
+                    <div className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE] truncate mt-0.5">
+                      {mod.desc}
+                    </div>
                   </div>
-                </div>
-              </button>
+                </button>
+              </TiltCard>
             );
           })}
         </div>
@@ -615,26 +617,26 @@ export function HeroSection({
         <div className="lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-                <FolderGit2 className="w-4 h-4 text-cyan-500" />
+              <div className="flex items-center gap-2 font-bold text-[#211A29] dark:text-[#F8F5F0] text-sm">
+                <FolderGit2 className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
                 <span>Active Projects &amp; Ideas</span>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigateTab('playground')}
-                className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
               >
                 My Projects
               </button>
             </div>
 
             {sandboxProjects.length === 0 && projectIdeas.length === 0 ? (
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-dashed border-slate-300 dark:border-white/15 text-xs text-slate-500 dark:text-slate-400 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/60 border border-dashed border-[#8E7AAE]/40 dark:border-[#B9A1E8]/25 text-xs text-[#6E5C8A] dark:text-[#B9A1E8] space-y-2">
                 <p>No saved sandbox projects or ideas yet.</p>
                 <button
                   type="button"
                   onClick={() => onNavigateTab('idea-lab')}
-                  className="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline cursor-pointer"
+                  className="text-[#6D4DA8] dark:text-[#D5FF72] font-semibold hover:underline cursor-pointer"
                 >
                   Generate your first idea in Idea Lab →
                 </button>
@@ -646,17 +648,17 @@ export function HeroSection({
                     key={proj.id}
                     type="button"
                     onClick={() => onNavigateTab('playground')}
-                    className="w-full text-left p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-cyan-400/40 flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full text-left p-3 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/70 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 hover:border-[#D5FF72]/50 flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                      <div className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] truncate">
                         {proj.name}
                       </div>
-                      <div className="text-[10px] font-mono text-cyan-600 dark:text-cyan-400 uppercase">
+                      <div className="text-[10px] font-mono text-[#6D4DA8] dark:text-[#D5FF72] uppercase">
                         {proj.projectType} Sandbox
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-[#8E7AAE] shrink-0" />
                   </button>
                 ))}
                 {projectIdeas.slice(0, 2).map((idea) => (
@@ -664,17 +666,17 @@ export function HeroSection({
                     key={idea.id}
                     type="button"
                     onClick={() => onNavigateTab('idea-lab')}
-                    className="w-full text-left p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-violet-400/40 flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full text-left p-3 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/70 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 hover:border-[#B9A1E8]/60 flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                      <div className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] truncate">
                         {idea.title}
                       </div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                      <div className="text-[10px] text-[#6E5C8A] dark:text-[#8E7AAE] truncate">
                         {idea.techStack || 'Saved Idea'}
                       </div>
                     </div>
-                    <Lightbulb className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Lightbulb className="w-3.5 h-3.5 text-[#D5FF72] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -684,9 +686,9 @@ export function HeroSection({
           <button
             type="button"
             onClick={() => onNavigateTab('pitch-builder')}
-            className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/80 hover:bg-[#EFE9E0] dark:hover:bg-[#211A29] border border-[#8E7AAE]/25 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Presentation className="w-3.5 h-3.5 text-violet-400" />
+            <Presentation className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#B9A1E8]" />
             <span>Open Pitch Builder</span>
           </button>
         </div>
@@ -695,11 +697,11 @@ export function HeroSection({
         <div className="lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-                <Clock className="w-4 h-4 text-cyan-400" />
+              <div className="flex items-center gap-2 font-bold text-[#211A29] dark:text-[#F8F5F0] text-sm">
+                <Clock className="w-4 h-4 text-[#6D4DA8] dark:text-[#B9A1E8]" />
                 <span>Recent Activity</span>
               </div>
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE] tabular-nums">
                 {milestones.filter((m) => m.unlocked).length}/{milestones.length} badges
               </span>
             </div>
@@ -713,14 +715,14 @@ export function HeroSection({
                       key={act.id}
                       type="button"
                       onClick={() => (act.tab === 'ai-buddy' ? onOpenAiBuddy() : onNavigateTab(act.tab))}
-                      className="w-full text-left p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-cyan-400/40 flex items-center gap-2.5 cursor-pointer"
+                      className="w-full text-left p-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/70 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 hover:border-[#D5FF72]/50 flex items-center gap-2.5 cursor-pointer"
                     >
-                      <Icon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                      <Icon className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72] shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                        <div className="text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] truncate">
                           {act.label}
                         </div>
-                        <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                        <div className="text-[10px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">
                           {act.meta}
                         </div>
                       </div>
@@ -737,16 +739,16 @@ export function HeroSection({
                       key={m.id}
                       className={`p-3 rounded-2xl border ${
                         m.unlocked
-                          ? 'bg-gradient-to-br from-violet-500/10 to-cyan-500/10 border-cyan-400/35'
-                          : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/10 opacity-70'
+                          ? 'bg-gradient-to-br from-[#B9A1E8]/15 to-[#D5FF72]/15 border-[#D5FF72]/50'
+                          : 'bg-[#F8F5F0] dark:bg-[#211A29]/60 border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 opacity-75'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <Icon className={`w-4 h-4 ${m.unlocked ? 'text-cyan-400' : 'text-slate-400'}`} />
-                        {m.unlocked && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
+                        <Icon className={`w-4 h-4 ${m.unlocked ? 'text-[#D5FF72]' : 'text-[#8E7AAE]'}`} />
+                        {m.unlocked && <CheckCircle2 className="w-3.5 h-3.5 text-[#D5FF72]" />}
                       </div>
-                      <div className="text-xs font-bold text-slate-900 dark:text-white">{m.title}</div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400">{m.detail}</div>
+                      <div className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">{m.title}</div>
+                      <div className="text-[10px] text-[#6E5C8A] dark:text-[#8E7AAE]">{m.detail}</div>
                     </div>
                   );
                 })}
@@ -754,54 +756,58 @@ export function HeroSection({
             )}
           </div>
 
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-1">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE] pt-1">
             <span className="flex items-center gap-1">
-              <Award className="w-3.5 h-3.5 text-emerald-400" />
+              <Award className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
               {milestones.filter((m) => m.unlocked).length} Builder Milestones
             </span>
             <button
               type="button"
               onClick={() => onNavigateTab('profile')}
-              className="text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+              className="text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
             >
               View Profile
             </button>
           </div>
         </div>
 
-        {/* AI Buddy Quick Card with Friendly 3D Mascot */}
-        <TiltCard maxTilt={5} className="lg:col-span-4">
-          <div className="h-full rounded-3xl p-6 bg-gradient-to-br from-[#12163c] via-[#17123d] to-[#0a1632] border border-cyan-400/30 text-white flex flex-col justify-between gap-4 shadow-xl relative overflow-hidden">
+        {/* AI Buddy Quick Card with Friendly Animated Mascot */}
+        <TiltCard maxTilt={5} className="lg:col-span-4 rounded-3xl">
+          <div className="h-full rounded-3xl p-6 bg-gradient-to-br from-[#30253A] via-[#3A2B48] to-[#211A29] border border-[#B9A1E8]/35 text-[#F8F5F0] flex flex-col justify-between gap-4 shadow-xl relative overflow-hidden">
             <div className="space-y-3">
               <div className="flex items-center gap-3.5">
-                <BuddyMascot size="md" mood="friendly" />
+                <BuddyMascot
+                  size="md"
+                  mood="friendly"
+                  speechText="Ask me anything!"
+                  onClick={onOpenAiBuddy}
+                />
                 <div>
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-300">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#D5FF72]">
                     Your AI Hackathon Mentor
                   </div>
-                  <h3 className="text-base font-extrabold">Ask Buddy Anything</h3>
+                  <h3 className="text-base font-extrabold font-display">Ask Buddy Anything</h3>
                 </div>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-[#B9A1E8] leading-relaxed">
                 Stuck on a concept, weird console error, or pitch slide? Chat with Buddy for friendly step-by-step explanations.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
+              <MagneticButton
                 onClick={onOpenAiBuddy}
-                className="py-2.5 px-3 text-xs font-bold text-slate-950 bg-white hover:bg-slate-100 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+                className="py-2.5 px-3 text-xs font-extrabold text-[#211A29] bg-[#D5FF72] hover:brightness-105 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
-                <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Chat With Buddy</span>
-              </button>
+              </MagneticButton>
               <button
                 type="button"
                 onClick={() => onNavigateTab('code-companion')}
-                className="py-2.5 px-3 text-xs font-bold text-white bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+                className="py-2.5 px-3 text-xs font-bold text-[#F8F5F0] bg-[#211A29]/70 hover:bg-[#211A29] border border-[#B9A1E8]/30 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
-                <Terminal className="w-3.5 h-3.5 text-cyan-300" />
+                <Terminal className="w-3.5 h-3.5 text-[#D5FF72]" />
                 <span>Code Companion</span>
               </button>
             </div>
@@ -813,42 +819,42 @@ export function HeroSection({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-              <Trophy className="w-4 h-4 text-amber-400" />
+            <div className="flex items-center gap-2 font-bold text-[#211A29] dark:text-[#F8F5F0] text-sm">
+              <Trophy className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
               <span>Featured Hackathon</span>
             </div>
             <button
               type="button"
               onClick={onExploreHackathons}
-              className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline flex items-center gap-1 cursor-pointer"
             >
               <span>Hackathon Radar</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 space-y-2.5">
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+          <div className="p-4 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/70 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 space-y-2.5">
+            <h4 className="text-sm font-bold text-[#211A29] dark:text-[#F8F5F0]">
               {featuredHackathon.title}
             </h4>
-            <div className="text-[11px] font-mono text-cyan-600 dark:text-cyan-300">
+            <div className="text-[11px] font-mono text-[#6D4DA8] dark:text-[#D5FF72]">
               {featuredHackathon.mode} · {featuredHackathon.prizePool}
             </div>
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">
               {formatDateString(featuredHackathon.startDate)} – {formatDateString(featuredHackathon.endDate)} · Reg closes {formatDateString(featuredHackathon.registrationDeadline)}
             </div>
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={onExploreHackathons}
-                className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-cyan-500 rounded-xl cursor-pointer"
+                className="px-4 py-2 text-xs font-extrabold text-[#211A29] bg-[#D5FF72] rounded-xl cursor-pointer hover:brightness-105"
               >
                 Explore Events
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateTab('community')}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-200/70 dark:bg-white/[0.06] rounded-xl cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] bg-[#B9A1E8]/25 dark:bg-[#30253A] rounded-xl cursor-pointer"
               >
                 Find Teammates
               </button>
@@ -858,14 +864,14 @@ export function HeroSection({
 
         <div className="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-              <Rocket className="w-4 h-4 text-cyan-500" />
+            <div className="flex items-center gap-2 font-bold text-[#211A29] dark:text-[#F8F5F0] text-sm">
+              <Rocket className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />
               <span>Skill Learning Tracks</span>
             </div>
             <button
               type="button"
               onClick={onStartLearning}
-              className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline flex items-center gap-1 cursor-pointer"
             >
               <span>All 9 Tracks</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -880,12 +886,12 @@ export function HeroSection({
                   key={cat.id}
                   type="button"
                   onClick={() => onOpenPath(cat.id)}
-                  className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-cyan-400/50 flex flex-col items-center justify-center text-center gap-2 transition-all cursor-pointer group"
+                  className="p-3.5 rounded-2xl bg-[#F8F5F0] dark:bg-[#211A29]/70 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 hover:border-[#D5FF72]/60 flex flex-col items-center justify-center text-center gap-2 transition-all cursor-pointer group hover:-translate-y-0.5"
                 >
                   <div className={`p-2.5 rounded-xl ${cat.color} group-hover:scale-110 transition-transform`}>
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate w-full">
+                  <span className="text-[11px] font-bold text-[#211A29] dark:text-[#F8F5F0] truncate w-full">
                     {cat.title}
                   </span>
                 </button>

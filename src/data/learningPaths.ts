@@ -8,8 +8,8 @@ export const LEARNING_PATHS: LearningPath[] = [
     iconName: 'Globe',
     shortDesc: 'Master modern frontend & full-stack web applications with HTML, CSS, JavaScript, React, and Tailwind.',
     fullIntro: 'Web Development is the gateway to creating interactive applications that run in any web browser worldwide. From landing pages to real-time hackathon apps, learning modern web development empowers you to build user interfaces, handle API state, and deploy full-stack projects in minutes.',
-    color: 'from-blue-500 to-cyan-400',
-    bgGradient: 'bg-gradient-to-r from-blue-500/10 via-cyan-500/10 to-transparent',
+    color: 'from-purple-500 to-fuchsia-400',
+    bgGradient: 'bg-gradient-to-r from-purple-500/10 via-fuchsia-500/10 to-transparent',
     prerequisites: ['Basic computer literacy', 'Modern Web Browser (Chrome, Firefox, Edge)', 'Text Editor (VS Code recommended)'],
     requiredSoftware: ['Node.js (v18 or higher)', 'VS Code Editor', 'Git Version Control', 'npm or pnpm package manager'],
     installationSteps: [
@@ -82,16 +82,16 @@ Semantic HTML tags describe their meaning to both the browser and the developer.
           id: 'ex-web-1',
           title: 'Build a Hackathon Project Header Card',
           description: 'Modify the HTML and CSS to create a centered flexbox hero card with a title and an interactive CTA button.',
-          initialCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #0f172a; color: white; border-radius: 12px;">
-  <h2 style="color: #38bdf8; margin-bottom: 0.5rem;">Project Title</h2>
-  <p style="color: #94a3b8; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
-  <!-- Add a button element below with style background #0284c7, text white, padding 8px 16px -->
+          initialCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #211A29; color: #F8F5F0; border-radius: 12px;">
+  <h2 style="color: #D5FF72; margin-bottom: 0.5rem;">Project Title</h2>
+  <p style="color: #B9A1E8; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
+  <!-- Add a button element below with style background #D5FF72, text #211A29, padding 8px 16px -->
 </div>`,
-          hint: 'Use <button style="background: #0284c7; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Join Project</button>',
-          solutionCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #0f172a; color: white; border-radius: 12px;">
-  <h2 style="color: #38bdf8; margin-bottom: 0.5rem;">Hackathon Buddy Project</h2>
-  <p style="color: #94a3b8; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
-  <button style="background: #0284c7; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Join Project</button>
+          hint: 'Use <button style="background: #D5FF72; color: #211A29; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Join Project</button>',
+          solutionCode: `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #211A29; color: #F8F5F0; border-radius: 12px;">
+  <h2 style="color: #D5FF72; margin-bottom: 0.5rem;">Hackathon Buddy Project</h2>
+  <p style="color: #B9A1E8; margin-bottom: 1.5rem;">Build cool things in 24 hours.</p>
+  <button style="background: #D5FF72; color: #211A29; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">Join Project</button>
 </div>`
         },
         commonErrors: [
@@ -254,8 +254,8 @@ export function useHackathonTimer(targetDate: string) {
     iconName: 'Smartphone',
     shortDesc: 'Build cross-platform mobile apps for iOS and Android using React Native & Flutter.',
     fullIntro: 'Mobile App Development lets you create software that lives in millions of pockets. Learn cross-platform frameworks to build native iOS and Android apps using a single unified codebase, leveraging camera, GPS, push notifications, and offline storage.',
-    color: 'from-purple-500 to-indigo-400',
-    bgGradient: 'bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-transparent',
+    color: 'from-purple-500 to-pink-400',
+    bgGradient: 'bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-transparent',
     prerequisites: ['Basic programming logic', 'Understanding of JSON'],
     requiredSoftware: ['Node.js', 'Android Studio / Xcode', 'Expo CLI or Flutter SDK', 'VS Code'],
     installationSteps: [
@@ -374,8 +374,8 @@ Use \`<View>\`, \`<Text>\`, \`<TouchableOpacity>\`, and \`<FlatList>\` for touch
     iconName: 'Cpu',
     shortDesc: 'Harness LLMs, Gemini API, PyTorch, Embeddings, and Agentic workflows for intelligent applications.',
     fullIntro: 'AI & Machine Learning is revolutionizing software. Learn how to leverage modern Foundation Models, Gemini API, Vector Embeddings, RAG (Retrieval-Augmented Generation), and Intelligent Agents to build hackathon-winning AI products.',
-    color: 'from-cyan-500 to-emerald-400',
-    bgGradient: 'bg-gradient-to-r from-cyan-500/10 via-emerald-500/10 to-transparent',
+    color: 'from-lime-400 to-emerald-400',
+    bgGradient: 'bg-gradient-to-r from-lime-500/10 via-emerald-500/10 to-transparent',
     prerequisites: ['Basic Python or JavaScript knowledge', 'Understanding APIs'],
     requiredSoftware: ['Python 3.10+', '@google/genai SDK', 'Jupyter Notebook / VS Code'],
     installationSteps: [
@@ -808,7 +808,7 @@ A game loop updates object positions 60 times per second and renders the scene.`
       {
         topic: '60-30-10 Color Allocation Discipline',
         keyTakeaway: 'Distribute UI colors intentionally: 60% dominant neutral canvas, 30% structural cards/surfaces, 10% accent CTA buttons.',
-        essentialCodeOrCommand: '/* 60-30-10 Example */\nCanvas: #0F172A (60%)\nCards:  #1E293B (30%)\nCTA:    #06B6D4 (10%)',
+        essentialCodeOrCommand: '/* 60-30-10 Example */\nCanvas: #211A29 (60%)\nCards:  #30253A (30%)\nCTA:    #D5FF72 (10%)',
         proTip: 'Use WCAG AA contrast tools to verify body text has at least 4.5:1 contrast against card background.',
         pitfallToAvoid: 'Never use color alone to signal active state (always pair with explicit text or icon).'
       }
@@ -856,8 +856,8 @@ A game loop updates object positions 60 times per second and renders the scene.`
       {
         errorTitle: 'Low text contrast ratio',
         symptom: 'Text is unreadable for users or fails WCAG accessibility audit.',
-        cause: 'Using light gray text on white background or dark blue text on black background.',
-        solutionCode: '/* Ensure contrast ratio is at least 4.5:1. Use crisp off-white (#F8FAFC) on dark background (#0F172A). */'
+        cause: 'Using light gray text on white background or dark plum text on black background.',
+        solutionCode: '/* Ensure contrast ratio is at least 4.5:1. Use warm white (#F8F5F0) on deep plum background (#211A29). */'
       }
     ],
     resources: [

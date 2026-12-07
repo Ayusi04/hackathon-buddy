@@ -57,7 +57,7 @@ const SEVERITY_BADGE: Record<BugSeverity, string> = {
   Critical: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
   High: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
   Medium: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-  Low: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+  Low: 'bg-[#B9A1E8]/20 text-[#B9A1E8] border-[#B9A1E8]/40',
 };
 
 function computeSimpleLineDiff(original: string, fixed: string) {
@@ -328,15 +328,15 @@ export function BugTroubleshooterPanel({
   return (
     <div className="flex flex-col h-full space-y-4">
       {/* Mode Switch & Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E2D9EC] dark:border-[#B9A1E8]/20">
+        <div className="flex items-center gap-1.5 bg-[#F8F5F0] dark:bg-[#211A29] p-1 rounded-lg border border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-xs">
           <button
             type="button"
             onClick={() => setSourceMode('sandbox')}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
               sourceMode === 'sandbox'
-                ? 'bg-cyan-600 text-white'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#D5FF72] text-[#211A29]'
+                : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
             }`}
           >
             Sandbox ({sandboxFilename})
@@ -344,10 +344,10 @@ export function BugTroubleshooterPanel({
           <button
             type="button"
             onClick={() => setSourceMode('custom')}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
               sourceMode === 'custom'
-                ? 'bg-cyan-600 text-white'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#D5FF72] text-[#211A29]'
+                : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#F8F5F0]'
             }`}
           >
             Paste / Upload Code
@@ -365,7 +365,7 @@ export function BugTroubleshooterPanel({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-[#F8F5F0] dark:bg-[#30253A] hover:bg-[#B9A1E8]/20 text-[#211A29] dark:text-[#F8F5F0] text-xs font-medium flex items-center gap-1.5 cursor-pointer border border-[#E2D9EC] dark:border-[#B9A1E8]/20"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload File</span>
@@ -375,7 +375,7 @@ export function BugTroubleshooterPanel({
             type="button"
             onClick={() => runAnalysis()}
             disabled={analyzing}
-            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-60 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow"
+            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] hover:opacity-90 disabled:opacity-60 text-[#211A29] text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow"
           >
             <Bug className="w-3.5 h-3.5" />
             <span>{analyzing ? 'Analysing...' : 'Analyse Code'}</span>
@@ -412,16 +412,16 @@ export function BugTroubleshooterPanel({
 
       {/* Custom Paste / Upload Area */}
       {sourceMode === 'custom' && (
-        <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2.5">
+        <div className="bg-[#211A29] border border-[#B9A1E8]/20 rounded-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-              <FileCode2 className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="text-xs font-mono text-[#B9A1E8] flex items-center gap-1.5">
+              <FileCode2 className="w-3.5 h-3.5 text-[#D5FF72]" />
               External Snippet for AI Inspection
             </span>
             <select
               value={customLanguage}
               onChange={(e) => setCustomLanguage(e.target.value as FileLanguage)}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-cyan-300"
+              className="bg-[#30253A] border border-[#B9A1E8]/25 rounded-lg px-2 py-1 text-xs text-[#D5FF72]"
             >
               <option value="javascript">JavaScript</option>
               <option value="typescript">TypeScript</option>
@@ -437,14 +437,14 @@ export function BugTroubleshooterPanel({
             onChange={(e) => setCustomCode(e.target.value)}
             rows={6}
             placeholder="Paste buggy code here or click Upload File above..."
-            className="w-full font-mono text-xs p-3 bg-slate-900 text-slate-200 border border-slate-800 rounded-lg focus:outline-none focus:border-cyan-500"
+            className="w-full font-mono text-xs p-3 bg-[#30253A] text-[#F8F5F0] border border-[#B9A1E8]/20 rounded-lg focus:outline-none focus:border-[#D5FF72]"
           />
           <input
             type="text"
             value={customErrorNote}
             onChange={(e) => setCustomErrorNote(e.target.value)}
             placeholder="Optional: Paste compiler/runtime error message here..."
-            className="w-full font-mono text-xs px-3 py-1.5 bg-slate-900 text-rose-300 border border-slate-800 rounded-lg focus:outline-none focus:border-rose-500"
+            className="w-full font-mono text-xs px-3 py-1.5 bg-[#30253A] text-rose-300 border border-[#B9A1E8]/20 rounded-lg focus:outline-none focus:border-rose-500"
           />
         </div>
       )}
@@ -598,7 +598,7 @@ export function BugTroubleshooterPanel({
                       >
                         {bug.severity}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] font-mono">
+                      <span className="px-2 py-0.5 rounded bg-[#30253A] text-[#D5FF72] text-[10px] font-mono">
                         {bug.errorType}
                       </span>
                       <span className="font-bold text-slate-100">{bug.title}</span>
@@ -654,13 +654,13 @@ export function BugTroubleshooterPanel({
       )}
 
       {/* Interactive AI Debug Chat */}
-      <div className="flex-1 min-h-[210px] flex flex-col bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs">
-          <span className="font-semibold text-slate-200 flex items-center gap-1.5">
-            <Bot className="w-3.5 h-3.5 text-purple-400" />
+      <div className="flex-1 min-h-[210px] flex flex-col bg-[#211A29] border border-[#B9A1E8]/20 rounded-xl overflow-hidden">
+        <div className="px-3 py-2 bg-[#30253A] border-b border-[#B9A1E8]/20 flex items-center justify-between text-xs">
+          <span className="font-semibold text-[#F8F5F0] flex items-center gap-1.5">
+            <Bot className="w-3.5 h-3.5 text-[#D5FF72]" />
             AI Debug Chat
           </span>
-          <span className="text-[10px] font-mono text-slate-400">Context: {activeLanguage}</span>
+          <span className="text-[10px] font-mono text-[#B9A1E8]">Context: {activeLanguage}</span>
         </div>
 
         <div className="flex-1 max-h-48 overflow-y-auto p-3 space-y-2.5 text-xs">
@@ -672,8 +672,8 @@ export function BugTroubleshooterPanel({
               <div
                 className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${
                   msg.role === 'user'
-                    ? 'bg-cyan-600 text-white'
-                    : 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
+                    ? 'bg-[#D5FF72] text-[#211A29]'
+                    : 'bg-[#B9A1E8]/20 text-[#B9A1E8] border border-[#B9A1E8]/30'
                 }`}
               >
                 {msg.role === 'user' ? <User className="w-3 h-3" /> : <Bot className="w-3 h-3" />}
@@ -681,8 +681,8 @@ export function BugTroubleshooterPanel({
               <div
                 className={`px-3 py-2 rounded-xl max-w-[85%] whitespace-pre-wrap leading-relaxed ${
                   msg.role === 'user'
-                    ? 'bg-cyan-600 text-white'
-                    : 'bg-slate-900 border border-slate-800 text-slate-200'
+                    ? 'bg-[#D5FF72] text-[#211A29] font-medium'
+                    : 'bg-[#30253A] border border-[#B9A1E8]/20 text-[#F8F5F0]'
                 }`}
               >
                 {msg.text}

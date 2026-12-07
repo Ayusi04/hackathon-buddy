@@ -652,7 +652,6 @@ export function AIBuddyDrawer({
     const lastMsg = msgs[lastIdx];
     if (lastMsg.role !== 'assistant' || lastMsg.id.startsWith('welcome-')) return;
 
-    // Find preceding user message
     let userText = '';
     for (let i = lastIdx - 1; i >= 0; i--) {
       if (msgs[i].role === 'user') {
@@ -693,7 +692,7 @@ export function AIBuddyDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs sm:block hidden"
+            className="fixed inset-0 z-40 bg-[#211A29]/60 backdrop-blur-xs sm:block hidden"
           />
 
           <motion.aside
@@ -701,21 +700,27 @@ export function AIBuddyDrawer({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0.85 }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="fixed inset-y-0 right-0 z-50 w-full sm:w-[520px] bg-white/95 dark:bg-[#080d22]/95 backdrop-blur-2xl border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col justify-between"
+            className="fixed inset-y-0 right-0 z-50 w-full sm:w-[520px] bg-[#F8F5F0]/95 dark:bg-[#211A29]/95 backdrop-blur-2xl border-l border-[#8E7AAE]/30 dark:border-[#B9A1E8]/20 shadow-2xl flex flex-col justify-between"
           >
-            {/* Header with Animated Glowing Orb */}
-            <div className="p-4 border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0b112c]/90 space-y-3">
+            {/* Header with Live Blinking Buddy Mascot */}
+            <div className="p-4 border-b border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 bg-white/80 dark:bg-[#30253A]/90 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
                   <BuddyMascot size="sm" mood={loading ? 'thinking' : 'friendly'} />
                   <div className="min-w-0">
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h3 className="text-sm font-extrabold text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-2 font-display">
                       <span className="truncate">Buddy · AI Mentor</span>
-                      <span className="text-[10px] font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-500/30 shrink-0">
-                        {loading ? 'Thinking' : 'Ready'}
+                      <span
+                        className={`text-[10px] font-mono px-1.5 py-0.5 rounded border shrink-0 ${
+                          loading
+                            ? 'bg-[#D5FF72] text-[#211A29] border-[#D5FF72] font-bold'
+                            : 'bg-[#B9A1E8]/15 text-[#6D4DA8] dark:text-[#D5FF72] border-[#B9A1E8]/35'
+                        }`}
+                      >
+                        {loading ? 'Thinking...' : 'Ready'}
                       </span>
                     </h3>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-[11px] text-[#6E5C8A] dark:text-[#B9A1E8] truncate">
                       {activeModeConfig.subtitle}
                     </p>
                   </div>
@@ -726,7 +731,7 @@ export function AIBuddyDrawer({
                     type="button"
                     onClick={handleStartNewConversation}
                     title="New conversation"
-                    className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 cursor-pointer"
+                    className="p-2 rounded-xl text-[#6E5C8A] dark:text-[#B9A1E8] hover:bg-[#B9A1E8]/15 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -736,8 +741,8 @@ export function AIBuddyDrawer({
                     title="Conversation history"
                     className={`p-2 rounded-xl cursor-pointer transition-colors ${
                       historyOpen
-                        ? 'bg-purple-600 text-white'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                        ? 'bg-[#D5FF72] text-[#211A29]'
+                        : 'text-[#6E5C8A] dark:text-[#B9A1E8] hover:bg-[#B9A1E8]/15'
                     }`}
                   >
                     <History className="w-4 h-4" />
@@ -746,7 +751,7 @@ export function AIBuddyDrawer({
                     type="button"
                     onClick={handleClearCurrentConversation}
                     title="Reset conversation"
-                    className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 cursor-pointer"
+                    className="p-2 rounded-xl text-[#6E5C8A] dark:text-[#B9A1E8] hover:bg-[#B9A1E8]/15 cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -754,7 +759,7 @@ export function AIBuddyDrawer({
                     type="button"
                     onClick={onClose}
                     aria-label="Close AI Buddy"
-                    className="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-xl cursor-pointer"
+                    className="p-2 text-[#8E7AAE] hover:text-[#211A29] dark:hover:text-[#F8F5F0] rounded-xl cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -770,10 +775,10 @@ export function AIBuddyDrawer({
                     onClick={() =>
                       updateConversation(activeConversation.id, (c) => ({ ...c, mode: m.id }))
                     }
-                    className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-all ${
+                    className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap cursor-pointer transition-all ${
                       activeConversation.mode === m.id
-                        ? 'bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-md shadow-purple-500/20'
-                        : 'bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/10'
+                        ? 'bg-[#D5FF72] text-[#211A29] shadow-md shadow-[#D5FF72]/20'
+                        : 'bg-[#F8F5F0] dark:bg-[#211A29]/70 text-[#6E5C8A] dark:text-[#B9A1E8] hover:border-[#B9A1E8]/40 border border-transparent'
                     }`}
                   >
                     {m.label}
@@ -785,14 +790,14 @@ export function AIBuddyDrawer({
             {/* History Panel OR Active Chat Feed */}
             {historyOpen ? (
               <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-white/10">
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                <div className="flex items-center justify-between pb-2 border-b border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15">
+                  <span className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">
                     Saved Conversations ({conversations.length})
                   </span>
                   <button
                     type="button"
                     onClick={handleStartNewConversation}
-                    className="px-2.5 py-1 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1 rounded-xl bg-[#D5FF72] text-[#211A29] text-[11px] font-extrabold flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>New Chat</span>
@@ -811,15 +816,15 @@ export function AIBuddyDrawer({
                       }}
                       className={`p-3 rounded-2xl border cursor-pointer flex items-center justify-between gap-2 transition-colors ${
                         isSelected
-                          ? 'bg-purple-500/15 border-purple-500/40'
-                          : 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 hover:border-cyan-400/40'
+                          ? 'bg-[#B9A1E8]/20 border-[#D5FF72]/60'
+                          : 'bg-white dark:bg-[#30253A]/75 border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 hover:border-[#D5FF72]/45'
                       }`}
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                        <div className="text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0] truncate">
                           {conv.title}
                         </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                        <div className="text-[10px] text-[#6E5C8A] dark:text-[#8E7AAE] font-mono mt-0.5">
                           {conv.mode.toUpperCase()} · {conv.messages.length} msgs ·{' '}
                           {new Date(typeof conv.updatedAt === 'number' ? conv.updatedAt : Date.now()).toLocaleTimeString([], {
                             hour: '2-digit',
@@ -831,7 +836,7 @@ export function AIBuddyDrawer({
                         type="button"
                         onClick={(e) => handleDeleteConversation(conv.id, e)}
                         title="Delete conversation"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#8E7AAE] hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -850,7 +855,7 @@ export function AIBuddyDrawer({
                     className={`flex items-start gap-2.5 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}
                   >
                     {m.role === 'user' ? (
-                      <div className="w-7 h-7 rounded-xl bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-xl bg-[#30253A] border border-[#B9A1E8]/30 text-[#D5FF72] flex items-center justify-center shrink-0">
                         <User className="w-3.5 h-3.5" />
                       </div>
                     ) : m.isError ? (
@@ -864,14 +869,14 @@ export function AIBuddyDrawer({
                     <div
                       className={`p-3.5 rounded-2xl max-w-[85%] ${
                         m.role === 'user'
-                          ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-md text-xs leading-relaxed whitespace-pre-wrap'
+                          ? 'bg-gradient-to-r from-[#30253A] to-[#463456] border border-[#B9A1E8]/35 text-[#F8F5F0] shadow-md text-xs leading-relaxed whitespace-pre-wrap'
                           : m.isError
                             ? 'bg-rose-500/10 border border-rose-500/40 text-rose-700 dark:text-rose-200 text-xs space-y-2'
-                            : 'glass-panel text-slate-800 dark:text-slate-200'
+                            : 'glass-panel text-[#211A29] dark:text-[#F8F5F0]'
                       }`}
                     >
                       {m.attachmentName && (
-                        <div className="mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/20 text-[10px] font-mono">
+                        <div className="mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#211A29]/40 text-[10px] font-mono text-[#D5FF72]">
                           <FileCode2 className="w-3 h-3" />
                           <span>{m.attachmentName}</span>
                         </div>
@@ -897,24 +902,24 @@ export function AIBuddyDrawer({
                       ) : m.text ? (
                         <MarkdownMessage content={m.text} />
                       ) : streamingMsgId === m.id && loading ? (
-                        <div className="flex items-center gap-2.5 text-xs text-cyan-600 dark:text-cyan-300 font-mono py-0.5">
+                        <div className="flex items-center gap-2.5 text-xs text-[#6D4DA8] dark:text-[#D5FF72] font-mono py-0.5">
                           <span className="flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D5FF72] animate-bounce" />
                             <span
-                              className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-bounce"
+                              className="w-1.5 h-1.5 rounded-full bg-[#B9A1E8] animate-bounce"
                               style={{ animationDelay: '0.15s' }}
                             />
                             <span
-                              className="w-1.5 h-1.5 rounded-full bg-pink-400 animate-bounce"
+                              className="w-1.5 h-1.5 rounded-full bg-[#8E7AAE] animate-bounce"
                               style={{ animationDelay: '0.3s' }}
                             />
                           </span>
                           <span>
-                            {chatPhase === 'sending' ? 'Connecting to AI Mentor...' : 'Drafting explanation...'}
+                            {chatPhase === 'sending' ? 'Connecting to Buddy...' : 'Crafting answer...'}
                           </span>
                         </div>
                       ) : (
-                        <p className="text-xs text-slate-400 italic">No response received.</p>
+                        <p className="text-xs text-[#8E7AAE] italic">No response received.</p>
                       )}
                     </div>
                   </motion.div>
@@ -926,9 +931,9 @@ export function AIBuddyDrawer({
                     <button
                       type="button"
                       onClick={() => void handleRegenerateLastResponse()}
-                      className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] font-semibold text-slate-600 dark:text-slate-300 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#30253A] hover:border-[#D5FF72]/50 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 text-[11px] font-semibold text-[#6E5C8A] dark:text-[#B9A1E8] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
-                      <RefreshCw className="w-3 h-3 text-cyan-400" />
+                      <RefreshCw className="w-3 h-3 text-[#6D4DA8] dark:text-[#D5FF72]" />
                       <span>Regenerate response</span>
                     </button>
                   </div>
@@ -937,7 +942,7 @@ export function AIBuddyDrawer({
                 {/* Interactive Suggestion Cards */}
                 {isFreshConversation && !loading && (
                   <div className="pt-2 space-y-2.5">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 dark:text-cyan-400 uppercase tracking-widest">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#6D4DA8] dark:text-[#D5FF72] uppercase tracking-widest">
                       <Sparkles className="w-3 h-3" />
                       <span>Suggested Prompts · {activeModeConfig.label}</span>
                     </div>
@@ -948,10 +953,10 @@ export function AIBuddyDrawer({
                           type="button"
                           whileHover={{ x: 3 }}
                           onClick={() => handleSendMessage(qp)}
-                          className="text-left px-3.5 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-slate-200/80 dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/10 hover:border-cyan-400/40 text-xs text-slate-700 dark:text-slate-200 transition-colors cursor-pointer flex items-center justify-between gap-2 group"
+                          className="text-left px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#30253A]/75 hover:border-[#D5FF72]/50 border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 text-xs text-[#211A29] dark:text-[#F8F5F0] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
                         >
                           <span>{qp}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 shrink-0" />
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#8E7AAE] group-hover:text-[#D5FF72] shrink-0" />
                         </motion.button>
                       ))}
                     </div>
@@ -963,9 +968,9 @@ export function AIBuddyDrawer({
             )}
 
             {/* Composer Footer */}
-            <div className="p-3.5 border-t border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#060919]/90 space-y-2">
+            <div className="p-3.5 border-t border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 bg-white/95 dark:bg-[#211A29]/95 space-y-2">
               {uploadError && (
-                <div className="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-[11px] text-rose-400 flex items-center justify-between">
+                <div className="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-[11px] text-rose-500 flex items-center justify-between">
                   <span>{uploadError}</span>
                   <button type="button" onClick={() => setUploadError(null)} className="cursor-pointer">
                     <X className="w-3.5 h-3.5" />
@@ -974,7 +979,7 @@ export function AIBuddyDrawer({
               )}
 
               {attachment && (
-                <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-[11px] text-cyan-700 dark:text-cyan-300 font-mono">
+                <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#B9A1E8]/15 border border-[#B9A1E8]/40 text-[11px] text-[#30253A] dark:text-[#D5FF72] font-mono">
                   <span className="flex items-center gap-1.5 truncate">
                     <FileCode2 className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{attachment.name}</span>
@@ -982,7 +987,7 @@ export function AIBuddyDrawer({
                   <button
                     type="button"
                     onClick={() => setAttachment(null)}
-                    className="text-slate-400 hover:text-rose-400 cursor-pointer ml-2"
+                    className="text-[#8E7AAE] hover:text-rose-400 cursor-pointer ml-2"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1009,7 +1014,7 @@ export function AIBuddyDrawer({
                   onClick={() => fileInputRef.current?.click()}
                   disabled={loading}
                   title="Attach code or text file"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-cyan-500 disabled:opacity-50 cursor-pointer shrink-0"
+                  className="p-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#30253A] border border-[#8E7AAE]/25 dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#B9A1E8] hover:text-[#211A29] dark:hover:text-[#D5FF72] disabled:opacity-50 cursor-pointer shrink-0"
                 >
                   <Paperclip className="w-4 h-4" />
                 </button>
@@ -1032,7 +1037,7 @@ export function AIBuddyDrawer({
                       }
                     }
                   }}
-                  className="flex-1 bg-slate-50 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-400 resize-none max-h-[120px] leading-relaxed"
+                  className="flex-1 bg-[#F8F5F0] dark:bg-[#30253A]/85 border border-[#8E7AAE]/30 dark:border-[#B9A1E8]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#D5FF72] resize-none max-h-[120px] leading-relaxed"
                 />
 
                 {loading ? (
@@ -1051,7 +1056,7 @@ export function AIBuddyDrawer({
                     onClick={() => void handleSendMessage()}
                     disabled={!input.trim() && !attachment}
                     aria-label="Send message"
-                    className="p-2.5 bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 hover:opacity-95 text-white rounded-xl disabled:opacity-50 cursor-pointer shadow-md shrink-0"
+                    className="p-2.5 bg-[#D5FF72] hover:brightness-105 text-[#211A29] rounded-xl disabled:opacity-50 cursor-pointer shadow-md shrink-0"
                   >
                     <Send className="w-4 h-4" />
                   </button>

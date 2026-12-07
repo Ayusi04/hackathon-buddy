@@ -186,16 +186,16 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
       {/* Header */}
-      <div className="border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-purple-600 dark:text-purple-300">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6D4DA8] dark:text-[#D5FF72]">
             <Presentation className="w-3.5 h-3.5" />
             <span>Mission 09 · Hackathon Pitch Builder</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#211A29] dark:text-[#F8F5F0] tracking-tight">
             8-Slide Winning Presentation Studio
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-sm text-[#6E5C8A] dark:text-[#B9A1E8]/85 max-w-2xl">
             Structure every judge rubric section, preview your presentation deck interactively, polish your 60-second demo script, and anticipate tough judge questions.
           </p>
         </div>
@@ -204,7 +204,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
           <button
             type="button"
             onClick={() => setPreviewMode((p) => !p)}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shadow-md"
           >
             {previewMode ? <Edit3 className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             <span>{previewMode ? 'Edit Sections' : 'Preview Slides'}</span>
@@ -212,9 +212,9 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
           <button
             type="button"
             onClick={handleExportMarkdown}
-            className="px-4 py-2.5 rounded-xl glass-panel text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl glass-panel text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] flex items-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-cyan-400" />
+            <Download className="w-3.5 h-3.5 text-[#6D4DA8] dark:text-[#D5FF72]" />
             <span>Export Deck</span>
           </button>
         </div>
@@ -230,7 +230,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
       {/* Presentation Slide Preview Mode */}
       {previewMode ? (
         <div className="glass-panel-elevated rounded-3xl p-6 sm:p-10 space-y-6">
-          <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-mono text-[#6E5C8A] dark:text-[#8E7AAE]">
             <span>{pitch.projectName}</span>
             <span>
               Slide {slideIdx + 1} / {SLIDE_FIELDS.length}
@@ -241,10 +241,10 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
             key={activeSlide.key}
             initial={{ opacity: 0, x: 14 }}
             animate={{ opacity: 1, x: 0 }}
-            className="rounded-3xl bg-[#060919] border border-cyan-400/30 p-8 sm:p-12 min-h-[280px] flex flex-col justify-between gap-6 text-white"
+            className="rounded-3xl bg-[#211A29] border border-[#D5FF72]/35 p-8 sm:p-12 min-h-[280px] flex flex-col justify-between gap-6 text-[#F8F5F0]"
           >
             <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#D5FF72]">
                 SLIDE {activeSlide.num} · {pitch.targetAudience}
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
@@ -252,11 +252,11 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
               </h2>
             </div>
 
-            <p className="text-base sm:text-xl text-slate-200 leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-xl text-[#F8F5F0]/90 leading-relaxed max-w-3xl">
               {pitch[activeSlide.key]}
             </p>
 
-            <div className="flex items-center justify-between pt-4 border-t border-white/10">
+            <div className="flex items-center justify-between pt-4 border-t border-[#B9A1E8]/20">
               <div className="flex gap-1.5">
                 {SLIDE_FIELDS.map((s, idx) => (
                   <button
@@ -265,7 +265,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
                     onClick={() => setSlideIdx(idx)}
                     aria-label={`Go to slide ${idx + 1}`}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
-                      idx === slideIdx ? 'w-8 bg-cyan-400' : 'w-2 bg-white/25'
+                      idx === slideIdx ? 'w-8 bg-[#D5FF72]' : 'w-2 bg-[#B9A1E8]/30'
                     }`}
                   />
                 ))}
@@ -275,7 +275,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
                   type="button"
                   onClick={() => setSlideIdx((i) => Math.max(0, i - 1))}
                   disabled={slideIdx === 0}
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer"
+                  className="p-2 rounded-xl bg-[#30253A] hover:bg-[#3B2D49] disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -283,7 +283,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
                   type="button"
                   onClick={() => setSlideIdx((i) => Math.min(SLIDE_FIELDS.length - 1, i + 1))}
                   disabled={slideIdx === SLIDE_FIELDS.length - 1}
-                  className="p-2 rounded-xl bg-cyan-400 text-slate-950 font-bold disabled:opacity-40 cursor-pointer"
+                  className="p-2 rounded-xl bg-[#D5FF72] text-[#211A29] font-bold disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -297,44 +297,44 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
           <div className="lg:col-span-8 space-y-4">
             <div className="glass-panel-elevated rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE]">
                   Project Name
                 </label>
                 <input
                   type="text"
                   value={pitch.projectName}
                   onChange={(e) => setPitch({ ...pitch, projectName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1124] border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/35 dark:border-[#B9A1E8]/20 text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label className="text-[11px] font-mono uppercase tracking-wider text-[#6E5C8A] dark:text-[#8E7AAE]">
                   Target Audience
                 </label>
                 <input
                   type="text"
                   value={pitch.targetAudience}
                   onChange={(e) => setPitch({ ...pitch, targetAudience: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1124] border border-slate-200 dark:border-white/15 text-xs font-semibold text-slate-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/35 dark:border-[#B9A1E8]/20 text-xs font-semibold text-[#211A29] dark:text-[#F8F5F0]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {SLIDE_FIELDS.map((field) => (
-                <div key={field.key} className="glass-panel rounded-2xl p-4 space-y-2">
+                <div key={field.key} className="glass-panel creative-card-border rounded-2xl p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-slate-900 dark:text-white">
-                      <span className="font-mono text-cyan-500 mr-1.5">{field.num}</span>
+                    <span className="text-xs font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
+                      <span className="font-mono text-[#6D4DA8] dark:text-[#D5FF72] mr-1.5">{field.num}</span>
                       {field.title}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">{field.hint}</p>
+                  <p className="text-[11px] text-[#6E5C8A] dark:text-[#8E7AAE]">{field.hint}</p>
                   <textarea
                     rows={3}
                     value={pitch[field.key]}
                     onChange={(e) => setPitch({ ...pitch, [field.key]: e.target.value })}
-                    className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#060919] border border-slate-200 dark:border-white/15 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-400 leading-relaxed"
+                    className="w-full p-3 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/30 dark:border-[#B9A1E8]/15 text-xs text-[#211A29] dark:text-[#F8F5F0] focus:outline-none focus:border-[#D5FF72] leading-relaxed"
                   />
                 </div>
               ))}
@@ -344,10 +344,10 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
           {/* Right AI Pitch Coach & Judge Evaluator */}
           <div className="lg:col-span-4 space-y-5 sticky top-24">
             <div className="glass-panel-elevated rounded-3xl p-6 space-y-4">
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+              <h2 className="text-base font-extrabold text-[#211A29] dark:text-[#F8F5F0]">
                 AI Pitch Coach &amp; Judge Prep
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
                 Let Gemini write your crisp 60-second spoken demo script and simulate likely judge Q&amp;A questions.
               </p>
 
@@ -356,7 +356,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
                   type="button"
                   onClick={() => void handlePolishPitch()}
                   disabled={polishing}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#D5FF72] to-[#B9A1E8] text-[#211A29] text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   {polishing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   <span>{polishing ? 'Polishing Script...' : 'Generate 60s Pitch Script'}</span>
@@ -366,9 +366,9 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
                   type="button"
                   onClick={() => void handleEvaluateReadiness()}
                   disabled={evaluating}
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-white flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29] border border-[#B9A1E8]/30 text-xs font-bold text-[#211A29] dark:text-[#F8F5F0] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
-                  {evaluating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Award className="w-4 h-4 text-emerald-400" />}
+                  {evaluating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Award className="w-4 h-4 text-[#6D4DA8] dark:text-[#D5FF72]" />}
                   <span>{evaluating ? 'Scoring Deck...' : 'Score & Predict Judge Q&A'}</span>
                 </button>
 
@@ -379,7 +379,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
                       `Rehearse Q&A with me for my hackathon project "${pitch.projectName}". Problem: ${pitch.problemStatement}. Solution: ${pitch.proposedSolution}`
                     )
                   }
-                  className="w-full py-2 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
+                  className="w-full py-2 text-xs font-semibold text-[#6D4DA8] dark:text-[#D5FF72] hover:underline cursor-pointer"
                 >
                   Rehearse Live With Buddy →
                 </button>
@@ -389,20 +389,20 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
             {evalResult && (
               <div className="glass-panel rounded-3xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white">
+                  <span className="text-xs font-bold text-[#211A29] dark:text-[#F8F5F0]">
                     Judge Readiness Score
                   </span>
-                  <span className="text-lg font-extrabold font-mono text-emerald-400">
+                  <span className="text-lg font-extrabold font-mono text-[#6D4DA8] dark:text-[#D5FF72]">
                     {evalResult.score}/100
                   </span>
                 </div>
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] font-mono uppercase text-[#6E5C8A] dark:text-[#8E7AAE]">
                     Likely Judge Questions
                   </div>
-                  <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                  <ul className="space-y-1.5 text-xs text-[#30253A] dark:text-[#F8F5F0]/85">
                     {evalResult.questions.map((q) => (
-                      <li key={q} className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10">
+                      <li key={q} className="p-2.5 rounded-xl bg-[#F8F5F0] dark:bg-[#211A29]/70 border border-[#B9A1E8]/25 dark:border-[#B9A1E8]/15">
                         {q}
                       </li>
                     ))}
@@ -413,7 +413,7 @@ export function PitchBuilderView({ onOpenAiBuddyWithContext }: PitchBuilderViewP
 
             {polishedScript && (
               <div className="glass-panel rounded-3xl p-5 space-y-2 max-h-96 overflow-y-auto">
-                <div className="text-xs font-mono uppercase text-cyan-500 font-bold">
+                <div className="text-xs font-mono uppercase text-[#6D4DA8] dark:text-[#D5FF72] font-bold">
                   AI Pitch Script &amp; Tips
                 </div>
                 <MarkdownMessage content={polishedScript} />

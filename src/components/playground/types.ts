@@ -124,8 +124,8 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at top, #1e293b, #0f172a);
-  color: #f8fafc;
+  background: radial-gradient(circle at top, #30253A, #211A29);
+  color: #F8F5F0;
   font-family: system-ui, -apple-system, sans-serif;
   padding: 1rem;
 }
@@ -133,8 +133,8 @@ body {
 .card {
   width: 100%;
   max-width: 380px;
-  background: rgba(30, 41, 59, 0.9);
-  border: 1px solid #334155;
+  background: rgba(48, 37, 58, 0.92);
+  border: 1px solid rgba(185, 161, 232, 0.25);
   border-radius: 16px;
   padding: 1.75rem;
   text-align: center;
@@ -146,9 +146,9 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #22d3ee;
-  background: rgba(34, 211, 238, 0.12);
-  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: #D5FF72;
+  background: rgba(213, 255, 114, 0.12);
+  border: 1px solid rgba(213, 255, 114, 0.35);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -156,12 +156,12 @@ body {
 h1 {
   font-size: 1.35rem;
   margin: 0.9rem 0 0.4rem;
-  color: #38bdf8;
+  color: #B9A1E8;
 }
 
 .subtitle {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: #8E7AAE;
   margin-bottom: 1.25rem;
 }
 
@@ -174,12 +174,12 @@ h1 {
 
 #count-label {
   font-weight: 600;
-  color: #e2e8f0;
+  color: #F8F5F0;
 }
 
 .btn {
-  background: linear-gradient(135deg, #06b6d4, #3b82f6);
-  color: #ffffff;
+  background: linear-gradient(135deg, #D5FF72, #B9A1E8);
+  color: #211A29;
   border: none;
   padding: 10px 20px;
   border-radius: 10px;

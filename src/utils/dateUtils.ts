@@ -98,10 +98,10 @@ export function getStatusBadgeConfig(status: EventDateStatus, msDiff?: number): 
     case 'not-open':
       return {
         status: 'not-open',
-        badgeEmoji: '🔵',
+        badgeEmoji: '🟣',
         badgeLabel: 'Reg Not Yet Open',
-        badgeBg: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-600 dark:text-cyan-400',
-        badgeText: 'text-cyan-600 dark:text-cyan-400 font-bold',
+        badgeBg: 'bg-[#B9A1E8]/15 border-[#B9A1E8]/40 text-[#6D4DA8] dark:text-[#B9A1E8]',
+        badgeText: 'text-[#6D4DA8] dark:text-[#B9A1E8] font-bold',
         countdownLabel: countdownText ? `Opens in ${countdownText}` : 'Opening Soon'
       };
     case 'ongoing':
@@ -118,8 +118,8 @@ export function getStatusBadgeConfig(status: EventDateStatus, msDiff?: number): 
         status: 'completed',
         badgeEmoji: '⚫',
         badgeLabel: 'Completed',
-        badgeBg: 'bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-500',
-        badgeText: 'text-slate-500 font-medium',
+        badgeBg: 'bg-[#E2D9EC]/60 dark:bg-[#30253A] border-[#B9A1E8]/30 dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#8E7AAE]',
+        badgeText: 'text-[#6E5C8A] dark:text-[#8E7AAE] font-medium',
         countdownLabel: 'Event Completed'
       };
     case 'unannounced':
@@ -128,8 +128,8 @@ export function getStatusBadgeConfig(status: EventDateStatus, msDiff?: number): 
         status: 'unannounced',
         badgeEmoji: '⚪',
         badgeLabel: 'Dates Unannounced',
-        badgeBg: 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400',
-        badgeText: 'text-slate-400 font-medium',
+        badgeBg: 'bg-[#F8F5F0] dark:bg-[#211A29] border-[#E2D9EC] dark:border-[#B9A1E8]/20 text-[#6E5C8A] dark:text-[#8E7AAE]',
+        badgeText: 'text-[#6E5C8A] dark:text-[#8E7AAE] font-medium',
         countdownLabel: 'Dates TBD'
       };
   }
