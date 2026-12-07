@@ -8,7 +8,6 @@ import {
   Trophy,
   Bot,
   Users,
-  Rocket,
   GraduationCap,
   Calendar,
   User,
@@ -137,9 +136,11 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
             className="flex items-center gap-3 text-left cursor-pointer min-w-0"
             title="Go to Dashboard"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-lg shadow-[#211A29]/30 shrink-0 border border-[#B9A1E8]/35">
-              <Rocket className="w-4 h-4" />
-            </div>
+            <img
+              src="/assets/aistudio/image_e5aee975.png"
+              alt="Hackathon Buddy Logo"
+              className="w-10 h-10 rounded-xl object-cover shadow-lg shadow-[#211A29]/30 shrink-0 border border-[#B9A1E8]/35 bg-[#FAF5ED]"
+            />
             {!collapsed && (
               <div className="min-w-0">
                 <div className="text-sm font-extrabold tracking-tight text-[#211A29] dark:text-[#F8F5F0] leading-tight truncate font-display">

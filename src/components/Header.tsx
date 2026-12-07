@@ -8,7 +8,6 @@ import {
   Bell,
   Sun,
   Moon,
-  Rocket,
   User,
   LogOut,
   ShieldCheck,
@@ -92,9 +91,11 @@ export function Header({
             onClick={() => handleNav('dashboard')}
             className="flex lg:hidden items-center gap-2 text-sm font-bold tracking-tight text-[#211A29] dark:text-[#F8F5F0] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-lg shadow-[#211A29]/25">
-              <Rocket className="w-4 h-4" />
-            </div>
+            <img
+              src="/assets/aistudio/image_e5aee975.png"
+              alt="Hackathon Buddy Logo"
+              className="w-9 h-9 rounded-xl object-cover shadow-lg shadow-[#211A29]/25 border border-[#B9A1E8]/35 bg-[#FAF5ED] shrink-0"
+            />
             <span className="font-extrabold font-display">
               HACKATHON <span className="text-[#6D4DA8] dark:text-[#D5FF72]">BUDDY</span>
             </span>

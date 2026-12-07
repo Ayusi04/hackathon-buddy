@@ -176,9 +176,11 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
       <header className="relative z-20 w-full border-b border-[#B9A1E8]/15 bg-[#211A29]/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-lg shadow-[#211A29]/50 border border-[#B9A1E8]/40">
-              <Rocket className="w-4 h-4" />
-            </div>
+            <img
+              src="/assets/aistudio/image_e5aee975.png"
+              alt="Hackathon Buddy Logo"
+              className="w-10 h-10 rounded-xl object-cover shadow-lg shadow-[#211A29]/50 border border-[#B9A1E8]/40 bg-[#FAF5ED]"
+            />
             <div>
               <span className="text-base font-extrabold tracking-tight text-[#F8F5F0] font-display">
                 HACKATHON <span className="text-[#D5FF72]">BUDDY</span>
@@ -765,7 +767,12 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
       {/* Footer */}
       <footer className="relative z-10 border-t border-[#B9A1E8]/15 bg-[#211A29]/90 backdrop-blur-md py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8E7AAE]">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/assets/aistudio/image_e5aee975.png"
+              alt="Hackathon Buddy Logo"
+              className="w-7 h-7 rounded-lg object-cover border border-[#B9A1E8]/30 bg-[#FAF5ED]"
+            />
             <span className="font-bold text-[#F8F5F0]">HACKATHON BUDDY</span>
             <span aria-hidden="true">✦</span>
             <span>The Creative Hackathon Universe</span>

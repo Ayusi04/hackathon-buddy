@@ -11,7 +11,6 @@ import {
   LogOut,
   Mail,
   RefreshCw,
-  Rocket,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -466,9 +465,11 @@ export function AuthPortalView({ isDark, onToggleTheme }: AuthPortalViewProps) {
       <header className="border-b border-[#E2D9EC] dark:border-[#B9A1E8]/15 bg-[#F8F5F0]/85 dark:bg-[#211A29]/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#B9A1E8] to-[#D5FF72] flex items-center justify-center text-[#211A29] shadow-lg shadow-[#B9A1E8]/20">
-              <Rocket className="w-4 h-4" />
-            </div>
+            <img
+              src="/assets/aistudio/image_e5aee975.png"
+              alt="Hackathon Buddy Logo"
+              className="w-9 h-9 rounded-xl object-cover shadow-lg shadow-[#B9A1E8]/20 border border-[#B9A1E8]/35 bg-[#FAF5ED]"
+            />
             <span className="font-extrabold tracking-tight bg-gradient-to-r from-[#6D4DA8] via-purple-600 to-fuchsia-600 dark:from-[#F8F5F0] dark:via-[#B9A1E8] dark:to-[#D5FF72] bg-clip-text text-transparent">
               HACKATHON BUDDY
             </span>

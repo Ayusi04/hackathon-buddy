@@ -5,7 +5,6 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { MotionConfig, AnimatePresence, motion } from 'motion/react';
-import { Terminal } from 'lucide-react';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { AnnouncementBar } from './components/AnnouncementBar';
@@ -496,9 +495,11 @@ export default function App() {
           <footer className="border-t border-[#8E7AAE]/25 dark:border-[#B9A1E8]/15 bg-white/85 dark:bg-[#211A29]/85 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-14 text-xs text-[#6E5C8A] dark:text-[#8E7AAE]">
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#30253A] via-[#8E7AAE] to-[#D5FF72] flex items-center justify-center text-[#211A29] text-xs font-bold">
-                  <Terminal className="w-3.5 h-3.5" />
-                </div>
+                <img
+                  src="/assets/aistudio/image_e5aee975.png"
+                  alt="Hackathon Buddy Logo"
+                  className="w-7 h-7 rounded-lg object-cover border border-[#B9A1E8]/30 bg-[#FAF5ED]"
+                />
                 <span className="font-bold text-[#211A29] dark:text-[#F8F5F0] tracking-tight font-display">
                   HACKATHON BUDDY
                 </span>
