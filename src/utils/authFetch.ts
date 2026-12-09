@@ -1,37 +1,27 @@
-import { auth } from '../lib/firebase';
-
-let sessionExpiredHandler: (() => void) | null = null;
-
-export function registerSessionExpiredHandler(handler: () => void) {
-  sessionExpiredHandler = handler;
+function getWorkspaceHeaderId(): string {
+  try {
+    const existing = localStorage.getItem('hb_workspace_id');
+    if (existing) return existing;
+    const created = `ws-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    localStorage.setItem('hb_workspace_id', created);
+    return created;
+  } catch {
+    return 'default-workspace';
+  }
 }
 
-export async function getFreshAuthHeaders(forceRefresh = false): Promise<Record<string, string>> {
-  const user = auth.currentUser;
-  if (!user) return {};
-  const token = await user.getIdToken(forceRefresh);
+export function registerSessionExpiredHandler(_handler: () => void) {
+  // No login system active; retained as no-op for compatibility
+}
+
+export async function getFreshAuthHeaders(_forceRefresh = false): Promise<Record<string, string>> {
   return {
-    Authorization: `Bearer ${token}`,
+    'X-Workspace-Id': getWorkspaceHeaderId(),
   };
 }
 
 export async function authFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers || {});
-  const authHeaders = await getFreshAuthHeaders(false);
-  Object.entries(authHeaders).forEach(([k, v]) => headers.set(k, v));
-
-  let response = await fetch(input, { ...init, headers });
-
-  if (response.status === 401 && auth.currentUser) {
-    // Attempt one forced token refresh before treating session as expired
-    const refreshed = await getFreshAuthHeaders(true);
-    Object.entries(refreshed).forEach(([k, v]) => headers.set(k, v));
-    response = await fetch(input, { ...init, headers });
-
-    if (response.status === 401 && sessionExpiredHandler) {
-      sessionExpiredHandler();
-    }
-  }
-
-  return response;
+  headers.set('X-Workspace-Id', getWorkspaceHeaderId());
+  return fetch(input, { ...init, headers });
 }

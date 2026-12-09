@@ -15,19 +15,6 @@ import {
   generateStructuredRoadmap,
   StructuredRoadmap,
 } from './server/studyRoadmapService.ts';
-import {
-  AuthenticatedRequest,
-  checkLoginRateLimit,
-  checkResetRateLimit,
-  deletePendingProfile,
-  getFirebaseProviderStatus,
-  getPendingProfile,
-  recordLoginAttemptResult,
-  requireAdmin,
-  requireAuth,
-  requireVerifiedAuth,
-  savePendingProfile,
-} from './server/firebaseAuth.ts';
 
 dotenv.config();
 
@@ -107,112 +94,8 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, geminiConfigured: Boolean(getGenAIClient()) });
 });
 
-// 0b. Authentication Provider Readiness & Session / Rate Limit Endpoints
-app.get('/api/auth/provider-status', async (_req, res) => {
-  const status = await getFirebaseProviderStatus(false);
-  return res.json(status);
-});
-
-app.get('/api/auth/session', requireAuth, (req: AuthenticatedRequest, res) => {
-  return res.json({
-    authenticated: true,
-    user: req.authUser,
-  });
-});
-
-app.post('/api/auth/login-rate-limit', (req, res) => {
-  const { email = '', action = 'check', success = false } = req.body || {};
-  if (typeof email !== 'string' || email.length > 254) {
-    return res.status(400).json({ error: 'Valid email string is required.' });
-  }
-  if (action === 'record') {
-    const result = recordLoginAttemptResult(req, email, Boolean(success));
-    if (!result.allowed) {
-      res.setHeader('Retry-After', String(result.retryAfterSeconds));
-      return res.status(429).json({
-        allowed: false,
-        retryAfterSeconds: result.retryAfterSeconds,
-        error: `Too many failed login attempts. Try again in ${Math.ceil(result.retryAfterSeconds / 60)} minute(s).`,
-      });
-    }
-    return res.json(result);
-  }
-  const check = checkLoginRateLimit(req, email);
-  if (!check.allowed) {
-    res.setHeader('Retry-After', String(check.retryAfterSeconds));
-    return res.status(429).json({
-      allowed: false,
-      retryAfterSeconds: check.retryAfterSeconds,
-      error: `Too many failed login attempts. Try again in ${Math.ceil(check.retryAfterSeconds / 60)} minute(s).`,
-    });
-  }
-  return res.json(check);
-});
-
-app.post('/api/auth/reset-rate-limit', (req, res) => {
-  const { email = '' } = req.body || {};
-  if (typeof email !== 'string' || email.length > 254) {
-    return res.status(400).json({ error: 'Valid email string is required.' });
-  }
-  const check = checkResetRateLimit(req, email);
-  if (!check.allowed) {
-    res.setHeader('Retry-After', String(check.retryAfterSeconds));
-    return res.status(429).json({
-      allowed: false,
-      retryAfterSeconds: check.retryAfterSeconds,
-      error: `Too many password reset requests. Please wait ${check.retryAfterSeconds} seconds.`,
-    });
-  }
-  return res.json(check);
-});
-
-app.get('/api/auth/pending-profile', requireAuth, (req: AuthenticatedRequest, res) => {
-  const uid = req.authUser!.uid;
-  return res.json({ profile: getPendingProfile(uid) });
-});
-
-app.post('/api/auth/pending-profile', requireAuth, (req: AuthenticatedRequest, res) => {
-  const uid = req.authUser!.uid;
-  const { fullName, college, course, academicYear, skills, interests, avatarUrl } = req.body || {};
-  const cleanName = String(fullName || '').trim().slice(0, 100);
-  const cleanCollege = String(college || '').trim().slice(0, 160);
-  const cleanCourse = String(course || '').trim().slice(0, 120);
-  const cleanYear = String(academicYear || '1st Year').trim().slice(0, 40);
-
-  if (cleanName.length < 2 || cleanCollege.length < 2 || cleanCourse.length < 2) {
-    return res.status(400).json({ error: 'Full name, college, and course are required.' });
-  }
-
-  savePendingProfile({
-    uid,
-    fullName: cleanName,
-    college: cleanCollege,
-    course: cleanCourse,
-    academicYear: cleanYear,
-    skills: Array.isArray(skills) ? skills.map((s: unknown) => String(s).slice(0, 80)).slice(0, 25) : [],
-    interests: Array.isArray(interests) ? interests.map((s: unknown) => String(s).slice(0, 80)).slice(0, 25) : [],
-    avatarUrl: typeof avatarUrl === 'string' ? avatarUrl.slice(0, 200000) : '',
-    updatedAt: Date.now(),
-  });
-  return res.json({ ok: true });
-});
-
-app.delete('/api/auth/pending-profile', requireAuth, (req: AuthenticatedRequest, res) => {
-  deletePendingProfile(req.authUser!.uid);
-  return res.json({ ok: true });
-});
-
-app.get('/api/admin/overview', requireAdmin, (req: AuthenticatedRequest, res) => {
-  return res.json({
-    ok: true,
-    adminUid: req.authUser!.uid,
-    adminEmail: req.authUser!.email,
-    capabilities: ['Manage Announcements', 'Manage Curated Hackathons', 'Manage Approved Resources'],
-  });
-});
-
 // 1a. Standard JSON Chat with AI Buddy / Mentor
-app.post('/api/gemini/chat', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/chat', async (req, res) => {
   try {
     const prepared = prepareChatPayload(req.body);
     if ('error' in prepared) {
@@ -251,7 +134,7 @@ app.post('/api/gemini/chat', requireVerifiedAuth, async (req, res) => {
 });
 
 // 1b. Streaming SSE Chat with AI Buddy (supports Stop Generation, fallback model, and full-loop timeout)
-app.post('/api/gemini/chat/stream', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/chat/stream', async (req, res) => {
   const prepared = prepareChatPayload(req.body);
   if ('error' in prepared) {
     return res.status(400).json({ error: prepared.error });
@@ -383,7 +266,7 @@ app.post('/api/gemini/chat/stream', requireVerifiedAuth, async (req, res) => {
 });
 
 // 2. Generate Hackathon Pitch & Ideas
-app.post('/api/gemini/generate-pitch', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/generate-pitch', async (req, res) => {
   try {
     const { topic, targetAudience, techStack } = req.body || {};
     const ai = getGenAIClient();
@@ -426,7 +309,7 @@ Return a structured response with:
 });
 
 // 3. Structured AI Code Analysis & Bug Troubleshooter
-app.post('/api/gemini/debug-code', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/debug-code', async (req, res) => {
   try {
     const { code, language = 'javascript', runtimeError = '', errorDescription = '', stdin = '', files = [] } = req.body || {};
     const combinedError = String(runtimeError || errorDescription || '').trim();
@@ -609,7 +492,7 @@ Instructions:
 });
 
 // 3b. AI Auto Fix Generator (returns diffable fixed code — never mutates client without confirmation)
-app.post('/api/gemini/autofix-code', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/autofix-code', async (req, res) => {
   try {
     const { code, language = 'javascript', runtimeError = '', bugSummary = '' } = req.body || {};
     if (!code || typeof code !== 'string' || !code.trim()) {
@@ -690,7 +573,7 @@ Return JSON containing:
 });
 
 // 3c. Interactive AI Debug Chat (context-aware around active code + error + analysis)
-app.post('/api/gemini/debug-chat', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/debug-chat', async (req, res) => {
   try {
     const {
       message,
@@ -751,7 +634,7 @@ Answer the developer's question clearly, reference exact lines or symbols from t
 });
 
 // 4. Isolated Backend Code Execution Sandbox (Python, JS, TS, C, C++)
-app.post('/api/sandbox/execute', requireVerifiedAuth, async (req, res) => {
+app.post('/api/sandbox/execute', async (req, res) => {
   try {
     const { language, code, stdin = '' } = req.body || {};
 
@@ -791,7 +674,7 @@ app.post('/api/sandbox/execute', requireVerifiedAuth, async (req, res) => {
 const roadmapRequestCache = new Map<string, { createdAt: number; roadmap: StructuredRoadmap }>();
 
 // 5a. Personalized Structured Study Roadmap Generator
-app.post('/api/gemini/study-plan', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/study-plan', async (req, res) => {
   try {
     const {
       subject = '',
@@ -867,7 +750,7 @@ app.post('/api/gemini/study-plan', requireVerifiedAuth, async (req, res) => {
 });
 
 // 5b. AI Study Roadmap Customisation (preserves completed tasks)
-app.post('/api/gemini/study-plan/customize', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/study-plan/customize', async (req, res) => {
   try {
     const { roadmap, instruction } = req.body || {};
     if (!roadmap || !Array.isArray(roadmap.dailyTasks) || !Array.isArray(roadmap.weeks)) {
@@ -898,7 +781,7 @@ app.post('/api/gemini/study-plan/customize', requireVerifiedAuth, async (req, re
 });
 
 // 6. West Bengal Institution Event Discovery API
-app.post('/api/wb-institutions/discover', requireVerifiedAuth, async (req, res) => {
+app.post('/api/wb-institutions/discover', async (req, res) => {
   try {
     const {
       institutionName = 'Jadavpur University',
@@ -977,7 +860,7 @@ Respond ONLY with raw JSON array.`;
 // 7. Advanced AI Developer Suite Endpoints
 
 // 7a. Hackathon Readiness Score
-app.post('/api/ai/readiness-score', requireVerifiedAuth, async (req, res) => {
+app.post('/api/ai/readiness-score', async (req, res) => {
   try {
     const { skills, experienceLevel, projectCount, hackathonCount, teamExperience, presentationExperience } = req.body || {};
     const ai = getGenAIClient();
@@ -1020,7 +903,7 @@ Return strict JSON:
 });
 
 // 7b. GitHub Portfolio Analyser
-app.post('/api/ai/github-analyser', requireVerifiedAuth, async (req, res) => {
+app.post('/api/ai/github-analyser', async (req, res) => {
   try {
     const { username } = req.body || {};
     const ai = getGenAIClient();
@@ -1054,7 +937,7 @@ Return strict JSON:
 });
 
 // 7c. Project Evaluator
-app.post('/api/ai/project-evaluator', requireVerifiedAuth, async (req, res) => {
+app.post('/api/ai/project-evaluator', async (req, res) => {
   try {
     const { title, description, techStack } = req.body || {};
     const ai = getGenAIClient();
@@ -1086,7 +969,7 @@ Return strict JSON:
 });
 
 // 7d. Doc Generator
-app.post('/api/ai/doc-generator', requireVerifiedAuth, async (req, res) => {
+app.post('/api/ai/doc-generator', async (req, res) => {
   try {
     const { projectName, summary, techStack, features } = req.body || {};
     const ai = getGenAIClient();
@@ -1120,7 +1003,7 @@ Return strict JSON:
 });
 
 // 7e. Mock Hackathon Arena
-app.post('/api/ai/mock-arena', requireVerifiedAuth, async (req, res) => {
+app.post('/api/ai/mock-arena', async (req, res) => {
   try {
     const { difficulty, problemStatement, studentSolution } = req.body || {};
     const ai = getGenAIClient();
@@ -1155,7 +1038,7 @@ Return strict JSON:
 });
 
 // 7f. Opportunity Matcher
-app.post('/api/ai/opportunity-matcher', requireVerifiedAuth, async (req, res) => {
+app.post('/api/ai/opportunity-matcher', async (req, res) => {
   try {
     const { skills, interests } = req.body || {};
     const ai = getGenAIClient();
@@ -1201,7 +1084,7 @@ Return strict JSON array of objects:
 });
 
 // 7g. Project Troubleshooter
-app.post('/api/ai/troubleshooter', requireVerifiedAuth, async (req, res) => {
+app.post('/api/ai/troubleshooter', async (req, res) => {
   try {
     const { codeSnippet, errorMessage, description } = req.body || {};
     const ai = getGenAIClient();
@@ -1241,7 +1124,7 @@ Return strict JSON:
 });
 
 // 7h. Idea Lab Generator & Idea Refiner
-app.post('/api/gemini/idea-lab', requireVerifiedAuth, async (req, res) => {
+app.post('/api/gemini/idea-lab', async (req, res) => {
   try {
     const {
       mode = 'generate',
@@ -1345,9 +1228,10 @@ function getDemoBucket(uid: string) {
   return apiDemoStore.get(uid)!;
 }
 
-app.all('/api/sandbox/api-demo/:itemId?', requireVerifiedAuth, (req: AuthenticatedRequest, res) => {
-  const uid = req.authUser!.uid;
-  const bucket = getDemoBucket(uid);
+app.all('/api/sandbox/api-demo/:itemId?', (req, res) => {
+  const rawWorkspace = String(req.headers['x-workspace-id'] || 'default-workspace');
+  const workspaceId = rawWorkspace.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || 'default-workspace';
+  const bucket = getDemoBucket(workspaceId);
   const method = req.method.toUpperCase();
   const rawId = req.params?.itemId;
   const itemId = rawId ? Number(rawId) : null;

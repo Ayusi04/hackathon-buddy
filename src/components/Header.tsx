@@ -9,8 +9,6 @@ import {
   Sun,
   Moon,
   User,
-  LogOut,
-  ShieldCheck,
   Home,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -40,7 +38,7 @@ export function Header({
   isDark,
   onToggleTheme,
 }: HeaderProps) {
-  const { profile, firebaseUser, role, logout } = useAuth();
+  const { profile, firebaseUser } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
@@ -227,10 +225,10 @@ export function Header({
                 <div className="absolute right-0 mt-2 w-60 bg-[#FCFAFF]/95 dark:bg-[#2D1E45]/95 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-2xl shadow-2xl p-2 z-50 text-xs space-y-1 backdrop-blur-2xl">
                   <div className="px-3 py-2 border-b border-[#DCD2FF]/60 dark:border-[#DCD2FF]/15">
                     <div className="font-bold text-[#44315F] dark:text-[#FCFAFF] truncate">
-                      {profile?.fullName || firebaseUser?.displayName}
+                      {profile?.fullName || firebaseUser?.displayName || 'Student Developer'}
                     </div>
                     <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF] truncate">
-                      {firebaseUser?.email}
+                      {profile?.college || 'Hackathon Builder'}
                     </div>
                   </div>
                   <button
@@ -254,27 +252,6 @@ export function Header({
                       <span>Hero Showcase Page</span>
                     </button>
                   )}
-                  {role === 'ADMIN' && (
-                    <button
-                      type="button"
-                      onClick={() => handleNav('admin')}
-                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-[#DCD2FF]/35 dark:hover:bg-[#44315F]/60 flex items-center gap-2 text-[#44315F] dark:text-[#FCFAFF] cursor-pointer"
-                    >
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#44315F] dark:text-[#F6C5E8]" />
-                      <span>Admin Console</span>
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountMenuOpen(false);
-                      void logout();
-                    }}
-                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 flex items-center gap-2 text-rose-600 dark:text-[#F6C5E8] font-semibold cursor-pointer"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>Log Out</span>
-                  </button>
                 </div>
               )}
             </div>
@@ -311,15 +288,6 @@ export function Header({
               </button>
             ))}
           </div>
-          {role === 'ADMIN' && (
-            <button
-              type="button"
-              onClick={() => handleNav('admin')}
-              className="w-full text-left px-3 py-2 text-xs font-semibold rounded-xl text-[#44315F] dark:text-[#FFF0A8] hover:bg-[#DCD2FF]/25 cursor-pointer"
-            >
-              Admin Console
-            </button>
-          )}
         </div>
       )}
     </header>

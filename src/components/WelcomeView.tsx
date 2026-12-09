@@ -33,7 +33,6 @@ import {
 } from './ui/Y2K3DObjects';
 
 interface WelcomeViewProps {
-  isAuthenticated: boolean;
   onExplore: (preferredTab?: string) => void;
 }
 
@@ -151,7 +150,7 @@ const ORBITING_TECH_ICONS = [
   { label: 'AI*', angle: 332, tone: 'bg-[#DDE0EB]/95 border-[#FCFAFF] text-[#44315F]' },
 ];
 
-export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
+export function WelcomeView({ onExplore }: WelcomeViewProps) {
   const prefersReduced = useReducedMotion();
   const [isEntering, setIsEntering] = useState(false);
   const [heroImageFailed, setHeroImageFailed] = useState(false);
@@ -238,7 +237,7 @@ export function WelcomeView({ isAuthenticated, onExplore }: WelcomeViewProps) {
               onClick={() => handleEnter()}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FCFAFF] via-[#DDE0EB] to-[#DCD2FF] hover:brightness-105 border border-[#FCFAFF] text-xs font-extrabold text-[#44315F] shadow-lg shadow-[#44315F]/35 transition-all cursor-pointer whitespace-nowrap"
             >
-              {isAuthenticated ? 'Enter Dashboard' : 'Sign In'}
+              Enter Dashboard
             </MagneticButton>
           </div>
         </div>

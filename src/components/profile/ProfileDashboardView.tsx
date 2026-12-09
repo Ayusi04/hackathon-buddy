@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
+  Bell,
   BookOpen,
   Calendar,
   CheckCircle2,
   Code2,
   GraduationCap,
-  KeyRound,
   Lightbulb,
-  LogOut,
+  Moon,
   Plus,
   Save,
-  ShieldCheck,
+  Sparkles,
+  Sun,
   Trash2,
   Upload,
   User,
@@ -31,7 +32,6 @@ import {
 import {
   ACADEMIC_YEARS,
   AcademicYear,
-  evaluatePasswordStrength,
   parseTagList,
   sanitizeText,
 } from '../../utils/validation';
@@ -69,10 +69,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
   const {
     firebaseUser,
     profile,
-    role,
     updateStudentProfile,
-    changePassword,
-    logout,
   } = useAuth();
 
   const [fullName, setFullName] = useState(profile?.fullName || '');
@@ -86,14 +83,6 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileMessage, setProfileMessage] = useState<string | null>(null);
   const [profileError, setProfileError] = useState<string | null>(null);
-
-  // Password change state
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmNewPassword, setConfirmNewPassword] = useState('');
-  const [savingPw, setSavingPw] = useState(false);
-  const [pwMessage, setPwMessage] = useState<string | null>(null);
-  const [pwError, setPwError] = useState<string | null>(null);
 
   // Personal Hackathon Ideas
   const [ideas, setIdeas] = useState<ProjectIdeaRecord[]>([]);
@@ -181,7 +170,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
         skills: parseTagList(skillsInput),
         interests: parseTagList(interestsInput),
       });
-      setProfileMessage('Student profile updated and synced to your account.');
+      setProfileMessage('Student profile updated and saved to your workspace.');
     } catch (err) {
       setProfileError(err instanceof Error ? err.message : 'Unable to save profile changes.');
     } finally {
@@ -197,39 +186,6 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
       setAvatarUrl(dataUrl);
     } catch (err) {
       setProfileError(err instanceof Error ? err.message : 'Failed to process image.');
-    }
-  };
-
-  const handleChangePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setPwError(null);
-    setPwMessage(null);
-
-    if (!currentPassword) {
-      setPwError('Enter your current password to verify identity.');
-      return;
-    }
-    const strength = evaluatePasswordStrength(newPassword);
-    if (strength.error) {
-      setPwError(strength.error);
-      return;
-    }
-    if (newPassword !== confirmNewPassword) {
-      setPwError('New passwords do not match.');
-      return;
-    }
-
-    setSavingPw(true);
-    try {
-      await changePassword(currentPassword, newPassword);
-      setPwMessage('Password updated securely.');
-      setCurrentPassword('');
-      setNewPassword('');
-      setConfirmNewPassword('');
-    } catch (err) {
-      setPwError(err instanceof Error ? err.message : 'Failed to update password.');
-    } finally {
-      setSavingPw(false);
     }
   };
 
@@ -269,9 +225,8 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
     setIdeas((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const hasPasswordProvider = Boolean(
-    firebaseUser?.providerData.some((p) => p.providerId === 'password')
-  );
+  const previewSkills = parseTagList(skillsInput);
+  const previewInterests = parseTagList(interestsInput);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pb-16">
@@ -296,15 +251,12 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
                 {profile?.fullName || firebaseUser?.displayName || 'Student Developer'}
               </h1>
               <span className="text-xs font-bold text-[#44315F] dark:text-[#B8DFFF] bg-[#B8DFFF]/40 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/35 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Verified {role === 'ADMIN' ? 'Administrator' : 'Student'}</span>
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Hackathon Builder</span>
               </span>
             </div>
             <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]">
               {profile?.college} · {profile?.course} · {profile?.academicYear}
-            </p>
-            <p className="text-xs font-mono text-[#6A528C] dark:text-[#DCD2FF]/80">
-              {firebaseUser?.email}
             </p>
           </div>
         </div>
@@ -313,22 +265,15 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
           <button
             type="button"
             onClick={onToggleTheme}
-            className="px-3.5 py-2 rounded-xl y2k-chrome-surface text-[#44315F] text-xs font-bold cursor-pointer"
+            className="px-3.5 py-2 rounded-xl y2k-chrome-surface text-[#44315F] text-xs font-bold cursor-pointer flex items-center gap-1.5"
           >
-            Theme: {isDark ? 'Dark' : 'Light'}
-          </button>
-          <button
-            type="button"
-            onClick={() => void logout()}
-            className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-bold hover:bg-red-500/20 flex items-center gap-1.5 cursor-pointer"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Log Out</span>
+            {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            <span>Theme: {isDark ? 'Dark' : 'Light'}</span>
           </button>
         </div>
       </div>
 
-      {/* Personal Activity Counters (real Firestore counts) */}
+      {/* Personal Activity Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         {[
           { label: 'AI Chats', val: stats.conversations, icon: User },
@@ -336,7 +281,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
           { label: 'Sandboxes', val: stats.sandboxProjects, icon: Code2 },
           { label: 'Lessons Done', val: stats.completedLessons, icon: GraduationCap },
           { label: 'Saved Events', val: stats.savedEvents, icon: Calendar },
-          { label: 'Reminders', val: stats.reminders, icon: ShieldCheck },
+          { label: 'Reminders', val: stats.reminders, icon: Bell },
           { label: 'Ideas Saved', val: ideas.length, icon: Lightbulb },
         ].map((item) => {
           const Icon = item.icon;
@@ -488,84 +433,76 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
           </form>
         </section>
 
-        {/* Password & Security Panel */}
+        {/* Builder Identity & Workspace Preferences Panel */}
         <section className="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-5">
           <div className="flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-[#44315F] dark:text-[#B8DFFF]" />
-            <h2 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Account Security & Password</h2>
+            <Sparkles className="w-4 h-4 text-[#44315F] dark:text-[#FFF0A8]" />
+            <h2 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">
+              Builder Identity &amp; Workspace
+            </h2>
           </div>
 
-          {!hasPasswordProvider ? (
-            <div className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#6A528C] dark:text-[#DCD2FF] space-y-2">
-              <p className="font-semibold text-[#44315F] dark:text-[#FCFAFF]">Signed in with Google Authentication</p>
-              <p>
-                Your account authentication is managed securely by Google OAuth. Your UID (<span className="font-mono">{firebaseUser?.uid.slice(0, 12)}...</span>) enforces strict server-side isolation across all saved projects and study plans.
-              </p>
+          <div className="p-4 rounded-2xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-xs text-[#6A528C] dark:text-[#DCD2FF] space-y-2">
+            <p className="font-semibold text-[#44315F] dark:text-[#FCFAFF]">
+              Instant Local Workspace Active
+            </p>
+            <p className="leading-relaxed">
+              No sign-in is required. Your student profile, AI Buddy conversations, learning progress, code sandboxes, and hackathon ideas are saved automatically in your browser workspace.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
+              Skills Preview ({previewSkills.length})
             </div>
-          ) : (
-            <form onSubmit={handleChangePassword} className="space-y-4">
-              {pwError && (
-                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-600 dark:text-red-300">
-                  {pwError}
-                </div>
+            <div className="flex flex-wrap gap-1.5">
+              {previewSkills.length > 0 ? (
+                previewSkills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-2.5 py-1 rounded-lg bg-[#DCD2FF]/45 dark:bg-[#44315F]/75 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-[11px] font-semibold text-[#44315F] dark:text-[#B8DFFF]"
+                  >
+                    {skill}
+                  </span>
+                ))
+              ) : (
+                <span className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/70">
+                  Add comma-separated skills on the left.
+                </span>
               )}
-              {pwMessage && (
-                <div className="p-3 rounded-xl bg-[#B8DFFF]/35 dark:bg-[#B8DFFF]/15 border border-[#B8DFFF] dark:border-[#B8DFFF]/35 text-xs text-[#44315F] dark:text-[#B8DFFF]">
-                  {pwMessage}
-                </div>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
+              Interests Preview ({previewInterests.length})
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {previewInterests.length > 0 ? (
+                previewInterests.map((interest) => (
+                  <span
+                    key={interest}
+                    className="px-2.5 py-1 rounded-lg bg-[#F6C5E8]/35 dark:bg-[#44315F]/75 border border-[#F6C5E8] dark:border-[#F6C5E8]/30 text-[11px] font-semibold text-[#44315F] dark:text-[#F6C5E8]"
+                  >
+                    {interest}
+                  </span>
+                ))
+              ) : (
+                <span className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/70">
+                  Add comma-separated interests on the left.
+                </span>
               )}
+            </div>
+          </div>
 
-              <div className="space-y-1">
-                <label htmlFor="sec-cur-pw" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
-                  Current Password
-                </label>
-                <input
-                  id="sec-cur-pw"
-                  type="password"
-                  required
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="sec-new-pw" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
-                  New Password
-                </label>
-                <input
-                  id="sec-new-pw"
-                  type="password"
-                  required
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="sec-conf-pw" className="block text-xs font-semibold text-[#44315F] dark:text-[#DCD2FF]">
-                  Confirm New Password
-                </label>
-                <input
-                  id="sec-conf-pw"
-                  type="password"
-                  required
-                  value={confirmNewPassword}
-                  onChange={(e) => setConfirmNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E] border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-sm text-[#44315F] dark:text-[#FCFAFF] focus:outline-none focus:border-[#B8DFFF]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={savingPw}
-                className="w-full py-2.5 px-4 rounded-xl y2k-chrome-surface text-[#44315F] text-xs font-extrabold cursor-pointer disabled:opacity-60"
-              >
-                {savingPw ? 'Updating Password...' : 'Update Password'}
-              </button>
-            </form>
-          )}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="w-full py-2.5 px-4 rounded-xl y2k-chrome-surface text-[#44315F] text-xs font-extrabold cursor-pointer flex items-center justify-center gap-2"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            <span>Switch to {isDark ? 'Light Pastel' : 'Dark Wonderland'} Mode</span>
+          </button>
         </section>
       </div>
 
@@ -575,7 +512,7 @@ export function ProfileDashboardView({ isDark, onToggleTheme }: ProfileDashboard
           <div>
             <h2 className="text-lg font-bold text-[#44315F] dark:text-[#FCFAFF] font-display">Personal Hackathon Project Ideas</h2>
             <p className="text-xs text-[#6A528C] dark:text-[#DCD2FF]/85">
-              Private brainstorm notes synced strictly to your verified student account.
+              Personal brainstorm notes saved directly in your browser workspace.
             </p>
           </div>
         </div>

@@ -11,8 +11,6 @@ import {
   GraduationCap,
   Calendar,
   User,
-  ShieldCheck,
-  LogOut,
   Sparkles,
   Compass,
   PanelLeftClose,
@@ -43,7 +41,7 @@ interface NavItem {
 }
 
 export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps) {
-  const { profile, role, logout } = useAuth();
+  const { profile } = useAuth();
   const prefersReduced = useReducedMotion();
   const [collapsed, setCollapsed] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(true);
@@ -72,7 +70,6 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
     { id: 'prep', label: 'Prep Guide', icon: Compass },
     { id: 'showcase', label: 'Project Showcase', icon: Award },
     { id: 'profile', label: 'My Profile', icon: User },
-    ...(role === 'ADMIN' ? [{ id: 'admin', label: 'Admin Console', icon: ShieldCheck }] : []),
   ];
 
   const renderNavItem = (item: NavItem) => {
@@ -198,8 +195,8 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
         </nav>
       </div>
 
-      {/* Authenticated Student Card */}
-      <div className="mt-5 bg-gradient-to-br from-[#DCD2FF]/45 via-[#FCFAFF]/90 to-[#B8DFFF]/40 dark:from-[#44315F]/75 dark:via-[#2D1E45]/90 dark:to-[#44315F]/65 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-2xl p-3 space-y-2.5 shadow-sm">
+      {/* Student Builder Card */}
+      <div className="mt-5 bg-gradient-to-br from-[#DCD2FF]/45 via-[#FCFAFF]/90 to-[#B8DFFF]/40 dark:from-[#44315F]/75 dark:via-[#2D1E45]/90 dark:to-[#44315F]/65 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 rounded-2xl p-3 shadow-sm">
         <button
           type="button"
           onClick={() => setActiveTab('profile')}
@@ -220,22 +217,13 @@ export function Sidebar({ activeTab, setActiveTab, onOpenAiBuddy }: SidebarProps
           {!collapsed && (
             <div className="min-w-0">
               <div className="text-xs font-bold text-[#44315F] dark:text-[#FCFAFF] truncate">
-                {profile?.fullName || 'Builder'}
+                {profile?.fullName || 'Student Developer'}
               </div>
               <div className="text-[11px] text-[#6A528C] dark:text-[#DCD2FF] truncate">
-                {profile?.college || 'Verified Account'}
+                {profile?.college || 'Hackathon Builder'}
               </div>
             </div>
           )}
-        </button>
-        <button
-          type="button"
-          onClick={() => void logout()}
-          title="Log Out"
-          className="w-full py-1.5 px-2.5 rounded-xl bg-[#FCFAFF] dark:bg-[#291B3E]/85 border border-[#DCD2FF] dark:border-[#DCD2FF]/25 text-[11px] font-semibold text-rose-600 dark:text-[#F6C5E8] hover:bg-[#F6C5E8]/25 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
-        >
-          <LogOut className="w-3.5 h-3.5 shrink-0" />
-          {!collapsed && <span>Log Out</span>}
         </button>
       </div>
     </motion.aside>

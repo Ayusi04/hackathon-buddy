@@ -25,11 +25,9 @@ import { AIBuddyDrawer } from './components/AIBuddyDrawer';
 import { StudyPlanModal } from './components/StudyPlanModal';
 import { SearchModal } from './components/SearchModal';
 import { NotificationsModal, NotificationItem } from './components/NotificationsModal';
-import { AuthPortalView } from './components/auth/AuthPortalView';
 import { ProfileDashboardView } from './components/profile/ProfileDashboardView';
-import { AdminDashboardView } from './components/admin/AdminDashboardView';
 import { WelcomeView } from './components/WelcomeView';
-import { CosmicBackdrop, CursorAura, GlowingOrb, PageTransition } from './components/ui/MotionPrimitives';
+import { CosmicBackdrop, CursorAura, PageTransition } from './components/ui/MotionPrimitives';
 import { BuddyMascot } from './components/ui/BuddyMascot';
 import { IdeaLabView } from './components/universe/IdeaLabView';
 import { TechStackExplorerView } from './components/universe/TechStackExplorerView';
@@ -41,19 +39,10 @@ import { PitchBuilderView } from './components/universe/PitchBuilderView';
 import { useAuth } from './context/AuthContext';
 
 export default function App() {
-  const { firebaseUser, authReady, isAuthenticated, isVerified, role, syncThemePreference } = useAuth();
+  const { firebaseUser, syncThemePreference } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [selectedAcademyPathId, setSelectedAcademyPathId] = useState<string | undefined>(undefined);
-  const [pendingTabAfterAuth, setPendingTabAfterAuth] = useState<string | null>(null);
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const mode = params.get('mode');
-      return mode !== 'resetPassword' && mode !== 'verifyEmail';
-    } catch {
-      return true;
-    }
-  });
+  const [showWelcome, setShowWelcome] = useState<boolean>(true);
 
   // Theme state persistent in localStorage & synced to user private preferences when signed in
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -88,20 +77,8 @@ export default function App() {
   const [notificationsOpen, setNotificationsOpen] = useState<boolean>(false);
   const [readNotifIds, setReadNotifIds] = useState<string[]>([]);
 
-  // Reset UI view state on user switch or logout so no stale account state leaks
+  // Load read notification IDs for workspace
   useEffect(() => {
-    if (firebaseUser && pendingTabAfterAuth) {
-      setActiveTab(pendingTabAfterAuth);
-      setPendingTabAfterAuth(null);
-    } else {
-      setActiveTab('dashboard');
-    }
-    setSelectedAcademyPathId(undefined);
-    setAiBuddyOpen(false);
-    setStudyPlanOpen(false);
-    setSearchModalOpen(false);
-    setNotificationsOpen(false);
-
     if (firebaseUser?.uid) {
       try {
         const stored = localStorage.getItem(`hb_read_notifs_${firebaseUser.uid}`);
@@ -113,14 +90,6 @@ export default function App() {
       setReadNotifIds([]);
     }
   }, [firebaseUser?.uid]);
-
-  // Sync local React state with any Firestore-loaded theme after login
-  useEffect(() => {
-    if (isAuthenticated && isVerified) {
-      const domDark = document.documentElement.classList.contains('dark');
-      setIsDark(domDark);
-    }
-  }, [isAuthenticated, isVerified, firebaseUser?.uid]);
 
   // Keyboard shortcut Cmd/Ctrl + K for global Search
   useEffect(() => {
@@ -137,12 +106,10 @@ export default function App() {
   const handleToggleTheme = useCallback(() => {
     setIsDark((prev) => {
       const next = !prev;
-      if (isAuthenticated && isVerified) {
-        void syncThemePreference(next ? 'dark' : 'light');
-      }
+      void syncThemePreference(next ? 'dark' : 'light');
       return next;
     });
-  }, [isAuthenticated, isVerified, syncThemePreference]);
+  }, [syncThemePreference]);
 
   const notifications = useMemo<NotificationItem[]>(() => {
     const featuredHackathon = HACKATHONS[0];
@@ -234,62 +201,23 @@ export default function App() {
     setAiBuddyOpen(true);
   };
 
-  const handleExploreFromWelcome = useCallback(
-    (preferredTab?: string) => {
-      if (preferredTab) {
-        if (isAuthenticated && isVerified) {
-          setActiveTab(preferredTab);
-        } else {
-          setPendingTabAfterAuth(preferredTab);
-        }
-      }
-      setShowWelcome(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    },
-    [isAuthenticated, isVerified]
-  );
+  const handleExploreFromWelcome = useCallback((preferredTab?: string) => {
+    if (preferredTab) {
+      setActiveTab(preferredTab);
+    }
+    setShowWelcome(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const navigateTab = (tab: string) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (!authReady) {
+  if (showWelcome) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#FCFAFF] dark:bg-[#291B3E] text-[#44315F] dark:text-[#FCFAFF] flex items-center justify-center relative overflow-hidden">
-          <CosmicBackdrop />
-          <div className="relative z-10 flex flex-col items-center gap-4">
-            <GlowingOrb size="md" active={true} />
-            <p className="text-xs font-rounded tracking-widest uppercase text-[#44315F] dark:text-[#B8DFFF]">
-              Entering Hackathon Buddy Wonderland...
-            </p>
-          </div>
-        </div>
-      </MotionConfig>
-    );
-  }
-
-  if (showWelcome && (!isAuthenticated || !isVerified)) {
-    return (
-      <MotionConfig reducedMotion="user">
-        <WelcomeView isAuthenticated={false} onExplore={handleExploreFromWelcome} />
-      </MotionConfig>
-    );
-  }
-
-  if (showWelcome && isAuthenticated && isVerified) {
-    return (
-      <MotionConfig reducedMotion="user">
-        <WelcomeView isAuthenticated={true} onExplore={handleExploreFromWelcome} />
-      </MotionConfig>
-    );
-  }
-
-  if (!isAuthenticated || !isVerified) {
-    return (
-      <MotionConfig reducedMotion="user">
-        <AuthPortalView isDark={isDark} onToggleTheme={handleToggleTheme} />
+        <WelcomeView onExplore={handleExploreFromWelcome} />
       </MotionConfig>
     );
   }
@@ -297,7 +225,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        key={firebaseUser?.uid || 'authenticated'}
+        key={firebaseUser?.uid || 'builder-workspace'}
         className="min-h-screen relative bg-[#FCFAFF] dark:bg-[#291B3E] text-[#44315F] dark:text-[#FCFAFF] flex flex-row selection:bg-[#F6C5E8]/45 selection:text-[#44315F] dark:selection:bg-[#B8DFFF]/35 dark:selection:text-[#FCFAFF] transition-colors"
       >
         <CosmicBackdrop />
@@ -440,8 +368,6 @@ export default function App() {
                   {activeTab === 'profile' && (
                     <ProfileDashboardView isDark={isDark} onToggleTheme={handleToggleTheme} />
                   )}
-
-                  {activeTab === 'admin' && role === 'ADMIN' && <AdminDashboardView />}
                 </PageTransition>
               </AnimatePresence>
             </main>

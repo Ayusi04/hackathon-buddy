@@ -200,7 +200,7 @@ export function HackathonRadarView({ onOpenAiBuddyWithContext }: HackathonRadarV
       remindTiming: reminderTiming,
       reminderDate: reminderDateISO,
       deliveryMethod: reminderMethod,
-      userEmail: reminderEmail || firebaseUser?.email || 'student@hackathonbuddy.dev',
+      userEmail: reminderEmail || 'student@hackathonbuddy.dev',
       createdAt: 'Just now'
     };
 
